@@ -1,0 +1,84 @@
+partdown 3
+part "Carrocería" {
+  use chassis = part("chassis.part")
+  material "PLA"
+  color "#c8323c"
+  made by print(walls: 4, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param shoulder = 10 mm in 6..10 mm "Redondeo de los hombros"
+  param arch_gap = 3 mm in 2.5..3.5 mm "Espacio sobre las ruedas"
+  let base_z = chassis.deck_z
+  let top_z = chassis.top_z
+  let wheel_y = chassis.wheel_y
+  let wheel_z = chassis.wheel_d / 2
+  let half_l = chassis.car_length / 2
+  let nose_r = top_z - base_z
+  let nose_y = half_l - nose_r
+
+  // De lado: plana arriba, con trompa y cola bien redondas
+  sketch side_view on yz {
+    outline = path([-half_l, base_z], line([half_l, base_z]), arc([nose_y, top_z], center: [nose_y, base_z], way: ccw), line([-nose_y, top_z]), arc([-half_l, base_z], center: [-nose_y, base_z], way: ccw))
+  }
+  shape = extrude(side_view, 130 mm, both: true)
+  // Esquinas redondas vistas desde arriba, iguales a las de la base
+  sketch plan on xy(base_z) { outline = rect(chassis.car_width, chassis.car_length, corner: 30 mm) }
+  corners = cut(plan, outside: true)
+  // Hombros suaves
+  shoulders = fillet(edges(shape.side(seg[1]) + shape.side(seg[2]) + shape.side(seg[3]), corners), shoulder)
+
+  // Dos líneas en el capó y la cola
+  sketch line_plan on yz(9 mm) {
+    band = path([-half_l - 5 mm, top_z - 5 mm], line([-half_l - 5 mm, top_z + 9 mm]), line([-46 mm, top_z + 9 mm]), line([-46 mm, top_z - 1 mm]), line([-nose_y, top_z - 1 mm]), arc([-nose_y - (nose_r - 1 mm) * sin(50 deg), base_z + (nose_r - 1 mm) * cos(50 deg)], center: [-nose_y, base_z], way: ccw))
+  }
+  hood_line = cut(line_plan, depth: 3 mm)
+  more_lines = mirror(hood_line, across: yz)
+  tail_lines = mirror(hood_line + more_lines, across: xz)
+
+  // why: ojos y luces hundidos, no pegados por fuera, así un golpe no puede arrancarlos
+  sketch eye_plan on xz(90.9 mm) { half = path([23.5 mm, base_z + 6.6 mm], arc([23.5 mm, base_z + 42.6 mm], through: [41.5 mm, base_z + 24.6 mm])) }
+  right_eye = cut(eye_plan, axis: y, at: 23.5 mm)
+  sketch pupil_plan on xz(100 mm) { pupil = circle(d: 8 mm, center: [20.5 mm, base_z + 14 mm]) }
+  right_pupil = cut(pupil_plan, depth: 28 mm)
+  left_eye = mirror(right_eye + right_pupil, across: yz)
+  // Luces de atrás
+  sketch tail_plan on xz(-88.5 mm) { half = path([27.5 mm, base_z + 6 mm], arc([27.5 mm, base_z + 34 mm], through: [41.5 mm, base_z + 20 mm])) }
+  right_tail = cut(tail_plan, axis: y, at: 27.5 mm)
+  left_tail = mirror(right_tail, across: yz)
+
+  // Una sonrisa
+  smile = cut(along: spline([[-10.5 mm, -82.6 mm, base_z + 7.6 mm], [-6 mm, -82.7 mm, base_z + 6.1 mm], [0, -83 mm, base_z + 5 mm], [6 mm, -82.7 mm, base_z + 6.1 mm], [10.5 mm, -82.6 mm, base_z + 7.6 mm]]), d: 3.6 mm)
+
+  // why: los arcos tienen lados a 45 grados y un techo corto, así se imprimen sin soportes
+  sketch arch_plan on yz(60 mm) {
+    gap_line = ngon(8, across: chassis.wheel_d + 2 * arch_gap)
+    outline = move(turn(round(gap_line, 12 mm), 22.5 deg), by: [wheel_y, wheel_z])
+  }
+  arch = cut(arch_plan, depth: 31 mm)
+  arch_left = mirror(arch, across: yz)
+  arch_back = mirror(arch + arch_left, across: xz)
+
+  // why: las cuatro esquinas suben a 45 grados delante de las ruedas, así no quedan puntas delgadas que se partan
+  sketch lift_plan on xz(110 mm) { outline = polygon([[29 mm, base_z - 5 mm], [29 mm, base_z], [69 mm, base_z + 40 mm], [69 mm, base_z - 5 mm]]) }
+  corner_lift = cut(lift_plan, depth: 110 mm - wheel_y)
+  lift_left = mirror(corner_lift, across: yz)
+  lift_back = mirror(corner_lift + lift_left, across: xz)
+
+  // Espacio para los topes de las ruedas, que asoman 3.5 sobre la plataforma
+  sketch collar_plan on shape.bottom { rooms = repeat(rect(16 mm, 24 mm, corner: 3 mm), at: mirrored([[14.5 mm, wheel_y]], across: both)) }
+  collar_rooms = cut(collar_plan, depth: 5 mm)
+
+  // Hueco ovalado que baja por el poste, con boca ancha
+  sketch hole_plan on xy(base_z) { oblong = slot(from: [0, -(chassis.post_l - chassis.post_w) / 2], to: [0, (chassis.post_l - chassis.post_w) / 2], width: chassis.post_w + 2 * chassis.post_slack) }
+  post_hole = cut(hole_plan)
+  mouth = chamfer(edges(shape.bottom, post_hole), 3 mm)
+  top_mouth = chamfer(edges(shape.top, post_hole), 2 mm)
+  foot_edge = chamfer(edges(shape.bottom, corners), 1 mm)
+
+  // Dos bultitos que encajan en la cabina cuando mira al frente
+  front_bump = tube(along: [[0, -39 mm, top_z - 2.8 mm], [0, -32 mm, top_z - 2.8 mm]], d: 8 mm)
+  back_bump = mirror(front_bump, across: xz)
+
+  frame underside = place(origin: [0, 0, base_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(shape.bottom, at: [0, 0])
+}

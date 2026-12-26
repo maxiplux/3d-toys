@@ -1,0 +1,33 @@
+partdown 3
+part "Leg" {
+  use peg = part("peg.part")
+  material "PLA"
+  color "#2fb5b5"
+  made by print(walls: 8, infill: 25, layer: 0.2 mm)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Both legs are the same piece
+  param leg_h = 42 mm in 36..50 mm "Leg height"
+
+  sketch leg_plan on xy { outline = circle(d: peg.limb_d) }
+  leg = extrude(leg_plan, leg_h)
+
+  // The robot's one kind of peg. Any piece with a socket fits it and turns on it
+  sketch peg_plan on xz { half = polygon([[0, leg_h - 1 mm], [peg.r, leg_h - 1 mm], [peg.r, leg_h + peg.straight], [peg.r - peg.peg_h + peg.straight, leg_h + peg.peg_h], [0, leg_h + peg.peg_h]]) }
+  peg_top = revolve(peg_plan, axis: y)
+  peg_root = fillet(edges(leg.top, peg_top.sides, concave), 1.5 mm)
+  peg_tip = fillet(edges(peg_top.top, peg_top.sides), 1.5 mm)
+
+  // Socket from below. Its 45 degree cone runs almost to a point, so it prints with no wide ceiling
+  sketch socket_plan on xz { half = polygon([[0, -1 mm], [peg.bore_r + peg.mouth + 1 mm, -1 mm], [peg.bore_r, peg.mouth], [peg.bore_r, peg.taper_z], [4 mm, peg.taper_z + peg.bore_r - 4 mm], [0, peg.taper_z + peg.bore_r - 4 mm]]) }
+  socket = cut(socket_plan, axis: y)
+
+  // A shallow ring marks the knee
+  sketch knee_plan on xz { ring = polygon([[peg.limb_d / 2 + 1 mm, 26 mm], [peg.limb_d / 2 - 1.8 mm, 28.8 mm], [peg.limb_d / 2 - 1.8 mm, 30.8 mm], [peg.limb_d / 2 + 1 mm, 33.6 mm]]) }
+  knee = cut(knee_plan, axis: y)
+  top_edge = fillet(edges(leg.top, leg.sides, convex), 2 mm)
+  foot_edge = chamfer(edges(leg.bottom, leg.sides), 1.6 mm)
+
+  frame underside = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame shoulder = place(origin: [0, 0, leg_h], z: [0, 0, 1], x: [1, 0, 0])
+}

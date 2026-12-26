@@ -1,0 +1,17 @@
+partdown 3
+assembly "Rings seated on pegs" {
+  // Only for checking: each ring where it rests on a peg
+  use peg = part("peg.part", copies: 3)
+  use ring_1 = part("socket_ring.part", clearance: 0.4 mm, notches: 1)
+  use ring_2 = part("socket_ring.part", clearance: 0.7 mm, notches: 2)
+  use ring_3 = part("socket_ring.part", clearance: 1 mm, notches: 3)
+  frame spot_2 = place(origin: [66 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame spot_3 = place(origin: [132 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint stand_1 = fixed(world, peg[0].floor, same_way: true)
+  joint stand_2 = fixed(spot_2, peg[1].floor, same_way: true)
+  joint stand_3 = fixed(spot_3, peg[2].floor, same_way: true)
+  joint seat_1 = fixed(peg[0].shoulder, ring_1.underside, same_way: true)
+  joint seat_2 = fixed(peg[1].shoulder, ring_2.underside, same_way: true)
+  joint seat_3 = fixed(peg[2].shoulder, ring_3.underside, same_way: true)
+  check no_collisions()
+}

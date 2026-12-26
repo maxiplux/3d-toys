@@ -1,0 +1,28 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-25T11:03:00Z"
+ },
+ "title": "Build-a-robot",
+ "units": "metric",
+ "couldInjure": true,
+ "risks": [
+  "child"
+ ],
+ "suggest": [
+  {
+   "title": "Build it",
+   "about": "Print it on two plates of your P2S"
+  },
+  {
+   "title": "Drop test",
+   "about": "Estimate a fall from a table"
+  },
+  {
+   "title": "Fit test",
+   "about": "Try one peg and one arm slot first"
+  }
+ ],
+ "safetyCheck": {"risks":["child"],"outcome":"done","at":"2026-12-25T11:41:05.862Z"}
+}

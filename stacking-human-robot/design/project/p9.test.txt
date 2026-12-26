@@ -1,0 +1,41 @@
+{
+ "title": "Peg levered in its socket",
+ "format": "4.156",
+ "target": 1,
+ "body": "legs[0]",
+ "inputs": ["90 N"],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=d11i8dr62166136261;axis=z;parts=cie9w,2,2 ow00m,1,1 qb1be,1,0 qchl7,2,0 qnuvs,1,1 v46oo,2,0;cie9w:contact=-30,30,-30,-30,-30,30 -30,30,-30,-30,30,30 0,51.6,0,0,15.6,15.6;ow00m:contact=-30,30,-30,-30 -30,30,-30,30 0,51.6,0,51.6;qnuvs:contact=-30,30,-30,28.7 -30,30,-30,30 0,51.6,36,51.6;cie9w:material=PLA;90 N @  @ 90=90;cie9w:layout=10600,30.3,-30.3,-14,-1.2,60,60,51.6;#=zfd06k",
+  "touches": "0=0.53;0:cie9w=0.5;1=1;1:cie9w=1",
+  "strength": "formed=",
+  "answer": "source=d11i8dr62166136261;axis=z;solid=796212109;strength=4064359457;up=[0,0,1];asked=3279838857;seconds=8",
+  "edges": "im3gbz=x 11.14~11.14 -17.35~17.35 near min0:14.38 min:-17.35,y -13.29~-13.29 -17.35~17.35 near min0:-11.04 min:-17.35,z 3~3 1~10 middle min1:1.85 max2:4.15|window_a flat [0.56,0.83,0] from [14.38,-11.04,1.75] to [16.37,-9.7,8] 0t7z-lpm3-97-@df3q|spring_a convex [0,0,-1] from [2.43,-23.12,1.85] to [23.22,-1.22,9.5] 0t7z-xup4-55-60ki-lmg5-@hitg|window_a convex [0,0,-1] from [14.38,-11.04,1.75] to [19.75,0,4.15] 0t7z-lpm3-63-@v6bs"
+ },
+ "partBox": [
+  [-30,-30,0],
+  [30,30,51.6]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,0],
+ "duration": 0,
+ "clamps": [
+  {
+   "name": "Side",
+   "faces": [
+    "leg convex [0,0,1] from [-30,-30,1.6] to [30,30,15.2] 0t7z-m3x4-71-zxw6-@ex3v",
+    "leg convex [0,0,1] from [-30,-30,20.4] to [30,30,34] 0t7z-bt4j-71-2fug-@ex3v"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Peg",
+   "faces": [
+    "bore hole [0,0,-1] from [-17.35,-17.35,1] to [17.35,17.35,10] 0t7z-lpm3-75-@p56v"
+   ],
+   "spot": ["11.14 mm","-13.29 mm","3 mm"],
+   "force": ["57.9 N","-68.9 N",0]
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+partdown 3
+part "Foot" {
+  use peg = part("peg.part")
+  material "PLA"
+  color "#f4f4f2"
+  made by print(walls: 8, infill: 25, layer: 0.2 mm)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Both feet are the same piece
+  param foot_h = 18 mm in 16..22 mm "Foot height"
+  param toe = 16 mm in 10..20 mm "Toes stick out"
+  let r = peg.limb_d / 2
+
+  // Round heel, centered under the leg, so the foot can turn beside the other one
+  sketch foot_plan on xy { outline = slot(from: [0, 0], to: [0, -toe], width: peg.limb_d) }
+  foot = extrude(foot_plan, foot_h)
+  top_edge = fillet(edges(foot.top, foot.sides), 5 mm)
+
+  // The robot's one kind of peg. Any piece with a socket fits it and turns on it
+  sketch peg_plan on xz { half = polygon([[0, foot_h - 1 mm], [peg.r, foot_h - 1 mm], [peg.r, foot_h + peg.straight], [peg.r - peg.peg_h + peg.straight, foot_h + peg.peg_h], [0, foot_h + peg.peg_h]]) }
+  peg_top = revolve(peg_plan, axis: y)
+  peg_root = fillet(edges(foot.top, peg_top.sides, concave), 1.5 mm)
+  peg_tip = fillet(edges(peg_top.top, peg_top.sides), 1.5 mm)
+
+  // Wide, shallow V grooves mark five toes and leave no sharp corner
+  sketch toe_plan on xy(foot_h + 1 mm) { lines = polygon([[(r -1.6 mm) * -0.5150 +0.000 mm, -toe - (r -1.6 mm) * 0.8572 -0.000 mm], [(r +2 mm) * -0.5150 +3.472 mm, -toe - (r +2 mm) * 0.8572 -2.086 mm], [(r +2 mm) * -0.5150 -3.472 mm, -toe - (r +2 mm) * 0.8572 +2.086 mm]]) + polygon([[(r -1.6 mm) * -0.1822 +0.000 mm, -toe - (r -1.6 mm) * 0.9833 -0.000 mm], [(r +2 mm) * -0.1822 +3.982 mm, -toe - (r +2 mm) * 0.9833 -0.738 mm], [(r +2 mm) * -0.1822 -3.982 mm, -toe - (r +2 mm) * 0.9833 +0.738 mm]]) + polygon([[(r -1.6 mm) * 0.1822 +0.000 mm, -toe - (r -1.6 mm) * 0.9833 +0.000 mm], [(r +2 mm) * 0.1822 +3.982 mm, -toe - (r +2 mm) * 0.9833 +0.738 mm], [(r +2 mm) * 0.1822 -3.982 mm, -toe - (r +2 mm) * 0.9833 -0.738 mm]]) + polygon([[(r -1.6 mm) * 0.5150 +0.000 mm, -toe - (r -1.6 mm) * 0.8572 +0.000 mm], [(r +2 mm) * 0.5150 +3.472 mm, -toe - (r +2 mm) * 0.8572 +2.086 mm], [(r +2 mm) * 0.5150 -3.472 mm, -toe - (r +2 mm) * 0.8572 -2.086 mm]]) }
+  toes = cut(toe_plan, depth: foot_h + 2 mm)
+  foot_edge = chamfer(edges(foot.bottom, foot.sides), 1.6 mm)
+
+  frame underside = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame shoulder = place(origin: [0, 0, foot_h], z: [0, 0, 1], x: [1, 0, 0])
+}

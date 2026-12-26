@@ -1,0 +1,36 @@
+partdown 3
+part "Test peg" {
+  material "PLA"
+  color "#ffffff"
+  made by print(walls: 4, infill: 15, layer: 0.2 mm)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Shared by every peg and socket of the robot
+  param peg_d = 44 mm in 40..48 mm "Peg diameter"
+  param peg_h = 14 mm in 12..18 mm "Peg height"
+  param peg_straight = 6 mm in 5..10 mm "Straight part of the peg"
+  param cone_room = 0.6 mm in 0.4..1 mm "Extra room above the taper"
+  param mouth = 2.5 mm in 2..4 mm "Socket mouth bevel"
+  param test_d = 58 mm in 56..64 mm "Test piece diameter"
+  param disc_h = 4 mm in 3..6 mm "Disc thickness"
+  let tip_r = peg_d / 2 - (peg_h - peg_straight)
+
+  // The disc stands in for the shoulder that a robot piece rests on
+  sketch disc_plan on xy { outline = circle(d: test_d) }
+  disc = extrude(disc_plan, disc_h)
+
+  // why: the peg stays wider than 32 mm at its root, so that a snapped peg is meant to be too big to swallow
+  // It has a straight part that locates, and a 45 degree taper that guides it in
+  sketch peg_plan on xz { half = polygon([[0, disc_h - 1 mm], [peg_d / 2, disc_h - 1 mm], [peg_d / 2, disc_h + peg_straight], [tip_r, disc_h + peg_h], [0, disc_h + peg_h]]) }
+  peg = revolve(peg_plan, axis: y)
+
+  // Thick root, hidden inside the socket's mouth
+  root = fillet(edges(disc.end, peg.sides, concave), 1.5 mm)
+  // Soft tip and rims
+  tip = fillet(edges(peg.top, peg.sides), 1.5 mm)
+  foot_edge = chamfer(edges(disc.bottom, disc.sides), 0.6 mm)
+
+  frame shoulder = place(origin: [0, 0, disc_h], z: [0, 0, 1], x: [1, 0, 0])
+  frame floor = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(disc.bottom, at: [0, 0])
+}

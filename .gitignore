@@ -1,0 +1,9 @@
+# Python caches
+__pycache__/
+*.pyc
+
+# Rebuilt by toddler-car/print/reslice/reslice.ps1
+toddler-car/print/reslice/out/
+
+# Local Claude Code settings
+.claude/settings.local.json

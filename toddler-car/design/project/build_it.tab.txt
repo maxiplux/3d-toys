@@ -1,0 +1,22 @@
+{"title": "Build it", "about": "Imprimir, revisar y armar el carro", "show": "build", "format": "4.156",
+ "buy": [
+  {"name": "Filamento {material} blanco (PLA Basic, ranura A1)", "parts": ["chassis.part"], "note": "Unos {parts.mass as mass}, para la base"},
+  {"name": "Filamento {material} verde azulado translúcido (ranura A2)", "parts": ["wheel.part"], "note": "Unos {parts.mass as mass}, para las cuatro ruedas"},
+  {"name": "Filamento {material} rojo translúcido (ranura A3)", "parts": ["body.part"], "note": "Unos {parts.mass as mass}, para la carrocería"},
+  {"name": "Filamento {material} amarillo dorado (PLA Basic, ranura A4)", "parts": ["cabin.part"], "note": "Unos {parts.mass as mass}, para la cabina"},
+  {"name": "Lija fina, grano 220", "note": "Un trozo pequeño basta", "count": 1}],
+ "tools": ["Bambu Lab P2S con AMS"],
+ "inputs": ["chassis.material = PLA", "wheel.material = PLA", "body.material = PLA", "cabin.material = PLA"],
+ "making": [
+  {"parts": ["chassis.part", "wheel.part", "body.part", "cabin.part"], "inputs": [
+   "method = print"], "steps": [
+   {"title":"Imprime en dos camas largas","note":"Sin soportes, un color completo y después el otro.\nCama 1: carrocería roja y luego base blanca, unas 5.3 h en Bambu Studio.\nCama 2: las cuatro ruedas y luego la cabina amarilla, unas 5 h.\nUsa para esto solo el archivo de dos camas ya preparado, por objeto, en ese orden y sin mover las piezas: el cabezal pasa cerca. Si Bambu Studio avisa de un choque, no lo imprimas.\nCon los archivos de esta página, imprime una cama por color.\nMira siempre la primera capa antes de irte.", "do": {"tool": "printer_3d"}},
+   {"title": "Lija los bordes ásperos", "note": "Espera a que la placa se enfríe y despega las piezas.\nQuita hilos y rebabas, y pasa la lija por los bordes de abajo.\nLimpia el polvo con un paño húmedo.", "do": {"tool": "sandpaper", "on": "edges(foot_edge)"}}]}],
+ "steps": [
+  {"title": "Adulto: revisa cada pieza", "note": "Tira y tuerce con fuerza cada pieza, sobre todo el poste de la base y los ejes de las ruedas.\nSi algo se raja, se suelta o corta, no se la des al niño: vuelve a imprimirla.\nRepite esta revisión de vez en cuando.", "do": {"tool": "hand", "on": "all"}, "show": ["chassis"]},
+  {"title": "Pon la base en el piso", "note": "Con el poste hacia arriba.", "moves": [{"on": "chassis", "up": "+z"}]},
+  {"title": "Deja caer las cuatro ruedas", "note": "Las cuatro son iguales.\nEl lado ancho va por fuera y el tope redondo entra en la ranura.\nDeben girar sueltas.", "moves": [{"add": "right_wheels", "on": "chassis", "from": "+z"}, {"add": "left_wheels", "on": "chassis", "from": "+z"}]},
+  {"title": "Baja la carrocería por el poste", "note": "Los ojos pueden mirar a cualquiera de los dos extremos.\nAl llegar abajo tapa las ranuras, para que las ruedas no se salgan.", "moves": [{"add": "body", "on": "chassis", "from": "+z"}]},
+  {"title": "Pon la cabina y gírala", "note": "Ponla atravesada, de lado a lado.\nCuando baje del todo, gírala un cuarto de vuelta hasta que encaje.", "moves": [{"add": "cabin", "on": "body", "from": "+z", "by": "screw", "with": "hand"}]},
+  {"title": "Adulto: haz la prueba de caída", "note": "Sin el niño cerca, deja caer el carro armado cuatro veces desde 90 cm sobre un piso duro, cada vez de un lado distinto.\nDesármalo y revisa todas las piezas con buena luz.\nSi algo se raja, se astilla o se parte, no le des ese carro al niño: puede dejar bordes filosos o pedazos que se traga.", "do": {"tool": "hand", "on": "all"}, "show": ["cabin"]},
+  {"title": "Prueba el carro y juega", "note": "Levántalo por la cabina: no debe soltarse nada.\nPara desarmarlo, apóyalo en el piso, gira la cabina un cuarto de vuelta y levántala.\nDespués de cada caída fuerte, desármalo y revísalo otra vez. Tira la pieza rajada y vuelve a imprimirla: no la pegues.\nJuega con él siempre con un adulto cerca, y no lo dejes al sol ni en un auto caliente: el PLA se deforma.", "show": ["cabin"]}]}

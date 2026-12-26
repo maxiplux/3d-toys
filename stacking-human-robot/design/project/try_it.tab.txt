@@ -1,0 +1,2143 @@
+{
+ "title": "Try it",
+ "about": "Click it together, then another child hits it. Each click is simulated as a pull of 14 N",
+ "show": "world",
+ "format": "4.156",
+ "physics": 8,
+ "result": "simulated",
+ "place": "playroom",
+ "design": {
+  "loose": [
+   "legs",
+   "feet",
+   "arms",
+   "hands",
+   "head"
+  ],
+  "standIns": {
+   "body": [
+    {
+     "box": [
+      "118 mm",
+      "76 mm",
+      "14 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "27 mm"
+     ]
+    },
+    {
+     "box": [
+      "78 mm",
+      "76 mm",
+      "40 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "54 mm"
+     ],
+     "round": "1.5 mm"
+    },
+    {
+     "box": [
+      "11.8 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "53.8 mm",
+      "8.0 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "0 deg"
+     ]
+    },
+    {
+     "box": [
+      "11.8 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "46.917 mm",
+      "24.617 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "45 deg"
+     ]
+    },
+    {
+     "box": [
+      "11.8 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "30.3 mm",
+      "31.5 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ]
+    },
+    {
+     "box": [
+      "11.8 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "13.683 mm",
+      "24.617 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "135 deg"
+     ]
+    },
+    {
+     "box": [
+      "11.8 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "6.8 mm",
+      "8.0 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "180 deg"
+     ]
+    },
+    {
+     "box": [
+      "11.8 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "13.683 mm",
+      "-8.617 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "225 deg"
+     ]
+    },
+    {
+     "box": [
+      "11.8 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "30.3 mm",
+      "-15.5 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "270 deg"
+     ]
+    },
+    {
+     "box": [
+      "11.8 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "46.917 mm",
+      "-8.617 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "315 deg"
+     ]
+    },
+    {
+     "box": [
+      "11.8 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "-6.8 mm",
+      "8.0 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "0 deg"
+     ]
+    },
+    {
+     "box": [
+      "11.8 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "-13.683 mm",
+      "24.617 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "45 deg"
+     ]
+    },
+    {
+     "box": [
+      "11.8 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "-30.3 mm",
+      "31.5 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ]
+    },
+    {
+     "box": [
+      "11.8 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "-46.917 mm",
+      "24.617 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "135 deg"
+     ]
+    },
+    {
+     "box": [
+      "11.8 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "-53.8 mm",
+      "8.0 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "180 deg"
+     ]
+    },
+    {
+     "box": [
+      "11.8 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "-46.917 mm",
+      "-8.617 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "225 deg"
+     ]
+    },
+    {
+     "box": [
+      "11.8 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "-30.3 mm",
+      "-15.5 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "270 deg"
+     ]
+    },
+    {
+     "box": [
+      "11.8 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "-13.683 mm",
+      "-8.617 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "315 deg"
+     ]
+    },
+    {
+     "box": [
+      "20 mm",
+      "17.4 mm",
+      "40 mm"
+     ],
+     "at": [
+      "49 mm",
+      "29.3 mm",
+      "54 mm"
+     ],
+     "round": "2 mm"
+    },
+    {
+     "box": [
+      "6.1 mm",
+      "3 mm",
+      "38 mm"
+     ],
+     "at": [
+      "55.95 mm",
+      "19.5 mm",
+      "53 mm"
+     ],
+     "round": "1.4 mm"
+    },
+    {
+     "box": [
+      "20 mm",
+      "17.4 mm",
+      "40 mm"
+     ],
+     "at": [
+      "49 mm",
+      "-29.3 mm",
+      "54 mm"
+     ],
+     "round": "2 mm"
+    },
+    {
+     "box": [
+      "6.1 mm",
+      "3 mm",
+      "38 mm"
+     ],
+     "at": [
+      "55.95 mm",
+      "-19.5 mm",
+      "53 mm"
+     ],
+     "round": "1.4 mm"
+    },
+    {
+     "box": [
+      "20 mm",
+      "17.4 mm",
+      "40 mm"
+     ],
+     "at": [
+      "-49 mm",
+      "29.3 mm",
+      "54 mm"
+     ],
+     "round": "2 mm"
+    },
+    {
+     "box": [
+      "6.1 mm",
+      "3 mm",
+      "38 mm"
+     ],
+     "at": [
+      "-55.95 mm",
+      "19.5 mm",
+      "53 mm"
+     ],
+     "round": "1.4 mm"
+    },
+    {
+     "box": [
+      "20 mm",
+      "17.4 mm",
+      "40 mm"
+     ],
+     "at": [
+      "-49 mm",
+      "-29.3 mm",
+      "54 mm"
+     ],
+     "round": "2 mm"
+    },
+    {
+     "box": [
+      "6.1 mm",
+      "3 mm",
+      "38 mm"
+     ],
+     "at": [
+      "-55.95 mm",
+      "-19.5 mm",
+      "53 mm"
+     ],
+     "round": "1.4 mm"
+    },
+    {
+     "lathe": [
+      [
+       0,
+       0
+      ],
+      [
+       "17.2 mm",
+       0
+      ],
+      [
+       "17.2 mm",
+       "7.4 mm"
+      ],
+      [
+       "16 mm",
+       "9.7 mm"
+      ],
+      [
+       "11 mm",
+       "14.7 mm"
+      ],
+      [
+       0,
+       "14.7 mm"
+      ]
+     ],
+     "at": [
+      0,
+      0,
+      "74 mm"
+     ]
+    }
+   ],
+   "legs": [
+    {
+     "box": [
+      "11.8 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "23.5 mm",
+      "0.0 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "0 deg"
+     ]
+    },
+    {
+     "box": [
+      "11.8 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "16.617 mm",
+      "16.617 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "45 deg"
+     ]
+    },
+    {
+     "box": [
+      "11.8 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "0.0 mm",
+      "23.5 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ]
+    },
+    {
+     "box": [
+      "11.8 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "-16.617 mm",
+      "16.617 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "135 deg"
+     ]
+    },
+    {
+     "box": [
+      "11.8 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "-23.5 mm",
+      "0.0 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "180 deg"
+     ]
+    },
+    {
+     "box": [
+      "11.8 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "-16.617 mm",
+      "-16.617 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "225 deg"
+     ]
+    },
+    {
+     "box": [
+      "11.8 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "-0.0 mm",
+      "-23.5 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "270 deg"
+     ]
+    },
+    {
+     "box": [
+      "11.8 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "16.617 mm",
+      "-16.617 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "315 deg"
+     ]
+    },
+    {
+     "cylinder": [
+      "60 mm",
+      "21 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "25.5 mm"
+     ]
+    },
+    {
+     "lathe": [
+      [
+       0,
+       0
+      ],
+      [
+       "17.2 mm",
+       0
+      ],
+      [
+       "17.2 mm",
+       "7.4 mm"
+      ],
+      [
+       "16 mm",
+       "9.7 mm"
+      ],
+      [
+       "11 mm",
+       "14.7 mm"
+      ],
+      [
+       0,
+       "14.7 mm"
+      ]
+     ],
+     "at": [
+      0,
+      0,
+      "36 mm"
+     ]
+    }
+   ],
+   "feet": [
+    {
+     "cylinder": [
+      "60 mm",
+      "18 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "9.0 mm"
+     ]
+    },
+    {
+     "box": [
+      "60 mm",
+      "28 mm",
+      "18 mm"
+     ],
+     "at": [
+      "0 mm",
+      "-14 mm",
+      "9 mm"
+     ]
+    },
+    {
+     "cylinder": [
+      "60 mm",
+      "18 mm"
+     ],
+     "at": [
+      "0 mm",
+      "-28 mm",
+      "9.0 mm"
+     ]
+    },
+    {
+     "lathe": [
+      [
+       0,
+       0
+      ],
+      [
+       "17.2 mm",
+       0
+      ],
+      [
+       "17.2 mm",
+       "7.4 mm"
+      ],
+      [
+       "16 mm",
+       "9.7 mm"
+      ],
+      [
+       "11 mm",
+       "14.7 mm"
+      ],
+      [
+       0,
+       "14.7 mm"
+      ]
+     ],
+     "at": [
+      0,
+      0,
+      "18 mm"
+     ]
+    }
+   ],
+   "arms": [
+    {
+     "cylinder": [
+      "60 mm",
+      "40 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "20.0 mm"
+     ]
+    },
+    {
+     "box": [
+      "34 mm",
+      "34 mm",
+      "40 mm"
+     ],
+     "at": [
+      "-17 mm",
+      "0 mm",
+      "20 mm"
+     ],
+     "round": "3 mm"
+    },
+    {
+     "prism": [
+      [
+       "-48 mm",
+       "3 mm"
+      ],
+      [
+       "-48 mm",
+       "40 mm"
+      ],
+      [
+       "-35.6 mm",
+       "40 mm"
+      ],
+      [
+       "-35.6 mm",
+       "1.5 mm"
+      ],
+      [
+       "-46.5 mm",
+       "1.5 mm"
+      ]
+     ],
+     "width": "39.6 mm"
+    },
+    {
+     "lathe": [
+      [
+       0,
+       0
+      ],
+      [
+       "17.2 mm",
+       0
+      ],
+      [
+       "17.2 mm",
+       "7.4 mm"
+      ],
+      [
+       "16 mm",
+       "9.7 mm"
+      ],
+      [
+       "11 mm",
+       "14.7 mm"
+      ],
+      [
+       0,
+       "14.7 mm"
+      ]
+     ],
+     "at": [
+      0,
+      0,
+      "40 mm"
+     ]
+    }
+   ],
+   "hands": [
+    {
+     "box": [
+      "11.8 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "23.5 mm",
+      "0.0 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "0 deg"
+     ]
+    },
+    {
+     "box": [
+      "11.8 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "16.617 mm",
+      "16.617 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "45 deg"
+     ]
+    },
+    {
+     "box": [
+      "11.8 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "0.0 mm",
+      "23.5 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ]
+    },
+    {
+     "box": [
+      "11.8 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "-16.617 mm",
+      "16.617 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "135 deg"
+     ]
+    },
+    {
+     "box": [
+      "11.8 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "-23.5 mm",
+      "0.0 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "180 deg"
+     ]
+    },
+    {
+     "box": [
+      "11.8 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "-16.617 mm",
+      "-16.617 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "225 deg"
+     ]
+    },
+    {
+     "box": [
+      "11.8 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "-0.0 mm",
+      "-23.5 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "270 deg"
+     ]
+    },
+    {
+     "box": [
+      "11.8 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "16.617 mm",
+      "-16.617 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "315 deg"
+     ]
+    },
+    {
+     "box": [
+      "44 mm",
+      "30 mm",
+      "26 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "29 mm"
+     ]
+    }
+   ],
+   "head": [
+    {
+     "box": [
+      "14.9 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "25.05 mm",
+      "0.0 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "0 deg"
+     ]
+    },
+    {
+     "box": [
+      "14.9 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "17.713 mm",
+      "17.713 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "45 deg"
+     ]
+    },
+    {
+     "box": [
+      "14.9 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "0.0 mm",
+      "25.05 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ]
+    },
+    {
+     "box": [
+      "14.9 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "-17.713 mm",
+      "17.713 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "135 deg"
+     ]
+    },
+    {
+     "box": [
+      "14.9 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "-25.05 mm",
+      "0.0 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "180 deg"
+     ]
+    },
+    {
+     "box": [
+      "14.9 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "-17.713 mm",
+      "-17.713 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "225 deg"
+     ]
+    },
+    {
+     "box": [
+      "14.9 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "-0.0 mm",
+      "-25.05 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "270 deg"
+     ]
+    },
+    {
+     "box": [
+      "14.9 mm",
+      "14.6 mm",
+      "8 mm"
+     ],
+     "at": [
+      "17.713 mm",
+      "-17.713 mm",
+      "4.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "315 deg"
+     ]
+    },
+    {
+     "box": [
+      "68 mm",
+      "66 mm",
+      "27 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "28.5 mm"
+     ]
+    }
+   ]
+  }
+ },
+ "props": {
+  "click_foot0_a": {
+   "on": "feet[0]",
+   "at": [
+    "0 mm",
+    "0 mm",
+    "30.7 mm"
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "12.0 mm",
+      "4 mm"
+     ],
+     "ghost": true
+    }
+   ],
+   "mass": "0.01 g"
+  },
+  "click_foot0_b": {
+   "on": "legs[0]",
+   "at": [
+    "0 mm",
+    "0 mm",
+    "18.2 mm"
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "12.0 mm",
+      "4 mm"
+     ],
+     "ghost": true
+    }
+   ],
+   "mass": "0.01 g"
+  },
+  "click_leg0_a": {
+   "on": "legs[0]",
+   "at": [
+    "0 mm",
+    "0 mm",
+    "48.7 mm"
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "12.0 mm",
+      "4 mm"
+     ],
+     "ghost": true
+    }
+   ],
+   "mass": "0.01 g"
+  },
+  "click_leg0_b": {
+   "on": "body",
+   "at": [
+    "30.3 mm",
+    "8 mm",
+    "18.2 mm"
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "12.0 mm",
+      "4 mm"
+     ],
+     "ghost": true
+    }
+   ],
+   "mass": "0.01 g"
+  },
+  "click_hand0_a": {
+   "on": "arms[0]",
+   "at": [
+    "0 mm",
+    "0 mm",
+    "52.7 mm"
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "12.0 mm",
+      "4 mm"
+     ],
+     "ghost": true
+    }
+   ],
+   "mass": "0.01 g"
+  },
+  "click_hand0_b": {
+   "on": "hands[0]",
+   "at": [
+    "0 mm",
+    "0 mm",
+    "18.2 mm"
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "12.0 mm",
+      "4 mm"
+     ],
+     "ghost": true
+    }
+   ],
+   "mass": "0.01 g"
+  },
+  "click_arm0_a": {
+   "on": "arms[0]",
+   "at": [
+    "-33.5 mm",
+    "0 mm",
+    "2.2 mm"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "9 mm",
+      "14.0 mm",
+      "4 mm"
+     ],
+     "ghost": true
+    }
+   ],
+   "mass": "0.01 g"
+  },
+  "click_arm0_b": {
+   "on": "body",
+   "at": [
+    "54.0 mm",
+    "0 mm",
+    "30.7 mm"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "9 mm",
+      "14.0 mm",
+      "4 mm"
+     ],
+     "ghost": true
+    }
+   ],
+   "mass": "0.01 g"
+  },
+  "click_foot1_a": {
+   "on": "feet[1]",
+   "at": [
+    "0 mm",
+    "0 mm",
+    "30.7 mm"
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "12.0 mm",
+      "4 mm"
+     ],
+     "ghost": true
+    }
+   ],
+   "mass": "0.01 g"
+  },
+  "click_foot1_b": {
+   "on": "legs[1]",
+   "at": [
+    "0 mm",
+    "0 mm",
+    "18.2 mm"
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "12.0 mm",
+      "4 mm"
+     ],
+     "ghost": true
+    }
+   ],
+   "mass": "0.01 g"
+  },
+  "click_leg1_a": {
+   "on": "legs[1]",
+   "at": [
+    "0 mm",
+    "0 mm",
+    "48.7 mm"
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "12.0 mm",
+      "4 mm"
+     ],
+     "ghost": true
+    }
+   ],
+   "mass": "0.01 g"
+  },
+  "click_leg1_b": {
+   "on": "body",
+   "at": [
+    "-30.3 mm",
+    "8 mm",
+    "18.2 mm"
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "12.0 mm",
+      "4 mm"
+     ],
+     "ghost": true
+    }
+   ],
+   "mass": "0.01 g"
+  },
+  "click_hand1_a": {
+   "on": "arms[1]",
+   "at": [
+    "0 mm",
+    "0 mm",
+    "52.7 mm"
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "12.0 mm",
+      "4 mm"
+     ],
+     "ghost": true
+    }
+   ],
+   "mass": "0.01 g"
+  },
+  "click_hand1_b": {
+   "on": "hands[1]",
+   "at": [
+    "0 mm",
+    "0 mm",
+    "18.2 mm"
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "12.0 mm",
+      "4 mm"
+     ],
+     "ghost": true
+    }
+   ],
+   "mass": "0.01 g"
+  },
+  "click_arm1_a": {
+   "on": "arms[1]",
+   "at": [
+    "-33.5 mm",
+    "0 mm",
+    "2.2 mm"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "9 mm",
+      "14.0 mm",
+      "4 mm"
+     ],
+     "ghost": true
+    }
+   ],
+   "mass": "0.01 g"
+  },
+  "click_arm1_b": {
+   "on": "body",
+   "at": [
+    "-54.0 mm",
+    "0 mm",
+    "30.7 mm"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "9 mm",
+      "14.0 mm",
+      "4 mm"
+     ],
+     "ghost": true
+    }
+   ],
+   "mass": "0.01 g"
+  },
+  "click_neck_a": {
+   "on": "body",
+   "at": [
+    "0 mm",
+    "0 mm",
+    "86.7 mm"
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "12.0 mm",
+      "4 mm"
+     ],
+     "ghost": true
+    }
+   ],
+   "mass": "0.01 g"
+  },
+  "click_neck_b": {
+   "on": "head",
+   "at": [
+    "0 mm",
+    "0 mm",
+    "18.2 mm"
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "12.0 mm",
+      "4 mm"
+     ],
+     "ghost": true
+    }
+   ],
+   "mass": "0.01 g"
+  }
+ },
+ "magnets": {
+  "click_foot0_a": {
+   "grade": "N35",
+   "north": [
+    0,
+    0,
+    1
+   ]
+  },
+  "click_foot0_b": {
+   "grade": "N35",
+   "north": [
+    0,
+    0,
+    1
+   ]
+  },
+  "click_leg0_a": {
+   "grade": "N35",
+   "north": [
+    0,
+    0,
+    1
+   ]
+  },
+  "click_leg0_b": {
+   "grade": "N35",
+   "north": [
+    0,
+    0,
+    1
+   ]
+  },
+  "click_hand0_a": {
+   "grade": "N35",
+   "north": [
+    0,
+    0,
+    1
+   ]
+  },
+  "click_hand0_b": {
+   "grade": "N35",
+   "north": [
+    0,
+    0,
+    1
+   ]
+  },
+  "click_arm0_a": {
+   "grade": "N35",
+   "north": [
+    0,
+    0,
+    1
+   ]
+  },
+  "click_arm0_b": {
+   "grade": "N35",
+   "north": [
+    0,
+    0,
+    1
+   ]
+  },
+  "click_foot1_a": {
+   "grade": "N35",
+   "north": [
+    0,
+    0,
+    1
+   ]
+  },
+  "click_foot1_b": {
+   "grade": "N35",
+   "north": [
+    0,
+    0,
+    1
+   ]
+  },
+  "click_leg1_a": {
+   "grade": "N35",
+   "north": [
+    0,
+    0,
+    1
+   ]
+  },
+  "click_leg1_b": {
+   "grade": "N35",
+   "north": [
+    0,
+    0,
+    1
+   ]
+  },
+  "click_hand1_a": {
+   "grade": "N35",
+   "north": [
+    0,
+    0,
+    1
+   ]
+  },
+  "click_hand1_b": {
+   "grade": "N35",
+   "north": [
+    0,
+    0,
+    1
+   ]
+  },
+  "click_arm1_a": {
+   "grade": "N35",
+   "north": [
+    0,
+    0,
+    1
+   ]
+  },
+  "click_arm1_b": {
+   "grade": "N35",
+   "north": [
+    0,
+    0,
+    1
+   ]
+  },
+  "click_neck_a": {
+   "grade": "N35",
+   "north": [
+    0,
+    0,
+    1
+   ]
+  },
+  "click_neck_b": {
+   "grade": "N35",
+   "north": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "actors": {
+  "kid": {
+   "model": "boy",
+   "size": 0.65,
+   "at": [
+    0,
+    "290 mm",
+    0
+   ],
+   "facing": "-90 deg",
+   "pose": "crouch"
+  }
+ },
+ "grips": {
+  "head": {
+   "kind": "claw",
+   "at": [
+    "0 mm",
+    0,
+    "32 mm"
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ]
+  },
+  "body": {
+   "kind": "claw",
+   "at": [
+    "0 mm",
+    0,
+    "70 mm"
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ]
+  },
+  "arms": {
+   "kind": "claw",
+   "at": [
+    "0 mm",
+    0,
+    "46 mm"
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ]
+  },
+  "hands": {
+   "kind": "claw",
+   "at": [
+    "0 mm",
+    0,
+    "32 mm"
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ]
+  },
+  "legs": {
+   "kind": "claw",
+   "at": [
+    "0 mm",
+    0,
+    "42 mm"
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ]
+  },
+  "feet": {
+   "kind": "claw",
+   "at": [
+    "0 mm",
+    0,
+    "24 mm"
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "24 deg",
+   "9 deg"
+  ],
+  "at": [
+   0,
+   0,
+   "92 mm"
+  ],
+  "span": "460 mm"
+ },
+ "scenes": [
+  {
+   "title": "Build it",
+   "duration": "22 s",
+   "expect": [
+    "head on body",
+    "hands on arms",
+    "arms on body",
+    "legs on body",
+    "feet on legs and the floor",
+    "design stays upright"
+   ],
+   "inputs": [
+    "body.arm_fit <= 0.8 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.4 s",
+     "for": "8.2 s",
+     "carry": "body",
+     "to": [
+      "0 mm",
+      "0 mm",
+      "54.3 mm"
+     ],
+     "by": "kid.hand_r",
+     "lift": "0 mm",
+     "button": "Take it apart"
+    },
+    {
+     "t": "0.6 s",
+     "for": "1.2 s",
+     "camera": {
+      "from": [
+       "20 deg",
+       "11 deg"
+      ],
+      "at": [
+       0,
+       "40 mm",
+       "200 mm"
+      ],
+      "span": "950 mm"
+     }
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.3 s",
+     "carry": "head",
+     "to": [
+      "0 mm",
+      "-170 mm",
+      "1.5 mm"
+     ],
+     "by": "kid.hand_l",
+     "lift": "40 mm"
+    },
+    {
+     "t": "2.4 s",
+     "for": "1.3 s",
+     "carry": "hands[0]",
+     "to": [
+      "180 mm",
+      "-100 mm",
+      "1.5 mm"
+     ],
+     "by": "kid.hand_l",
+     "lift": "40 mm"
+    },
+    {
+     "t": "4.0 s",
+     "for": "1.3 s",
+     "carry": "hands[1]",
+     "to": [
+      "-180 mm",
+      "-100 mm",
+      "1.5 mm"
+     ],
+     "by": "kid.hand_l",
+     "lift": "40 mm"
+    },
+    {
+     "t": "5.6 s",
+     "for": "1.3 s",
+     "carry": "arms[0]",
+     "to": [
+      "195 mm",
+      "20 mm",
+      "1.5 mm"
+     ],
+     "by": "kid.hand_l",
+     "lift": "75 mm"
+    },
+    {
+     "t": "7.2 s",
+     "for": "1.3 s",
+     "carry": "arms[1]",
+     "to": [
+      "-195 mm",
+      "20 mm",
+      "1.5 mm"
+     ],
+     "by": "kid.hand_l",
+     "lift": "75 mm"
+    },
+    {
+     "t": "9.4 s",
+     "for": "11.8 s",
+     "carry": "body",
+     "to": [
+      "0 mm",
+      "0 mm",
+      "54.3 mm"
+     ],
+     "by": "kid.hand_r",
+     "lift": "0 mm",
+     "button": "Build it"
+    },
+    {
+     "t": "9.6 s",
+     "for": "1.3 s",
+     "carry": "arms[0]",
+     "to": [
+      "body",
+      "87.5 mm",
+      "0 mm",
+      "78 mm"
+     ],
+     "by": "kid.hand_l",
+     "lift": "30 mm"
+    },
+    {
+     "t": "11.0 s",
+     "for": "0.6 s",
+     "carry": "arms[0]",
+     "to": [
+      "body",
+      "87.5 mm",
+      "0 mm",
+      "34 mm"
+     ],
+     "by": "kid.hand_l",
+     "lift": "0 mm"
+    },
+    {
+     "t": "11.8 s",
+     "for": "1.3 s",
+     "carry": "arms[1]",
+     "to": [
+      "body",
+      "-87.5 mm",
+      "0 mm",
+      "78 mm"
+     ],
+     "by": "kid.hand_l",
+     "lift": "30 mm"
+    },
+    {
+     "t": "13.2 s",
+     "for": "0.6 s",
+     "carry": "arms[1]",
+     "to": [
+      "body",
+      "-87.5 mm",
+      "0 mm",
+      "34 mm"
+     ],
+     "by": "kid.hand_l",
+     "lift": "0 mm"
+    },
+    {
+     "t": "14.0 s",
+     "for": "1.3 s",
+     "carry": "hands[0]",
+     "to": [
+      "arms[0]",
+      "0 mm",
+      "0 mm",
+      "57 mm"
+     ],
+     "by": "kid.hand_l",
+     "lift": "40 mm"
+    },
+    {
+     "t": "15.4 s",
+     "for": "0.6 s",
+     "carry": "hands[0]",
+     "to": [
+      "arms[0]",
+      "0 mm",
+      "0 mm",
+      "40 mm"
+     ],
+     "by": "kid.hand_l",
+     "lift": "0 mm"
+    },
+    {
+     "t": "16.2 s",
+     "for": "1.3 s",
+     "carry": "hands[1]",
+     "to": [
+      "arms[1]",
+      "0 mm",
+      "0 mm",
+      "57 mm"
+     ],
+     "by": "kid.hand_l",
+     "lift": "40 mm"
+    },
+    {
+     "t": "17.6 s",
+     "for": "0.6 s",
+     "carry": "hands[1]",
+     "to": [
+      "arms[1]",
+      "0 mm",
+      "0 mm",
+      "40 mm"
+     ],
+     "by": "kid.hand_l",
+     "lift": "0 mm"
+    },
+    {
+     "t": "18.4 s",
+     "for": "1.3 s",
+     "carry": "head",
+     "to": [
+      "body",
+      "0 mm",
+      "0 mm",
+      "91 mm"
+     ],
+     "by": "kid.hand_l",
+     "lift": "40 mm"
+    },
+    {
+     "t": "19.8 s",
+     "for": "0.6 s",
+     "carry": "head",
+     "to": [
+      "body",
+      "0 mm",
+      "0 mm",
+      "74 mm"
+     ],
+     "by": "kid.hand_l",
+     "lift": "0 mm"
+    }
+   ]
+  },
+  {
+   "title": "Turn it and carry it",
+   "duration": "10.5 s",
+   "expect": [
+    "head on body",
+    "hands on arms",
+    "arms on body",
+    "legs on body",
+    "feet on legs and the floor",
+    "design stays upright"
+   ],
+   "inputs": [],
+   "steps": [
+    {
+     "t": "0.3 s",
+     "for": "5.2 s",
+     "carry": "body",
+     "to": [
+      "0 mm",
+      "0 mm",
+      "54 mm"
+     ],
+     "by": "kid.hand_r",
+     "lift": "0 mm",
+     "button": "Turn the hands"
+    },
+    {
+     "t": "0.2 s",
+     "for": "1 s",
+     "camera": {
+      "from": [
+       "20 deg",
+       "11 deg"
+      ],
+      "at": [
+       0,
+       0,
+       "130 mm"
+      ],
+      "span": "620 mm"
+     }
+    },
+    {
+     "t": "0.6 s",
+     "for": "1.2 s",
+     "carry": "hands[0]",
+     "to": [
+      "arms[0]",
+      "0 mm",
+      "0 mm",
+      "40.2 mm"
+     ],
+     "by": "kid.hand_l",
+     "lift": "0 mm",
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ]
+    },
+    {
+     "t": "2.2 s",
+     "for": "1.2 s",
+     "carry": "hands[1]",
+     "to": [
+      "arms[1]",
+      "0 mm",
+      "0 mm",
+      "40.2 mm"
+     ],
+     "by": "kid.hand_l",
+     "lift": "0 mm",
+     "turn": [
+      0,
+      0,
+      "-90 deg"
+     ]
+    },
+    {
+     "t": "3.8 s",
+     "for": "1.2 s",
+     "carry": "head",
+     "to": [
+      "body",
+      "0 mm",
+      "0 mm",
+      "74.2 mm"
+     ],
+     "by": "kid.hand_l",
+     "lift": "0 mm",
+     "turn": [
+      0,
+      0,
+      "35 deg"
+     ]
+    },
+    {
+     "t": "5.9 s",
+     "for": "1.6 s",
+     "carry": "head",
+     "to": [
+      "0 mm",
+      "-120 mm",
+      "175 mm"
+     ],
+     "by": "kid.hand_l",
+     "lift": "0 mm",
+     "button": "Carry it by the head"
+    },
+    {
+     "t": "7.5 s",
+     "for": "1.9 s",
+     "carry": "head",
+     "to": [
+      "0 mm",
+      "0 mm",
+      "128.3 mm"
+     ],
+     "by": "kid.hand_l",
+     "lift": "0 mm"
+    }
+   ]
+  },
+  {
+   "title": "Another child hits it",
+   "duration": "7 s",
+   "expect": [
+    "head on body",
+    "hands on arms",
+    "arms on body",
+    "legs on body",
+    "feet on legs and the floor"
+   ],
+   "inputs": [],
+   "actors": {
+    "kid": {
+     "model": "boy",
+     "size": 0.65,
+     "at": [
+      "-400 mm",
+      "150 mm",
+      0
+     ],
+     "facing": "0 deg",
+     "pose": "crouch"
+    },
+    "other": {
+     "model": "girl",
+     "size": 0.65,
+     "at": [
+      0,
+      "-330 mm",
+      0
+     ],
+     "facing": "90 deg",
+     "pose": "crouch"
+    }
+   },
+   "camera": {
+    "from": [
+     "78 deg",
+     "14 deg"
+    ],
+    "at": [
+     0,
+     "40 mm",
+     "150 mm"
+    ],
+    "span": "1150 mm"
+   },
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "0.1 s",
+     "push": [
+      "body",
+      "0 mm",
+      "-35 mm",
+      "60 mm"
+     ],
+     "force": [
+      "0 N",
+      "10 N",
+      "0 N"
+     ],
+     "by": "other.hand_r",
+     "button": "Hit it"
+    },
+    {
+     "t": "3.0 s",
+     "for": "2.2 s",
+     "carry": "body",
+     "to": [
+      "0 mm",
+      "150.0 mm",
+      "60.0 mm"
+     ],
+     "by": "kid.hand_l",
+     "lift": "60 mm",
+     "turn": [
+      0,
+      0,
+      0
+     ],
+     "button": "Stand it up again"
+    },
+    {
+     "t": "5.3 s",
+     "for": "0.8 s",
+     "carry": "body",
+     "to": [
+      "0 mm",
+      "150.0 mm",
+      "54 mm"
+     ],
+     "by": "kid.hand_l",
+     "lift": "0 mm"
+    }
+   ]
+  }
+ ]
+}

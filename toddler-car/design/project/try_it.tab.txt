@@ -1,0 +1,917 @@
+{
+ "title": "Try it",
+ "about": "Desmóntalo, vuelve a montarlo y hazlo rodar",
+ "show": "world",
+ "format": "4.156",
+ "physics": 8,
+ "result": "simulated",
+ "place": "playroom",
+ "design": {
+  "loose": [
+   "body",
+   "cabin"
+  ],
+  "standIns": {
+   "chassis": [
+    {
+     "box": [
+      "56 mm",
+      "(chassis.car_length / 2 - 9 mm) - (0 mm - (chassis.car_length / 2 - 9 mm))",
+      "(chassis.deck_z) - (chassis.floor_z)"
+     ],
+     "at": [
+      0,
+      "((0 mm - (chassis.car_length / 2 - 9 mm)) + (chassis.car_length / 2 - 9 mm)) / 2",
+      "((chassis.floor_z) + (chassis.deck_z)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(chassis.car_width / 2 - 8 mm) - (0 mm - (chassis.car_width / 2 - 8 mm))",
+      "(chassis.car_length / 2) - (chassis.car_length / 2 - 9 mm)",
+      "(chassis.deck_z) - (chassis.floor_z)"
+     ],
+     "at": [
+      "((0 mm - (chassis.car_width / 2 - 8 mm)) + (chassis.car_width / 2 - 8 mm)) / 2",
+      "((chassis.car_length / 2 - 9 mm) + (chassis.car_length / 2)) / 2",
+      "((chassis.floor_z) + (chassis.deck_z)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(chassis.car_width / 2 - 8 mm) - (0 mm - (chassis.car_width / 2 - 8 mm))",
+      "(0 mm - (chassis.car_length / 2 - 9 mm)) - (0 mm - (chassis.car_length / 2))",
+      "(chassis.deck_z) - (chassis.floor_z)"
+     ],
+     "at": [
+      "((0 mm - (chassis.car_width / 2 - 8 mm)) + (chassis.car_width / 2 - 8 mm)) / 2",
+      "((0 mm - (chassis.car_length / 2)) + (0 mm - (chassis.car_length / 2 - 9 mm))) / 2",
+      "((chassis.floor_z) + (chassis.deck_z)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(chassis.car_width / 2 - 1 mm) - 28 mm",
+      "22 mm",
+      "(chassis.deck_z) - (chassis.floor_z)"
+     ],
+     "at": [
+      "(28 mm + (chassis.car_width / 2 - 1 mm)) / 2",
+      0,
+      "((chassis.floor_z) + (chassis.deck_z)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "-28 mm - (0 mm - (chassis.car_width / 2 - 1 mm))",
+      "22 mm",
+      "(chassis.deck_z) - (chassis.floor_z)"
+     ],
+     "at": [
+      "((0 mm - (chassis.car_width / 2 - 1 mm)) + -28 mm) / 2",
+      0,
+      "((chassis.floor_z) + (chassis.deck_z)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(chassis.post_w / 2) - (0 mm - (chassis.post_w / 2))",
+      "((chassis.post_l - chassis.post_w) / 2) - (0 mm - ((chassis.post_l - chassis.post_w) / 2))",
+      "(body.top_z - 2 mm) - (chassis.deck_z)"
+     ],
+     "at": [
+      "((0 mm - (chassis.post_w / 2)) + (chassis.post_w / 2)) / 2",
+      "((0 mm - ((chassis.post_l - chassis.post_w) / 2)) + ((chassis.post_l - chassis.post_w) / 2)) / 2",
+      "((chassis.deck_z) + (body.top_z - 2 mm)) / 2"
+     ]
+    },
+    {
+     "cylinder": [
+      "chassis.post_w",
+      "(body.top_z - 2 mm) - (chassis.deck_z)"
+     ],
+     "at": [
+      0,
+      "(chassis.post_l - chassis.post_w) / 2",
+      "((chassis.deck_z) + (body.top_z - 2 mm)) / 2"
+     ]
+    },
+    {
+     "cylinder": [
+      "chassis.post_w",
+      "(body.top_z - 2 mm) - (chassis.deck_z)"
+     ],
+     "at": [
+      0,
+      "0 mm - ((chassis.post_l - chassis.post_w) / 2)",
+      "((chassis.deck_z) + (body.top_z - 2 mm)) / 2"
+     ]
+    },
+    {
+     "cylinder": [
+      "chassis.post_w - 1 mm",
+      "(body.top_z + 16 mm) - (body.top_z - 2 mm)"
+     ],
+     "at": [
+      0,
+      0,
+      "((body.top_z - 2 mm) + (body.top_z + 16 mm)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(chassis.post_w / 2) - (0 mm - (chassis.post_w / 2))",
+      "((chassis.post_l - chassis.post_w) / 2) - (0 mm - ((chassis.post_l - chassis.post_w) / 2))",
+      "(chassis.post_top - 1 mm) - (body.top_z + 16 mm)"
+     ],
+     "at": [
+      "((0 mm - (chassis.post_w / 2)) + (chassis.post_w / 2)) / 2",
+      "((0 mm - ((chassis.post_l - chassis.post_w) / 2)) + ((chassis.post_l - chassis.post_w) / 2)) / 2",
+      "((body.top_z + 16 mm) + (chassis.post_top - 1 mm)) / 2"
+     ]
+    },
+    {
+     "cylinder": [
+      "chassis.post_w",
+      "(chassis.post_top - 1 mm) - (body.top_z + 16 mm)"
+     ],
+     "at": [
+      0,
+      "(chassis.post_l - chassis.post_w) / 2",
+      "((body.top_z + 16 mm) + (chassis.post_top - 1 mm)) / 2"
+     ]
+    },
+    {
+     "cylinder": [
+      "chassis.post_w",
+      "(chassis.post_top - 1 mm) - (body.top_z + 16 mm)"
+     ],
+     "at": [
+      0,
+      "0 mm - ((chassis.post_l - chassis.post_w) / 2)",
+      "((body.top_z + 16 mm) + (chassis.post_top - 1 mm)) / 2"
+     ]
+    },
+    {
+     "prism": [
+      [
+       "-18.5 mm",
+       "body.top_z + 7 mm"
+      ],
+      [
+       "18.5 mm",
+       "body.top_z + 7 mm"
+      ],
+      [
+       "chassis.post_l / 2 - 0.5 mm",
+       "body.top_z + 16 mm"
+      ],
+      [
+       "0 mm - (chassis.post_l / 2 - 0.5 mm)",
+       "body.top_z + 16 mm"
+      ]
+     ],
+     "width": "14 mm",
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ]
+    }
+   ],
+   "body": [
+    {
+     "box": [
+      "58 mm",
+      "(chassis.car_length / 2 - 11 mm) - (chassis.post_l / 2 + 0.75 mm)",
+      "(body.top_z) - (chassis.deck_z + 5.1 mm)"
+     ],
+     "at": [
+      0,
+      "((chassis.post_l / 2 + 0.75 mm) + (chassis.car_length / 2 - 11 mm)) / 2",
+      "((chassis.deck_z + 5.1 mm) + (body.top_z)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "58 mm",
+      "(0 mm - (chassis.post_l / 2 + 0.75 mm)) - (0 mm - (chassis.car_length / 2 - 11 mm))",
+      "(body.top_z) - (chassis.deck_z + 5.1 mm)"
+     ],
+     "at": [
+      0,
+      "((0 mm - (chassis.car_length / 2 - 11 mm)) + (0 mm - (chassis.post_l / 2 + 0.75 mm))) / 2",
+      "((chassis.deck_z + 5.1 mm) + (body.top_z)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(chassis.car_width / 2 - 10 mm) - (0 mm - (chassis.car_width / 2 - 10 mm))",
+      "(chassis.car_length / 2 - 1 mm) - (chassis.car_length / 2 - 9 mm)",
+      "(chassis.deck_z + 13 mm) - (chassis.deck_z)"
+     ],
+     "at": [
+      "((0 mm - (chassis.car_width / 2 - 10 mm)) + (chassis.car_width / 2 - 10 mm)) / 2",
+      "((chassis.car_length / 2 - 9 mm) + (chassis.car_length / 2 - 1 mm)) / 2",
+      "((chassis.deck_z) + (chassis.deck_z + 13 mm)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(chassis.car_width / 2 - 10 mm) - (0 mm - (chassis.car_width / 2 - 10 mm))",
+      "(0 mm - (chassis.car_length / 2 - 9 mm)) - (0 mm - (chassis.car_length / 2 - 1 mm))",
+      "(chassis.deck_z + 13 mm) - (chassis.deck_z)"
+     ],
+     "at": [
+      "((0 mm - (chassis.car_width / 2 - 10 mm)) + (chassis.car_width / 2 - 10 mm)) / 2",
+      "((0 mm - (chassis.car_length / 2 - 1 mm)) + (0 mm - (chassis.car_length / 2 - 9 mm))) / 2",
+      "((chassis.deck_z) + (chassis.deck_z + 13 mm)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "29 mm - (chassis.post_w / 2 + 0.75 mm)",
+      "56 mm",
+      "(body.top_z) - (chassis.deck_z + 5.1 mm)"
+     ],
+     "at": [
+      "((chassis.post_w / 2 + 0.75 mm) + 29 mm) / 2",
+      0,
+      "((chassis.deck_z + 5.1 mm) + (body.top_z)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(0 mm - (chassis.post_w / 2 + 0.75 mm)) - -29 mm",
+      "56 mm",
+      "(body.top_z) - (chassis.deck_z + 5.1 mm)"
+     ],
+     "at": [
+      "(-29 mm + (0 mm - (chassis.post_w / 2 + 0.75 mm))) / 2",
+      0,
+      "((chassis.deck_z + 5.1 mm) + (body.top_z)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(chassis.car_width / 2) - (chassis.post_w / 2 + 0.75 mm)",
+      "22 mm",
+      "(body.top_z) - (chassis.deck_z)"
+     ],
+     "at": [
+      "((chassis.post_w / 2 + 0.75 mm) + (chassis.car_width / 2)) / 2",
+      0,
+      "((chassis.deck_z) + (body.top_z)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(0 mm - (chassis.post_w / 2 + 0.75 mm)) - (0 mm - (chassis.car_width / 2))",
+      "22 mm",
+      "(body.top_z) - (chassis.deck_z)"
+     ],
+     "at": [
+      "((0 mm - (chassis.car_width / 2)) + (0 mm - (chassis.post_w / 2 + 0.75 mm))) / 2",
+      0,
+      "((chassis.deck_z) + (body.top_z)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(chassis.car_width / 2) - 29 mm",
+      "(chassis.car_length / 2 - 15 mm) - (0 mm - (chassis.car_length / 2 - 15 mm))",
+      "(body.top_z) - (body.top_z - 6.5 mm)"
+     ],
+     "at": [
+      "(29 mm + (chassis.car_width / 2)) / 2",
+      "((0 mm - (chassis.car_length / 2 - 15 mm)) + (chassis.car_length / 2 - 15 mm)) / 2",
+      "((body.top_z - 6.5 mm) + (body.top_z)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "-29 mm - (0 mm - (chassis.car_width / 2))",
+      "(chassis.car_length / 2 - 15 mm) - (0 mm - (chassis.car_length / 2 - 15 mm))",
+      "(body.top_z) - (body.top_z - 6.5 mm)"
+     ],
+     "at": [
+      "((0 mm - (chassis.car_width / 2)) + -29 mm) / 2",
+      "((0 mm - (chassis.car_length / 2 - 15 mm)) + (chassis.car_length / 2 - 15 mm)) / 2",
+      "((body.top_z - 6.5 mm) + (body.top_z)) / 2"
+     ]
+    }
+   ],
+   "cabin": [
+    {
+     "prism": [
+      [
+       "chassis.post_w / 2 + 0.75 mm",
+       "cabin.base_z"
+      ],
+      [
+       "cabin.length / 2 - 1 mm",
+       "cabin.base_z"
+      ],
+      [
+       "cabin.length / 2 - 4 mm",
+       "cabin.base_z + 14 mm"
+      ],
+      [
+       "chassis.post_l / 2 + 1.25 mm",
+       "cabin.base_z + 14 mm"
+      ],
+      [
+       "chassis.post_w / 2 + 0.75 mm",
+       "cabin.base_z + 4.5 mm"
+      ]
+     ],
+     "width": "56 mm",
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ]
+    },
+    {
+     "prism": [
+      [
+       "chassis.post_w / 2 + 0.75 mm",
+       "cabin.base_z"
+      ],
+      [
+       "cabin.length / 2 - 1 mm",
+       "cabin.base_z"
+      ],
+      [
+       "cabin.length / 2 - 4 mm",
+       "cabin.base_z + 14 mm"
+      ],
+      [
+       "chassis.post_l / 2 + 1.25 mm",
+       "cabin.base_z + 14 mm"
+      ],
+      [
+       "chassis.post_w / 2 + 0.75 mm",
+       "cabin.base_z + 4.5 mm"
+      ]
+     ],
+     "width": "56 mm",
+     "turn": [
+      0,
+      0,
+      "-90 deg"
+     ]
+    },
+    {
+     "box": [
+      "(cabin.width / 2 - 1 mm) - (chassis.post_l / 2 + 1.25 mm)",
+      "56 mm",
+      "(cabin.base_z + 14 mm) - (cabin.base_z)"
+     ],
+     "at": [
+      "((chassis.post_l / 2 + 1.25 mm) + (cabin.width / 2 - 1 mm)) / 2",
+      0,
+      "((cabin.base_z) + (cabin.base_z + 14 mm)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(0 mm - (chassis.post_l / 2 + 1.25 mm)) - (0 mm - (cabin.width / 2 - 1 mm))",
+      "56 mm",
+      "(cabin.base_z + 14 mm) - (cabin.base_z)"
+     ],
+     "at": [
+      "((0 mm - (cabin.width / 2 - 1 mm)) + (0 mm - (chassis.post_l / 2 + 1.25 mm))) / 2",
+      0,
+      "((cabin.base_z) + (cabin.base_z + 14 mm)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(cabin.width / 2 - 4 mm) - (chassis.post_l / 2 + 1.25 mm)",
+      "56 mm",
+      "(cabin.base_z + 36 mm) - (cabin.base_z + 14 mm)"
+     ],
+     "at": [
+      "((chassis.post_l / 2 + 1.25 mm) + (cabin.width / 2 - 4 mm)) / 2",
+      0,
+      "((cabin.base_z + 14 mm) + (cabin.base_z + 36 mm)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "(0 mm - (chassis.post_l / 2 + 1.25 mm)) - (0 mm - (cabin.width / 2 - 4 mm))",
+      "56 mm",
+      "(cabin.base_z + 36 mm) - (cabin.base_z + 14 mm)"
+     ],
+     "at": [
+      "((0 mm - (cabin.width / 2 - 4 mm)) + (0 mm - (chassis.post_l / 2 + 1.25 mm))) / 2",
+      0,
+      "((cabin.base_z + 14 mm) + (cabin.base_z + 36 mm)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "56 mm",
+      "(cabin.length / 2 - 4 mm) - (chassis.post_l / 2 + 2 mm)",
+      "(cabin.base_z + 36 mm) - (cabin.base_z + 14 mm)"
+     ],
+     "at": [
+      0,
+      "((chassis.post_l / 2 + 2 mm) + (cabin.length / 2 - 4 mm)) / 2",
+      "((cabin.base_z + 14 mm) + (cabin.base_z + 36 mm)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "56 mm",
+      "(0 mm - (chassis.post_l / 2 + 2 mm)) - (0 mm - (cabin.length / 2 - 4 mm))",
+      "(cabin.base_z + 36 mm) - (cabin.base_z + 14 mm)"
+     ],
+     "at": [
+      0,
+      "((0 mm - (cabin.length / 2 - 4 mm)) + (0 mm - (chassis.post_l / 2 + 2 mm))) / 2",
+      "((cabin.base_z + 14 mm) + (cabin.base_z + 36 mm)) / 2"
+     ]
+    },
+    {
+     "box": [
+      "56 mm",
+      "56 mm",
+      "(cabin.zmax) - (cabin.zmax - 5.5 mm)"
+     ],
+     "at": [
+      0,
+      0,
+      "((cabin.zmax - 5.5 mm) + (cabin.zmax)) / 2"
+     ]
+    }
+   ],
+   "right_wheels": [
+    {
+     "cylinder": [
+      "2 * chassis.wheel_z",
+      "(right_wheels.width) - 0 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "(0 mm + (right_wheels.width)) / 2"
+     ]
+    },
+    {
+     "cylinder": [
+      "chassis.axle_d",
+      "(right_wheels.width + 11 mm) - (right_wheels.width)"
+     ],
+     "at": [
+      0,
+      0,
+      "((right_wheels.width) + (right_wheels.width + 11 mm)) / 2"
+     ]
+    },
+    {
+     "cylinder": [
+      "chassis.collar_d",
+      "(right_wheels.width + 19 mm) - (right_wheels.width + 11 mm)"
+     ],
+     "at": [
+      0,
+      0,
+      "((right_wheels.width + 11 mm) + (right_wheels.width + 19 mm)) / 2"
+     ]
+    }
+   ],
+   "left_wheels": [
+    {
+     "cylinder": [
+      "2 * chassis.wheel_z",
+      "(left_wheels.width) - 0 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "(0 mm + (left_wheels.width)) / 2"
+     ]
+    },
+    {
+     "cylinder": [
+      "chassis.axle_d",
+      "(left_wheels.width + 11 mm) - (left_wheels.width)"
+     ],
+     "at": [
+      0,
+      0,
+      "((left_wheels.width) + (left_wheels.width + 11 mm)) / 2"
+     ]
+    },
+    {
+     "cylinder": [
+      "chassis.collar_d",
+      "(left_wheels.width + 19 mm) - (left_wheels.width + 11 mm)"
+     ],
+     "at": [
+      0,
+      0,
+      "((left_wheels.width + 11 mm) + (left_wheels.width + 19 mm)) / 2"
+     ]
+    }
+   ]
+  }
+ },
+ "props": {
+  "block_a": {
+   "model": "toy_block",
+   "at": [
+    "-190 mm",
+    "-90 mm",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "20 deg"
+   ]
+  },
+  "block_b": {
+   "model": "toy_block",
+   "at": [
+    "-245 mm",
+    "-60 mm",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "-12 deg"
+   ]
+  },
+  "block_c": {
+   "model": "toy_block",
+   "at": [
+    "-217 mm",
+    "-75 mm",
+    "41 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "5 deg"
+   ]
+  },
+  "teddy": {
+   "model": "teddy",
+   "at": [
+    "-360 mm",
+    "150 mm",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "30 deg"
+   ]
+  }
+ },
+ "actors": {
+  "kid": {
+   "model": "girl",
+   "size": 0.65,
+   "at": [
+    "-60 mm",
+    "470 mm",
+    0
+   ],
+   "facing": "-90 deg",
+   "pose": "sit"
+  }
+ },
+ "grips": {
+  "cabin": {
+   "kind": "claw",
+   "at": [
+    0,
+    0,
+    "cabin.zmax - 12 mm"
+   ],
+   "from": [
+    0,
+    0.3,
+    1
+   ],
+   "thumb": [
+    1,
+    0,
+    0
+   ]
+  },
+  "body": {
+   "kind": "claw",
+   "at": [
+    0,
+    "52 mm",
+    "body.zmax - 12 mm"
+   ],
+   "from": [
+    0,
+    0.5,
+    1
+   ],
+   "thumb": [
+    1,
+    0,
+    0
+   ]
+  },
+  "chassis": {
+   "kind": "claw",
+   "at": [
+    0,
+    0,
+    "chassis.zmax - 8 mm"
+   ],
+   "from": [
+    0,
+    0.3,
+    1
+   ],
+   "thumb": [
+    1,
+    0,
+    0
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "48 deg",
+   "14 deg"
+  ],
+  "at": [
+   "20 mm",
+   "20 mm",
+   "100 mm"
+  ],
+  "span": "700 mm"
+ },
+ "scenes": [
+  {
+   "title": "Montar el coche",
+   "duration": "13.5 s",
+   "expect": [
+    "design stays upright",
+    "travel of cabin under 8 mm",
+    "travel of body under 8 mm",
+    "body on chassis",
+    "cabin on body"
+   ],
+   "inputs": [
+    "155 mm <= chassis.ysize <= 200 mm",
+    "90 mm <= chassis.xsize <= 110 mm",
+    "44 mm <= cabin.zsize <= 56 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "0.8 s",
+     "carry": "cabin",
+     "to": [
+      "chassis",
+      0,
+      0,
+      "1.5 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ],
+     "lift": 0,
+     "button": "Desmontar y montar"
+    },
+    {
+     "t": "1.4 s",
+     "for": "0.7 s",
+     "carry": "cabin",
+     "to": [
+      "chassis",
+      0,
+      0,
+      "120 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ],
+     "lift": 0
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.9 s",
+     "carry": "cabin",
+     "to": [
+      "-70 mm",
+      "-185 mm",
+      "1.5 mm - cabin.zmin"
+     ],
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ]
+    },
+    {
+     "t": "3.7 s",
+     "for": "0.7 s",
+     "carry": "body",
+     "to": [
+      "chassis",
+      0,
+      0,
+      "75 mm"
+     ],
+     "lift": 0
+    },
+    {
+     "t": "4.4 s",
+     "for": "0.9 s",
+     "carry": "body",
+     "to": [
+      "200 mm",
+      "50 mm",
+      "1.5 mm - body.zmin"
+     ]
+    },
+    {
+     "t": "6 s",
+     "for": "0.9 s",
+     "carry": "body",
+     "to": [
+      "chassis",
+      0,
+      0,
+      "75 mm"
+     ]
+    },
+    {
+     "t": "6.9 s",
+     "for": "0.7 s",
+     "carry": "body",
+     "to": [
+      "chassis",
+      0,
+      0,
+      "0.5 mm"
+     ],
+     "lift": 0
+    },
+    {
+     "t": "8.3 s",
+     "for": "0.9 s",
+     "carry": "cabin",
+     "to": [
+      "chassis",
+      0,
+      0,
+      "120 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ]
+    },
+    {
+     "t": "9.2 s",
+     "for": "0.8 s",
+     "carry": "cabin",
+     "to": [
+      "chassis",
+      0,
+      0,
+      "1.5 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ],
+     "lift": 0
+    },
+    {
+     "t": "10 s",
+     "for": "0.9 s",
+     "carry": "cabin",
+     "to": [
+      "chassis",
+      0,
+      0,
+      "1 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      0
+     ],
+     "lift": 0
+    },
+    {
+     "t": "11.4 s",
+     "for": "1.5 s",
+     "actor": "kid",
+     "pose": "clap",
+     "look": "design"
+    }
+   ]
+  },
+  {
+   "title": "Hacerlo rodar",
+   "duration": "4 s",
+   "expect": [
+    "travel of design over 200 mm",
+    "design stays upright",
+    "body on chassis",
+    "cabin on body"
+   ],
+   "inputs": [
+    "155 mm <= chassis.ysize <= 200 mm",
+    "90 mm <= chassis.xsize <= 110 mm",
+    "44 mm <= cabin.zsize <= 56 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "0.35 s",
+     "push": [
+      "chassis",
+      0,
+      "chassis.ymax",
+      "30 mm"
+     ],
+     "force": [
+      0,
+      "-2.2 N",
+      0
+     ],
+     "button": "Empujar"
+    }
+   ],
+   "camera": {
+    "from": [
+     "40 deg",
+     "13 deg"
+    ],
+    "at": [
+     "chassis",
+     0,
+     0,
+     "50 mm"
+    ],
+    "span": "620 mm"
+   }
+  },
+  {
+   "title": "Levantar por el techo",
+   "duration": "4.5 s",
+   "expect": [
+    "design stays upright",
+    "body on chassis",
+    "cabin on body"
+   ],
+   "inputs": [
+    "155 mm <= chassis.ysize <= 200 mm",
+    "90 mm <= chassis.xsize <= 110 mm",
+    "44 mm <= cabin.zsize <= 56 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "1 s",
+     "carry": "cabin",
+     "to": [
+      0,
+      0,
+      "150 mm"
+     ],
+     "lift": 0,
+     "hold": "1 s",
+     "button": "Levantar",
+     "most": "30 N"
+    },
+    {
+     "t": "2.6 s",
+     "for": "1 s",
+     "carry": "cabin",
+     "to": [
+      0,
+      0,
+      "2 mm"
+     ],
+     "lift": 0,
+     "most": "30 N"
+    }
+   ]
+  }
+ ]
+}

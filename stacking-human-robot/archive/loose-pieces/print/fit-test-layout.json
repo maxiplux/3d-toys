@@ -1,0 +1,141 @@
+{
+ "plates": [
+  "Fit test"
+ ],
+ "by_object": false,
+ "bed_type": "Textured PEI Plate",
+ "colors": [
+  "#FFFFFF",
+  "#2FB5B5",
+  "#C8323C",
+  "#FFC400"
+ ],
+ "objects": [
+  {
+   "name": "peg",
+   "plate": 1,
+   "slot": 1,
+   "settings": {
+    "wall_loops": 4,
+    "sparse_infill_density": "15%",
+    "layer_height": 0.2
+   },
+   "parts": [
+    {
+     "name": "peg",
+     "stl": "../models/stl/fit-test/peg.stl",
+     "at": [
+      70,
+      80
+     ],
+     "rot": 0
+    }
+   ]
+  },
+  {
+   "name": "ring1",
+   "plate": 1,
+   "slot": 1,
+   "settings": {
+    "wall_loops": 4,
+    "sparse_infill_density": "15%",
+    "layer_height": 0.2
+   },
+   "parts": [
+    {
+     "name": "ring1",
+     "stl": "../models/stl/fit-test/ring1.stl",
+     "at": [
+      128,
+      80
+     ],
+     "rot": 0
+    }
+   ]
+  },
+  {
+   "name": "ring2",
+   "plate": 1,
+   "slot": 1,
+   "settings": {
+    "wall_loops": 4,
+    "sparse_infill_density": "15%",
+    "layer_height": 0.2
+   },
+   "parts": [
+    {
+     "name": "ring2",
+     "stl": "../models/stl/fit-test/ring2.stl",
+     "at": [
+      186,
+      80
+     ],
+     "rot": 0
+    }
+   ]
+  },
+  {
+   "name": "ring3",
+   "plate": 1,
+   "slot": 1,
+   "settings": {
+    "wall_loops": 4,
+    "sparse_infill_density": "15%",
+    "layer_height": 0.2
+   },
+   "parts": [
+    {
+     "name": "ring3",
+     "stl": "../models/stl/fit-test/ring3.stl",
+     "at": [
+      70,
+      140
+     ],
+     "rot": 0
+    }
+   ]
+  },
+  {
+   "name": "slots",
+   "plate": 1,
+   "slot": 1,
+   "settings": {
+    "wall_loops": 4,
+    "sparse_infill_density": "15%",
+    "layer_height": 0.2
+   },
+   "parts": [
+    {
+     "name": "slots",
+     "stl": "../models/stl/fit-test/slots.stl",
+     "at": [
+      128,
+      142
+     ],
+     "rot": 0
+    }
+   ]
+  },
+  {
+   "name": "hook",
+   "plate": 1,
+   "slot": 1,
+   "settings": {
+    "wall_loops": 4,
+    "sparse_infill_density": "15%",
+    "layer_height": 0.2
+   },
+   "parts": [
+    {
+     "name": "hook",
+     "stl": "../models/stl/fit-test/hook.stl",
+     "at": [
+      180,
+      140
+     ],
+     "rot": 0
+    }
+   ]
+  }
+ ]
+}

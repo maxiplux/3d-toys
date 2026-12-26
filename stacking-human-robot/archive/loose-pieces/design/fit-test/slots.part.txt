@@ -1,0 +1,17 @@
+partdown 3
+part "Two arm slots" {
+  use peg = part("peg.part")
+  material "PLA"
+  color "#f4f4f2"
+  made by print(walls: 8, infill: 25, layer: 0.2 mm)
+
+  sketch block_plan on xy { outline = rect(34 mm, 54 mm, corner: 3 mm) }
+  block = extrude(block_plan, 22 mm)
+  // One notch: 0.7 mm of room on each side. Two notches: 1.0 mm
+  sketch slot_plan on xy(23 mm) { slots = polygon([[18 mm, -18.0 mm], [18 mm, 18.0 mm], [12 mm, 18.0 mm], [9 mm, 21.0 mm], [6 mm, 21.0 mm], [6 mm, -21.0 mm], [9 mm, -21.0 mm], [12 mm, -18.0 mm]]) + polygon([[-18 mm, -17.7 mm], [-18 mm, 17.7 mm], [-12 mm, 17.7 mm], [-9 mm, 20.7 mm], [-6 mm, 20.7 mm], [-6 mm, -20.7 mm], [-9 mm, -20.7 mm], [-12 mm, -17.7 mm]]) }
+  slots = cut(slot_plan, depth: 19 mm)
+  mouth = chamfer(edges(block.top, slots.walls, convex), 1 mm)
+  sketch mark_plan on xy(23 mm) { marks = rect(3 mm, 4 mm, center: [6 mm, -27 mm]) + rect(3 mm, 4 mm, center: [12 mm, -27 mm]) + rect(3 mm, 4 mm, center: [-9 mm, -27 mm]) }
+  marks = cut(mark_plan, depth: 5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

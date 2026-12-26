@@ -1,0 +1,41 @@
+{
+ "title": "Leg rim hit",
+ "format": "4.156",
+ "target": 1,
+ "body": "legs[0]",
+ "inputs": ["300 N"],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=d11i8dr62166136261;axis=z;parts=cie9w,2,2 ow00m,1,1 qb1be,1,0 qchl7,2,0 qnuvs,1,1 v46oo,2,0;cie9w:contact=-30,30,-30,-30,-30,30 -30,30,-30,-30,30,30 0,51.6,0,0,15.6,15.6;ow00m:contact=-30,30,-30,-30 -30,30,-30,30 0,51.6,0,51.6;qnuvs:contact=-30,30,-30,28.7 -30,30,-30,30 0,51.6,36,51.6;qnuvs:material=PLA;300 N @  @ 300=300;cie9w:layout=10600,30.3,-30.3,-14,-1.2,60,60,51.6;#=16ac4pg",
+  "touches": "0=1;0:qnuvs=1;1=1;1:cie9w=1",
+  "strength": "formed=",
+  "answer": "source=d11i8dr62166136261;axis=z;solid=796212109;strength=4064359457;up=[0,0,1];asked=3014484067;seconds=10",
+  "edges": "1k466o5=x 22.29~22.29 -30~30 near max0:23.22 max1:20.22,y -20.07~-20.07 -30~30 near min1:-20.14 min2:-19.64,z 3~3 1.6~15.2 near min3:1.9 max0:9.5|spring_a convex [0,0,-1] from [2.43,-23.12,1.85] to [23.22,-1.22,9.5] 0t7z-xup4-55-60ki-lmg5-@hitg|spring_a concave [0,0,-1] from [2.12,-20.14,1.1] to [20.22,-1.06,9.5] 0t7z-kcpd-55-snt3-2gje-@lib6|room_a convex [0,0,-1] from [2.06,-19.64,1] to [19.75,0,10.5] 0t7z-kcpd-58-e6ef-9vhb-@8xxf|room_a concave [0,0,-1] from [2.56,-24.32,1.9] to [24.45,0,10.5] 0t7z-xup4-58-afhg-h7ng-@7vft"
+ },
+ "partBox": [
+  [-30,-30,0],
+  [30,30,51.6]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,0],
+ "duration": 0,
+ "clamps": [
+  {
+   "name": "Top",
+   "faces": [
+    "peg_top flat [0,0,1] from [-10.8,-10.8,51.6] to [10.8,10.8,51.6] 0t7z-lpm3-78-@jgb3",
+    "leg flat [0,0,1] from [-27.98,-28,36] to [27.97,27.99,36] 0t7z-lpm3-48-@4jxk"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Hit",
+   "faces": [
+    "leg convex [0,0,1] from [-30,-30,1.6] to [30,30,15.2] 0t7z-m3x4-71-zxw6-@ex3v"
+   ],
+   "spot": ["22.29 mm","-20.07 mm","3 mm"],
+   "force": ["-222.9 N","200.7 N",0]
+  }
+ ]
+}

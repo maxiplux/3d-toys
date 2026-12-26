@@ -1,0 +1,127 @@
+{
+  "plates": [
+    "1 Rojo y luego blanco",
+    "2 Ruedas y luego amarillo"
+  ],
+  "by_object": true,
+  "bed_type": "Textured PEI Plate",
+  "colors": [
+    "#FFFFFF",
+    "#2FB5B5",
+    "#C8323C",
+    "#FFC400"
+  ],
+  "objects": [
+    {
+      "name": "Carrocería roja",
+      "plate": 1,
+      "slot": 3,
+      "settings": {
+        "wall_loops": 4,
+        "sparse_infill_density": "15%",
+        "layer_height": 0.2
+      },
+      "parts": [
+        {
+          "name": "Carrocería",
+          "stl": "../models/body.stl",
+          "at": [
+            46.5,
+            128
+          ],
+          "rot": 90
+        }
+      ]
+    },
+    {
+      "name": "Base blanca",
+      "plate": 1,
+      "slot": 1,
+      "settings": {
+        "wall_loops": 5,
+        "sparse_infill_density": "15%",
+        "layer_height": 0.24
+      },
+      "parts": [
+        {
+          "name": "Base",
+          "stl": "../models/chassis.stl",
+          "at": [
+            209.5,
+            128
+          ],
+          "rot": 90
+        }
+      ]
+    },
+    {
+      "name": "Cuatro ruedas",
+      "plate": 2,
+      "slot": 2,
+      "settings": {
+        "wall_loops": 8,
+        "sparse_infill_density": "25%",
+        "layer_height": 0.2
+      },
+      "parts": [
+        {
+          "name": "Rueda 1",
+          "stl": "../models/wheel.stl",
+          "at": [
+            41,
+            40
+          ],
+          "rot": 0
+        },
+        {
+          "name": "Rueda 2",
+          "stl": "../models/wheel.stl",
+          "at": [
+            99,
+            40
+          ],
+          "rot": 0
+        },
+        {
+          "name": "Rueda 3",
+          "stl": "../models/wheel.stl",
+          "at": [
+            157,
+            40
+          ],
+          "rot": 0
+        },
+        {
+          "name": "Rueda 4",
+          "stl": "../models/wheel.stl",
+          "at": [
+            215,
+            40
+          ],
+          "rot": 0
+        }
+      ]
+    },
+    {
+      "name": "Cabina amarilla",
+      "plate": 2,
+      "slot": 4,
+      "settings": {
+        "wall_loops": 4,
+        "sparse_infill_density": "15%",
+        "layer_height": 0.24
+      },
+      "parts": [
+        {
+          "name": "Cabina",
+          "stl": "../models/cabin.stl",
+          "at": [
+            128,
+            185
+          ],
+          "rot": 0
+        }
+      ]
+    }
+  ]
+}

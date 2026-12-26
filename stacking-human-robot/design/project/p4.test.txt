@@ -1,0 +1,42 @@
+{
+ "title": "Leg levered",
+ "format": "4.156",
+ "target": 2,
+ "body": "legs[0]",
+ "inputs": [
+  "20 kg * gravity"
+ ],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=d11i8dr62166136261;axis=z;parts=cie9w,2,2 ow00m,1,1 qb1be,1,0 qchl7,2,0 qnuvs,1,1 v46oo,2,0;cie9w:contact=-30,30,-30,-30,-30,30 -30,30,-30,-30,30,30 0,51.6,0,0,15.6,15.6;ow00m:contact=-30,30,-30,-30 -30,30,-30,30 0,51.6,0,51.6;qnuvs:contact=-30,30,-30,28.7 -30,30,-30,30 0,51.6,36,51.6;qnuvs:material=PLA;20 kg * gravity @  @ ((20000*9806.65)/1000000)=196.133;cie9w:layout=10600,30.3,-30.3,-14,-1.2,60,60,51.6;#=1lvhp0q",
+  "touches": "0=1;0:qnuvs=1;1=1;1:cie9w=1",
+  "strength": "formed=",
+  "answer": "source=d11i8dr62166136261;axis=z;solid=796212109;strength=4064359457;up=[0,0,1];asked=191875170;seconds=11",
+  "edges": "1qy0jco=x 29.98~29.98 -30~30 near max:30 max0:24.45,y 0~0 -30~30 near max0:0 max0:0,z 10~10 1.6~15.2 near max:15.2 min1:9.5|room_a concave [0,0,-1] from [2.56,-24.32,1.9] to [24.45,0,10.5] 0t7z-xup4-58-afhg-h7ng-@7vft|spring_a flat [0,0,1] from [2.12,-23.12,9.5] to [23.22,-1.06,9.5] 0t7z-lpm3-20-@q9nl"
+ },
+ "partBox": [
+  [-30,-30,0],
+  [30,30,51.6]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,0],
+ "duration": 0,
+ "clamps": [
+  {
+   "name": "Peg",
+   "faces": [
+    "peg_top convex [0,0,-1] from [-17,-17,43.24] to [17,17,44.3] 0t7z-9cwt-10-j9ro-ku5p-@tsj0"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Foot",
+   "faces": [
+    "leg convex [0,0,1] from [-30,-30,1.6] to [30,30,15.2] 0t7z-m3x4-71-zxw6-@ex3v"
+   ],
+   "spot": ["29.98 mm",0,"10 mm"],
+   "force": ["-196.133 N",0,0]
+  }
+ ]
+}

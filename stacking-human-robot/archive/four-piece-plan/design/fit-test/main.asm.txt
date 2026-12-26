@@ -1,0 +1,16 @@
+partdown 3
+assembly "Stacking robot fit test" {
+  // Print these four before the robot: they show which clearance feels right
+  use peg = part("peg.part")
+  use ring_1 = part("socket_ring.part", clearance: 0.4 mm, notches: 1)
+  use ring_2 = part("socket_ring.part", clearance: 0.7 mm, notches: 2)
+  use ring_3 = part("socket_ring.part", clearance: 1 mm, notches: 3)
+
+  param pitch = 66 mm in 62..80 mm "Spacing"
+  frame spot_1 = place(origin: [pitch, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame spot_2 = place(origin: [0, -pitch, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame spot_3 = place(origin: [pitch, -pitch, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint place_1 = fixed(spot_1, ring_1.underside, same_way: true)
+  joint place_2 = fixed(spot_2, ring_2.underside, same_way: true)
+  joint place_3 = fixed(spot_3, ring_3.underside, same_way: true)
+}

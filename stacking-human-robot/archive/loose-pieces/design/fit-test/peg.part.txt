@@ -1,0 +1,30 @@
+partdown 3
+part "Test peg" {
+  material "PLA"
+  color "#f4f4f2"
+  made by print(walls: 8, infill: 25, layer: 0.2 mm)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Every joint of the robot reads its sizes from here
+  // why: the peg stays over 32 mm wide, so a snapped one is meant to be too big to swallow
+  param peg_d = 34 mm in 34..40 mm "Peg diameter"
+  param peg_h = 14 mm in 12..16 mm "Peg height"
+  param straight = 6 mm in 5..8 mm "Straight part of the peg"
+  // rough: waiting for the fit test, which decides this
+  param fit = 0.7 mm in 0.4..1.1 mm "Clearance on each side"
+  param mouth = 2 mm in 1.5..2.5 mm "Socket mouth bevel"
+  // why: this leaves a solid rim over 7 mm thick around each socket, so a fall is less likely to chip it
+  // why: round pieces of one width can turn side by side without catching a finger
+  param limb_d = 50 mm in 48..52 mm "Width of legs, arms, hands and feet"
+  let r = peg_d / 2
+  let bore_r = r + fit
+  let taper_z = straight + 0.6 mm
+
+  sketch disc_plan on xy { outline = circle(d: limb_d) }
+  disc = extrude(disc_plan, 4 mm)
+  sketch peg_plan on xz { half = polygon([[0, 3 mm], [r, 3 mm], [r, 4 mm + straight], [r - peg_h + straight, 4 mm + peg_h], [0, 4 mm + peg_h]]) }
+  peg_top = revolve(peg_plan, axis: y)
+  peg_root = fillet(edges(disc.top, peg_top.sides, concave), 1.5 mm)
+  peg_tip = fillet(edges(peg_top.top, peg_top.sides), 1.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

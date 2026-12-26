@@ -1,0 +1,41 @@
+{
+ "title": "Foot peg pushed",
+ "format": "4.156",
+ "target": 2,
+ "body": "feet[0]",
+ "inputs": [
+  "20 kg * gravity"
+ ],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=d11i8dr62166136261;axis=z;parts=cie9w,1,1 ow00m,2,2 qb1be,1,0 qchl7,2,0 qnuvs,1,0 v46oo,2,0;cie9w:contact=-30,30,-30,-30 -58,30,-58,30 0,33.6,0,33.6;ow00m:contact=-30,30,-30,-30,-30,30 -58,30,-30,-30,30,30 0,33.6,18,18,33.6,33.6;20 kg * gravity @  @ ((20000*9806.65)/1000000)=196.133;ow00m:layout=7200,30.3,-30.3,0,43.8,60,88,33.6;#=wmhia7",
+  "touches": "0=0;1=1;1:ow00m=1",
+  "strength": "formed=",
+  "answer": "source=d11i8dr62166136261;axis=z;solid=1677733805;strength=4191139921;up=[0,0,1];asked=2199691793;seconds=8"
+ },
+ "partBox": [
+  [-30,-58,0],
+  [30,30,33.6]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,0],
+ "duration": 0,
+ "clamps": [
+  {
+   "name": "Sole",
+   "faces": [
+    "foot flat [0,0,-1] from [-28.4,-56.4,0] to [28.4,28.4,0] 0t7z-lpm3-86-@oor3"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Push",
+   "faces": [
+    "peg_top convex [0,0,-1] from [-17,-17,25.24] to [17,17,26.3] 0t7z-9cwt-10-dl7g-urwt-@tsj0"
+   ],
+   "force": ["-196.133 N",0,0],
+   "supports": false
+  }
+ ]
+}

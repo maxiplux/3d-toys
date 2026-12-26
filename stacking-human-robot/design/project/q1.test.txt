@@ -1,0 +1,41 @@
+{
+ "title": "Arm hook edge hit",
+ "format": "4.156",
+ "target": 1,
+ "body": "arms[0]",
+ "inputs": ["300 N"],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=d11i8dr62166136261;axis=z;parts=cie9w,2,0 ow00m,2,0 qb1be,1,1 qchl7,2,1 qnuvs,1,1 v46oo,1,0;qb1be:contact=-49.6,30,-49.6,-49.6 -30,30,-30,30 0,55.6,40,55.6;qchl7:contact=-49.6,30,-30,30 -30,30,-30,30 0,55.6,40,55.6;qnuvs:contact=-49.6,30,-49.6,-28.5 -30,30,-30,30 0,55.6,0,55.6;qchl7:material=PLA;300 N @  @ 300=300;qnuvs:layout=10600,0,-87.5,0,10.8,79.6,60,55.6;#=1lgj5qp",
+  "touches": "0=0;1=1;1:qnuvs=1",
+  "strength": "formed=",
+  "answer": "source=d11i8dr62166136261;axis=z;solid=2406070775;strength=4191139921;up=[0,0,1];asked=2795297748;seconds=7",
+  "edges": "ycx3mz=x -48~-48 -48~-48 near min:-48 min:-48,y 0~0 -18.5~18.5 median min0:-7 max:18.5,z 3~3 1.2~38.8 near min:1.2 max1:8.8|window flat [0,-1,0] from [-48,-7,1.5] to [-40.7,-7,14.2] 0t7z-lpm3-71-@i9fd|window flat [0.71,0,0.71] from [-48,-16.5,1.5] to [-40.7,-7,8.8] 0t7z-lpm3-141-@hlkn"
+ },
+ "partBox": [
+  [-49.6,-29.98,0],
+  [29.99,30,55.6]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,0],
+ "duration": 0,
+ "clamps": [
+  {
+   "name": "Outer side",
+   "faces": [
+    "arm convex [0,0,1] from [-24.72,-29.98,1.2] to [29.99,30,38.8] 0t7z-lpm3-175-@ldnl",
+    "peg_top flat [0,0,1] from [-10.8,-10.8,55.6] to [10.8,10.8,55.6] 0t7z-lpm3-78-@jgb3"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Hit",
+   "faces": [
+    "hook flat [-1,0,0] from [-48,-18.5,1.2] to [-48,18.5,38.8] 0t7z-lpm3-96-@nn1b"
+   ],
+   "spot": ["-48 mm",0,"3 mm"],
+   "force": ["300 N",0,0]
+  }
+ ]
+}

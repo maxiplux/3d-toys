@@ -1,0 +1,44 @@
+{
+ "title": "Empujón al poste",
+ "format": "4.156",
+ "target": 2,
+ "body": "chassis",
+ "inputs": [
+  "20 kg * gravity",
+  "chassis.top_z",
+  "chassis.post_w"
+ ],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=d77eyio2166136261;axis=z;parts=6pfkh,1,1 mqyj3,4,4 qnuvs,1,1;6pfkh:contact=-45,45,-38.7,38.7 -84,84,-42.7,42.7 6,87,64,87;mqyj3:contact=-45,45,-45,-45,9,9,-9,-9,45,45 -84,84,-72.8,-72.8,19.2,19.2,-19.2,-19.2,72.8,72.8 6,87,6,6,6,6,53.8,53.8,53.8,53.8;qnuvs:contact=-45,45,-45,45 -84,84,-84,84 6,87,40.5,65.1;mqyj3:material=PLA;20 kg * gravity @  @ ((20000*9806.65)/1000000)=196.133;chassis.top_z @ chassis.top_z:mm1:64 @ chassis.top_z=64;chassis.post_w @ chassis.post_w:mm1:38 @ chassis.post_w=38;6pfkh:layout=6610,0,0,0,87,90,168,81;#=9crvek",
+  "touches": "0=0.43;0:mqyj3=0.43;1=1;1:6pfkh=1",
+  "strength": "formed=",
+  "answer": "source=d77eyio2166136261;axis=z;solid=1336526351;strength=682950842;up=[0,0,1];asked=3647560457;seconds=8",
+  "edges": "1roi4wv=x 19~19 19~19 near min:19 min:19,y 0~0 -9~9 middle min:-9 max:9,z 81~81 71.25~84 near max:84 min:71.25"
+ },
+ "partBox": [
+  [-45,-84,6],
+  [45,84,87]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "duration": 0,
+ "clamps": [
+  {
+   "name": "Piso",
+   "faces": [
+    "slab flat [0,0,-1] from [-40,-79,6] to [40,79,6] 0t7z-lpm3-64-@4tj3"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Empujón",
+   "faces": [
+    "post flat [1,0,0] from [19,-9,71.25] to [19,9,84] 0t7z-bt4j-94-tr1z-@v4zi"
+   ],
+   "spot": ["19 mm",0,"81 mm"],
+   "force": ["-196.133 N",0,0]
+  }
+ ]
+}

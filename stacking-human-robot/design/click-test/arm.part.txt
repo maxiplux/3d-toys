@@ -1,0 +1,55 @@
+partdown 3
+part "Arm" {
+  use peg = part("peg.part")
+  material "PLA"
+  color "#f4f4f2"
+  made by print(walls: 4, infill: 10, layer: 0.24 mm)
+  or made by print(process: "SLS"), material "PA12"
+
+  use body = part("body.part")
+  // Both arms are the same piece. X points away from the body
+  param arm_h = 40 mm in 36..44 mm "Arm height"
+  let f = body.arm_fit
+  let ax = body.arm_x
+
+  sketch arm_plan on xy { outline = circle(d: peg.limb_d) }
+  arm = extrude(arm_plan, arm_h)
+
+  // why: the hook is a solid block over 32 mm both ways, so a snapped one is meant to be too big to swallow
+  sketch hook_plan on xy { hook = polygon([[0, -17 mm], [0, 17 mm], [body.dove_x + 6 mm - ax, 17 mm], [body.dove_x + 3 mm - ax, 20 mm], [body.slot_x + 1.5 mm - ax + f, 20 mm], [body.slot_x - ax + f, 18.5 mm], [body.slot_x - ax + f, -18.5 mm], [body.slot_x + 1.5 mm - ax + f, -20 mm], [body.dove_x + 3 mm - ax, -20 mm], [body.dove_x + 6 mm - ax, -17 mm]]) }
+  hook = extrude(hook_plan, arm_h)
+  // The robot's one kind of peg. It clicks into every socket, and turns there
+  sketch peg_plan on xz { half = polygon([[0, arm_h - 1 mm], [peg.neck_r, arm_h - 1 mm], [peg.neck_r, arm_h + 6.16 mm], [peg.r, arm_h + 7.24 mm], [peg.r, arm_h + 8.3 mm], [peg.r - 1.2 mm, arm_h + 10.6 mm], [peg.r - 6.2 mm, arm_h + 15.6 mm], [0, arm_h + 15.6 mm]]) }
+  peg_top = revolve(peg_plan, axis: y)
+  peg_root = fillet(edges(arm.top, peg_top.sides, concave), 1.2 mm)
+  top_edge = chamfer(edges(arm.top, arm.sides + hook.sides, convex), 1.2 mm)
+  // The bottom of the hook tapers, so it finds the slot by itself
+  hook_tip = chamfer(edges(arm.bottom + hook.bottom, hook.sides, convex), 1.2 mm)
+
+  // The arm's click: a stout spring in a pocket of its own. Its bead reaches out through a window in the wall
+  // why: slot, window and lips are all narrower than the spring, so a broken one is meant to stay locked inside
+  let hook_x = body.slot_x - ax + f
+  // why: this wall is the outer edge of a loose arm, so it is over 7 mm thick
+  let in_x = hook_x + 7.8 mm
+  let out_x = in_x + peg.spring_t
+  let back_x = out_x + 1.6 mm
+  let spring_h = 16 mm
+  // rough: waiting for the click test
+  param click = 1.6 mm in 1.3..1.9 mm "How far the arm's bead stands out"
+  sketch room_plan on xz(16.5 mm) { room = polygon([[in_x + 0.1 mm, -1 mm], [in_x + 0.1 mm, 0.4 mm], [in_x - 0.5 mm, 1 mm], [in_x - 0.5 mm, spring_h + 1 mm], [back_x, spring_h + 1 mm], [back_x, 2.3 mm], [out_x - 0.3 mm, 0.4 mm], [out_x - 0.3 mm, -1 mm]]) }
+  sketch window_plan on xz(16.5 mm) { window = polygon([[hook_x - 1 mm, 9.8 mm], [hook_x + 7.5 mm, 1.3 mm], [hook_x + 7.5 mm, 14.2 mm], [hook_x - 1 mm, 14.2 mm]]) }
+  sketch spring_plan on xz(-17 mm) { spring = polygon([[in_x + 0.6 mm, 0], [in_x + 0.6 mm, 0.4 mm], [in_x, 1 mm], [in_x, spring_h], [out_x, spring_h], [out_x, 2.3 mm], [out_x - 1.9 mm, 0.4 mm], [out_x - 1.9 mm, 0]]) }
+  sketch bead_plan on xz(7.5 mm) { bead = polygon([[in_x + 0.5 mm, 1.3 mm], [hook_x - click, 9.6 mm + click], [hook_x - click, 9.8 mm + click], [hook_x - 0.3 mm, 13.35 mm], [in_x + 0.5 mm, 13.35 mm]]) }
+  room = cut(room_plan, depth: 33 mm)
+  window = cut(window_plan, depth: 9.5 mm)
+  spring = extrude(spring_plan, 32.5 mm)
+  bead = extrude(bead_plan, 8 mm)
+  foot_edge = chamfer(edges(arm.bottom, arm.sides, convex), 1.2 mm)
+
+  // Only the hook side of the arm is kept for this test
+  sketch keep_plan on xy(arm_h + 20 mm) { keep = rect(42 mm, 56 mm, center: [-30 mm, 0]) }
+  keep = cut(keep_plan, outside: true)
+  low = cut(above: xy(arm_h))
+  frame underside = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame shoulder = place(origin: [0, 0, arm_h], z: [0, 0, 1], x: [1, 0, 0])
+}

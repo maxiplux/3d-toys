@@ -1,0 +1,15 @@
+partdown 3
+part "Socket 1" {
+  use peg = part("peg.part")
+  material "PLA"
+  color "#f4f4f2"
+  made by print(walls: 8, infill: 25, layer: 0.2 mm)
+
+  let b = peg.r + 0.4 mm
+  sketch ring_plan on xz { half = polygon([[b + peg.mouth, 0], [b, peg.mouth], [b, peg.straight + 0.6 mm], [b - 9.4 mm, peg.straight + 10 mm], [peg.limb_d / 2, peg.straight + 10 mm], [peg.limb_d / 2, 0]]) }
+  ring = revolve(ring_plan, axis: y)
+  // 1 notch(es): 0.4 mm of room on each side
+  sketch mark_plan on xy(peg.straight + 11 mm) { marks = rect(3 mm, 4 mm, center: [0.0 mm, -peg.limb_d / 2]) }
+  marks = cut(mark_plan, depth: 5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

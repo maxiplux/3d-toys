@@ -1,0 +1,51 @@
+{
+ "title": "Jalón a la cabina",
+ "format": "4.156",
+ "target": 2,
+ "body": "cabin",
+ "inputs": [
+  "150 N",
+  "cabin.catch",
+  "chassis.top_z"
+ ],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=d77eyio2166136261;axis=z;parts=mqyj3,4,0 qnuvs,1,1 zidtq,1,1;qnuvs:contact=-38.7,38.7,-38.7,38.7 -42.7,42.7,-42.7,42.7 64,110,64,65.1;zidtq:contact=-38.7,38.7,-38.7,38.7 -42.7,42.7,-42.7,42.7 64,110,64,87;150 N @  @ 150=150;cabin.catch @ cabin.catch:mm1:1.5 @ cabin.catch=1.5;chassis.top_z @ chassis.top_z:mm1:64 @ chassis.top_z=64;zidtq:layout=15100,0,0,0,46.5,77.4,85.4,46;#=hzbl9c",
+  "touches": "0=0;1=1;1:zidtq=1;2=1;2:zidtq=1",
+  "strength": "formed=",
+  "answer": "source=d77eyio2166136261;axis=z;solid=3618027758;strength=1333335949;up=[0,0,1];asked=176631706;seconds=6"
+ },
+ "partBox": [
+  [-38.71,-42.71,64],
+  [38.71,42.71,110]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "duration": 0,
+ "clamps": [
+  {
+   "name": "Mano",
+   "faces": [
+    "dome flat [0,0,1] from [-15.22,-19.22,110] to [15.22,19.22,110] 0t7z-lpm3-76-@s5ld"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Enganche 1",
+   "faces": [
+    "room concave [0,0,1] from [-29.25,-29.25,68.5] to [29.25,29.25,78] 0t7z-m3x4-29-xsge-@3fou"
+   ],
+   "force": [0,0,"-75 N"],
+   "supports": false
+  },
+  {
+   "name": "Enganche 2",
+   "faces": [
+    "room concave [0,0,1] from [-29.25,-29.25,68.5] to [29.25,29.25,78] 0t7z-m3x4-29-xsge-@3fou"
+   ],
+   "force": [0,0,"-75 N"],
+   "supports": false
+  }
+ ]
+}

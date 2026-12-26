@@ -1,0 +1,451 @@
+{
+ "title": "Simular caída",
+ "about": "Estimado: caída desde una mesa",
+ "show": "model",
+ "format": "4.156",
+ "headline": "Hasta {peor:1}× su límite",
+ "note": "Estimado. Sobre 1×, es probable que se abolle o se agriete donde pega.",
+ "look": [
+  -0.75,
+  -1,
+  0.45
+ ],
+ "let": {
+  "energia": "all.mass * gravity * altura",
+  "k1": "load(1) / give(1)",
+  "hit1": "k1 * (sqrt((cede / 2)^2 + 2 * share(1) * energia / k1) - cede / 2)",
+  "veces1": "hit1 / limit(1)",
+  "k2": "load(2) / give(2)",
+  "hit2": "k2 * (sqrt((cede / 2)^2 + 2 * share(2) * energia / k2) - cede / 2)",
+  "veces2": "hit2 / limit(2)",
+  "k3": "load(3) / give(3)",
+  "hit3": "k3 * (sqrt((cede / 2)^2 + 2 * share(3) * energia / k3) - cede / 2)",
+  "veces3": "hit3 / limit(3)",
+  "k4": "load(4) / give(4)",
+  "hit4": "k4 * (sqrt((cede / 2)^2 + 2 * share(4) * energia / k4) - cede / 2)",
+  "veces4": "hit4 / limit(4)",
+  "k5": "load(5) / give(5)",
+  "hit5": "k5 * (sqrt((cede / 2)^2 + 2 * share(5) * energia / k5) - cede / 2)",
+  "veces5": "hit5 / limit(5)",
+  "peor": "max(veces1, veces2, veces3, veces4, veces5)"
+ },
+ "moves": [
+  {
+   "parts": [
+    "all"
+   ],
+   "turn": "70.76 deg",
+   "axis": [
+    0.9837,
+    0.1798,
+    0
+   ],
+   "about": [
+    "15.3 mm",
+    "-83.3 mm",
+    "11.5 mm"
+   ]
+  },
+  {
+   "parts": [
+    "all"
+   ],
+   "by": [
+    0,
+    0,
+    "-11.5 mm + altura * (1 - caida^2)"
+   ]
+  }
+ ],
+ "maps": [
+  {
+   "name": "Piso",
+   "value": "1",
+   "range": [
+    0,
+    1
+   ],
+   "colors": [
+    "#d8cfc0"
+   ],
+   "slice": [
+    [
+     "-190 mm",
+     "-220 mm",
+     "-0.5 mm"
+    ],
+    [
+     "190 mm",
+     "190 mm",
+     "-0.5 mm"
+    ]
+   ]
+  }
+ ],
+ "marks": [
+  {
+   "from": [
+    "15.3 mm",
+    "-83.3 mm",
+    "-45 mm"
+   ],
+   "to": [
+    "15.3 mm",
+    "-83.3 mm",
+    0
+   ],
+   "arrow": true,
+   "color": "red",
+   "text": "{hit1 as force:0}"
+  }
+ ],
+ "rows": [
+  {
+   "name": "Altura",
+   "slider": "altura",
+   "range": [
+    "0.1 m",
+    "1.2 m"
+   ],
+   "start": "0.75 m",
+   "step": "0.05 m",
+   "shownAs": "distance",
+   "note": "Una mesa mide unos 75 cm."
+  },
+  {
+   "name": "El piso cede",
+   "slider": "cede",
+   "range": [
+    0,
+    "15 mm"
+   ],
+   "start": 0,
+   "step": "1 mm",
+   "shownAs": "length",
+   "note": "Baldosa: 0 mm. Una alfombra gruesa o un tapete de espuma: unos 5 a 15 mm."
+  },
+  {
+   "name": "Caída",
+   "slider": "caida",
+   "range": [
+    0,
+    1
+   ],
+   "start": 0,
+   "play": true
+  },
+  {
+   "name": "Esquina de la base",
+   "parts": [
+    "chassis"
+   ],
+   "color": "gray",
+   "value": "{veces1:1}×",
+   "warn": "veces1 - 1",
+   "note": "Golpe de {hit1 as force:0}. La primera falla se calcula a {limit(1) as force:0}. Todo el peso queda justo encima de la esquina: el peor caso para la base.",
+   "moves": [
+    {
+     "parts": [
+      "all"
+     ],
+     "turn": "70.76 deg",
+     "axis": [
+      0.9837,
+      0.1798,
+      0
+     ],
+     "about": [
+      "15.3 mm",
+      "-83.3 mm",
+      "11.5 mm"
+     ]
+    },
+    {
+     "parts": [
+      "all"
+     ],
+     "by": [
+      0,
+      0,
+      "-11.5 mm + altura * (1 - caida^2)"
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "from": [
+      "15.3 mm",
+      "-83.3 mm",
+      "-45 mm"
+     ],
+     "to": [
+      "15.3 mm",
+      "-83.3 mm",
+      0
+     ],
+     "arrow": true,
+     "color": "red",
+     "text": "{hit1 as force:0}"
+    }
+   ]
+  },
+  {
+   "name": "Frente de la carrocería",
+   "parts": [
+    "body"
+   ],
+   "color": "red",
+   "value": "{veces2:1}×",
+   "warn": "veces2 - 1",
+   "note": "Golpe de {hit2 as force:0}. La primera falla se calcula a {limit(2) as force:0}. Cae de frente. Los ojos y las luces son huecos, así que no hay nada pegado que se suelte.",
+   "moves": [
+    {
+     "parts": [
+      "all"
+     ],
+     "turn": "92.30 deg",
+     "axis": [
+      0.9627,
+      0.2707,
+      0
+     ],
+     "about": [
+      "23.5 mm",
+      "-82.7 mm",
+      "46 mm"
+     ]
+    },
+    {
+     "parts": [
+      "all"
+     ],
+     "by": [
+      0,
+      0,
+      "-46 mm + altura * (1 - caida^2)"
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "from": [
+      "23.5 mm",
+      "-82.7 mm",
+      "-45 mm"
+     ],
+     "to": [
+      "23.5 mm",
+      "-82.7 mm",
+      0
+     ],
+     "arrow": true,
+     "color": "red",
+     "text": "{hit2 as force:0}"
+    }
+   ]
+  },
+  {
+   "name": "Borde del techo",
+   "parts": [
+    "cabin"
+   ],
+   "color": "yellow",
+   "value": "{veces3:1}×",
+   "warn": "veces3 - 1",
+   "note": "Golpe de {hit3 as force:0}. La primera falla se calcula a {limit(3) as force:0}. Cae boca abajo sobre la cabina.",
+   "moves": [
+    {
+     "parts": [
+      "all"
+     ],
+     "turn": "155.57 deg",
+     "axis": [
+      -0.8466,
+      0.5322,
+      0
+     ],
+     "about": [
+      "16.8 mm",
+      "25.2 mm",
+      "108 mm"
+     ]
+    },
+    {
+     "parts": [
+      "all"
+     ],
+     "by": [
+      0,
+      0,
+      "-108 mm + altura * (1 - caida^2)"
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "from": [
+      "16.8 mm",
+      "25.2 mm",
+      "-45 mm"
+     ],
+     "to": [
+      "16.8 mm",
+      "25.2 mm",
+      0
+     ],
+     "arrow": true,
+     "color": "red",
+     "text": "{hit3 as force:0}"
+    }
+   ]
+  },
+  {
+   "name": "Rueda, cae parado",
+   "parts": [
+    "left_wheels",
+    "right_wheels"
+   ],
+   "color": "#2fb5b5",
+   "value": "{veces4:1}×",
+   "warn": "veces4 - 1",
+   "note": "Golpe de {hit4 as force:0}. La primera falla se calcula a {limit(4) as force:0}. También dobla el eje, que todavía podría partirse. Por eso el tope de adentro mide {chassis.collar_d as length} de ancho: más que los 31.7 mm del cilindro que se usa para detectar piezas pequeñas.",
+   "moves": [
+    {
+     "parts": [
+      "all"
+     ],
+     "turn": "6.37 deg",
+     "axis": [
+      0.9959,
+      0.0905,
+      0
+     ],
+     "about": [
+      "40.2 mm",
+      "-49.6 mm",
+      "0.2 mm"
+     ]
+    },
+    {
+     "parts": [
+      "all"
+     ],
+     "by": [
+      0,
+      0,
+      "-0.2 mm + altura * (1 - caida^2)"
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "from": [
+      "40.2 mm",
+      "-49.6 mm",
+      "-45 mm"
+     ],
+     "to": [
+      "40.2 mm",
+      "-49.6 mm",
+      0
+     ],
+     "arrow": true,
+     "color": "red",
+     "text": "{hit4 as force:0}"
+    }
+   ]
+  },
+  {
+   "name": "Rueda, cae de esquina",
+   "parts": [
+    "left_wheels",
+    "right_wheels"
+   ],
+   "color": "#2fb5b5",
+   "value": "{veces5:1}×",
+   "warn": "veces5 - 1",
+   "note": "Golpe de {hit5 as force:0}. La primera falla se calcula a {limit(5) as force:0}. Todo el peso cae sobre el borde de una rueda.",
+   "moves": [
+    {
+     "parts": [
+      "all"
+     ],
+     "turn": "75.56 deg",
+     "axis": [
+      0.8445,
+      0.5355,
+      0
+     ],
+     "about": [
+      "45.5 mm",
+      "-70.6 mm",
+      "19.5 mm"
+     ]
+    },
+    {
+     "parts": [
+      "all"
+     ],
+     "by": [
+      0,
+      0,
+      "-19.5 mm + altura * (1 - caida^2)"
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "from": [
+      "45.5 mm",
+      "-70.6 mm",
+      "-45 mm"
+     ],
+     "to": [
+      "45.5 mm",
+      "-70.6 mm",
+      0
+     ],
+     "arrow": true,
+     "color": "red",
+     "text": "{hit5 as force:0}"
+    }
+   ]
+  },
+  {
+   "name": "Cómo se calculó",
+   "value": "Ver nota",
+   "note": "Se calculó la fuerza que inicia la primera falla en cada pieza impresa. El golpe supone que nada se abolla, así que el real suele ser menor. Pero una mala impresión puede fallar con un tercio de esa fuerza. No se calculó la forma de los pedazos."
+  }
+ ],
+ "charts": [
+  {
+   "name": "Golpe / límite",
+   "shownAs": "ratio",
+   "x": "altura",
+   "label": "Altura",
+   "lines": [
+    {
+     "name": "Base",
+     "y": "veces1"
+    },
+    {
+     "name": "Frente",
+     "y": "veces2"
+    },
+    {
+     "name": "Techo",
+     "y": "veces3"
+    },
+    {
+     "name": "Rueda, esquina",
+     "y": "veces5"
+    },
+    {
+     "name": "Límite",
+     "y": "1",
+     "dashed": true
+    }
+   ]
+  }
+ ]
+}

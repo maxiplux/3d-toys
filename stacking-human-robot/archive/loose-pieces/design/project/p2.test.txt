@@ -1,0 +1,43 @@
+{
+ "title": "Leaning on an arm",
+ "format": "4.156",
+ "target": 2,
+ "body": "arms[0]",
+ "inputs": [
+  "20 kg * gravity"
+ ],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=d1syjrnv2166136261;axis=z;parts=cie9w,2,0 ow00m,2,0 qb1be,1,0 qchl7,2,1 qnuvs,1,1 v46oo,1,0;qchl7:contact=-33.5,25,-25,25 -25,25,-25,25 0,54,40,54;qnuvs:contact=-33.5,25,-33.5,-23.5 -25,25,-25,25 0,54,0,54;qnuvs:material=PLA;20 kg * gravity @  @ ((20000*9806.65)/1000000)=196.133;qchl7:layout=5000,74.5,-74.5,0,58,58.5,50,54;#=fzki67",
+  "touches": "0=1;0:qnuvs=1;1=1;1:qchl7=1",
+  "strength": "formed=",
+  "answer": "source=d1syjrnv2166136261;axis=z;solid=526395088;strength=2745638300;up=[0,0,1];asked=981392355;seconds=6",
+  "edges": "eufl88=x 4~4 -8.37~8.37 near max:8.37 min:-8.37,y 0~0 -8.38~8.38 middle min:-8.38 max:8.38,z 54~54 54~54 near min:54 min:54"
+ },
+ "partBox": [
+  [-33.5,-25,0],
+  [25,25,54]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,0],
+ "duration": 0,
+ "clamps": [
+  {
+   "name": "Hook",
+   "faces": [
+    "hook flat [0.71,0.71,0] from [-31.92,17,3] to [-28.92,20,38.8] 0t7z-lpm3-141-@a5r2",
+    "hook flat [0.71,-0.71,0] from [-31.92,-20,3] to [-28.92,-17,38.8] 0t7z-lpm3-141-@n3is"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Child",
+   "faces": [
+    "peg_top flat [0,0,1] from [-8.37,-8.38,54] to [8.37,8.38,54] 0t7z-lpm3-79-@tsj0"
+   ],
+   "spot": ["4 mm",0,"54 mm"],
+   "force": [0,0,"-196.133 N"]
+  }
+ ]
+}

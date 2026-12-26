@@ -1,0 +1,16 @@
+partdown 3
+part "Arm hook" {
+  use peg = part("peg.part")
+  material "PLA"
+  color "#f4f4f2"
+  made by print(walls: 8, infill: 25, layer: 0.2 mm)
+
+  use body = part("body.part")
+  let ax = body.arm_x
+  let f = 1 mm
+  let k = 0.42 mm
+  sketch hook_plan on xy { hook = polygon([[-14 mm, -17 mm], [-14 mm, 17 mm], [46 mm - ax - k, 17 mm], [43 mm - ax - k, 20 mm], [41.5 mm - ax + f, 20 mm], [40 mm - ax + f, 18.5 mm], [40 mm - ax + f, -18.5 mm], [41.5 mm - ax + f, -20 mm], [43 mm - ax - k, -20 mm], [46 mm - ax - k, -17 mm]]) }
+  hook = extrude(hook_plan, 24 mm)
+  tip = chamfer(edges(hook.bottom, hook.sides, convex), 3 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,6 @@
+{"plates":["Blockout"],"by_object":true,"bed_type":"Textured PEI Plate","colors":["#FFFFFF","#2FB5B5","#C8323C","#FFC400"],
+"objects":[
+{"name":"Head","plate":1,"slot":4,"settings":{"wall_loops":4,"sparse_infill_density":"15%","layer_height":0.2},"parts":[{"name":"Head","stl":"head.stl","at":[41,37],"rot":0}]},
+{"name":"Chest","plate":1,"slot":3,"settings":{"wall_loops":4,"sparse_infill_density":"15%","layer_height":0.2},"parts":[{"name":"Chest","stl":"chest.stl","at":[203,37],"rot":0}]},
+{"name":"Hips","plate":1,"slot":1,"settings":{"wall_loops":4,"sparse_infill_density":"15%","layer_height":0.2},"parts":[{"name":"Hips","stl":"hips.stl","at":[43,195],"rot":0}]},
+{"name":"Legs","plate":1,"slot":2,"settings":{"wall_loops":4,"sparse_infill_density":"15%","layer_height":0.2},"parts":[{"name":"Legs","stl":"legs.stl","at":[211,195],"rot":0}]}]}

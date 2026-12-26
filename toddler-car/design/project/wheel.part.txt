@@ -1,0 +1,30 @@
+partdown 3
+part "Rueda" {
+  use chassis = part("chassis.part")
+  material "PLA"
+  color "#2fb5b5"
+  made by print(walls: 8, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+
+  param width = 20 mm in 18..20 mm "Ancho de rueda"
+  let r = chassis.wheel_d / 2
+  let a = chassis.axle_d / 2
+  let c = chassis.collar_d / 2
+  // El eje llega 42 hacia adentro desde la cara de afuera
+  let inner = 42 mm
+  // Raíz gruesa donde el eje sale de la llanta
+  let root = 5 mm
+
+  // why: llanta, eje y tope son una sola pieza, así no hay nada pequeño que se suelte. Todo a 45 grados para imprimir sin soportes
+  sketch half_section on xz {
+    half = path([0, 0], line([9.5 mm, 0]), line([13 mm, 3.5 mm]), line([16.5 mm, 0]), line([r - 6 mm, 0]), line([r - 2.5 mm, 3.5 mm]), arc([r - 2.5 mm, width - 1.5 mm], through: [r, width / 2 + 1 mm]), line([r - 4.5 mm, width]), line([a + root, width]), arc([a, width + root], center: [a + root, width + root], way: cw), line([a, inner - 11 mm]), line([c, inner - 11 mm + c - a]), line([c, inner - 1.5 mm]), line([c - 1.5 mm, inner]), line([0, inner]))
+  }
+  wheel = revolve(half_section, axis: y)
+
+  // Labrado grueso, fácil de agarrar
+  sketch tread_plan on xy(-1 mm) { grooves = spin(circle(d: 9 mm, center: [r + 2.5 mm, 0]), count: 12) }
+  tread = cut(tread_plan, depth: 60 mm, from: -50 mm)
+
+  frame axle = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

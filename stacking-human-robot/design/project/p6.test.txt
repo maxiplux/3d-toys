@@ -1,0 +1,41 @@
+{
+ "title": "Socket wall pried",
+ "format": "4.156",
+ "target": 1,
+ "body": "legs[0]",
+ "inputs": ["90 N"],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=d11i8dr62166136261;axis=z;parts=cie9w,2,2 ow00m,1,1 qb1be,1,0 qchl7,2,0 qnuvs,1,1 v46oo,2,0;cie9w:contact=-30,30,-30,-30,-30,30 -30,30,-30,-30,30,30 0,51.6,0,0,15.6,15.6;ow00m:contact=-30,30,-30,-30 -30,30,-30,30 0,51.6,0,51.6;qnuvs:contact=-30,30,-30,28.7 -30,30,-30,30 0,51.6,36,51.6;cie9w:material=PLA;90 N @  @ 90=90;cie9w:layout=10600,30.3,-30.3,-14,-1.2,60,60,51.6;#=zfd06k",
+  "touches": "0=0.53;0:cie9w=0.5;1=1;1:cie9w=1",
+  "strength": "formed=",
+  "answer": "source=d11i8dr62166136261;axis=z;solid=796212109;strength=4064359457;up=[0,0,1];asked=910665044;seconds=12",
+  "edges": "13hc6bp=x 16.59~16.59 -17.35~17.35 near max:17.35 max0:16.58,y -5.07~-5.07 -17.35~17.35 middle max1:-8.3 min2:-1.22,z 2.4~2.4 1~10 near min3:1.95 max4:4.15|bead_a concave [0,0,-1] from [14.38,-8.3,5.6] to [16.58,-0.87,6.3] 0t7z-vxs8-33-0arj-gacn-@clhk|bead_a flat [-0.5,-0.87,0] from [14.38,-10.13,1.95] to [17.54,-8.3,7.31] 0t7z-lpm3-74-@mcpq|end_a_b flat [0.05,1,0] from [16.58,-1.22,0] to [23.22,-0.87,9.5] 0t7z-lpm3-62-@1ee9|bead_a concave [0,0,-1] from [14.38,-10.13,1.95] to [20.22,-0.87,5.6] 0t7z-e7qj-83-3ngk-0arj-@fixb|window_a convex [0,0,-1] from [14.38,-11.04,1.75] to [19.75,0,4.15] 0t7z-lpm3-63-@v6bs"
+ },
+ "partBox": [
+  [-30,-30,0],
+  [30,30,51.6]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,0],
+ "duration": 0,
+ "clamps": [
+  {
+   "name": "Side",
+   "faces": [
+    "leg convex [0,0,1] from [-30,-30,1.6] to [30,30,15.2] 0t7z-m3x4-71-zxw6-@ex3v",
+    "leg convex [0,0,1] from [-30,-30,20.4] to [30,30,34] 0t7z-bt4j-71-2fug-@ex3v"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Pry",
+   "faces": [
+    "bore hole [0,0,-1] from [-17.35,-17.35,1] to [17.35,17.35,10] 0t7z-lpm3-75-@p56v"
+   ],
+   "spot": ["16.59 mm","-5.07 mm","2.4 mm"],
+   "force": ["-86.1 N","26.3 N",0]
+  }
+ ]
+}

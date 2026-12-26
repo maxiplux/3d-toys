@@ -1,0 +1,17 @@
+partdown 3
+assembly "Carrito para armar" {
+  use chassis = part("chassis.part")
+  use right_wheels = part("wheel.part", copies: 2)
+  use left_wheels = part("wheel.part", copies: 2)
+  use body = part("body.part")
+  use cabin = part("cabin.part")
+
+  joint right_a = revolute(chassis.right_wheels[0], right_wheels[0].axle, same_way: true)
+  joint right_b = revolute(chassis.right_wheels[1], right_wheels[1].axle, same_way: true)
+  joint left_a = revolute(chassis.left_wheels[0], left_wheels[0].axle, same_way: true)
+  joint left_b = revolute(chassis.left_wheels[1], left_wheels[1].axle, same_way: true)
+  // La carrocería baja por el poste y cierra las ranuras de las ruedas
+  joint stack = fixed(chassis.deck, body.underside, same_way: true)
+  // La cabina entra de lado y se asegura con un cuarto de vuelta
+  joint lock = fixed(chassis.lock_place, cabin.underside, same_way: true)
+}

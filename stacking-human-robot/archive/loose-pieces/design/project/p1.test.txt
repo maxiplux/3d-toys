@@ -1,0 +1,40 @@
+{
+ "title": "Arm pulled out",
+ "format": "4.156",
+ "target": 2,
+ "body": "arms[0]",
+ "inputs": ["150 N"],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=d1syjrnv2166136261;axis=z;parts=cie9w,2,0 ow00m,2,0 qb1be,1,0 qchl7,2,1 qnuvs,1,1 v46oo,1,0;qchl7:contact=-33.5,25,-25,25 -25,25,-25,25 0,54,40,54;qnuvs:contact=-33.5,25,-33.5,-23.5 -25,25,-25,25 0,54,0,54;qnuvs:material=PLA;150 N @  @ 150=150;#=1503x3g",
+  "touches": "0=1;0:qnuvs=1;1=0",
+  "strength": "formed=",
+  "answer": "source=d1syjrnv2166136261;axis=z;solid=526395088;strength=2745638300;up=[0,0,1];asked=1029141569;seconds=5"
+ },
+ "partBox": [
+  [-33.5,-25,0],
+  [25,25,54]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,0],
+ "duration": 0,
+ "clamps": [
+  {
+   "name": "Hook",
+   "faces": [
+    "hook flat [0.71,0.71,0] from [-31.92,17,3] to [-28.92,20,38.8] 0t7z-lpm3-141-@a5r2",
+    "hook flat [0.71,-0.71,0] from [-31.92,-20,3] to [-28.92,-17,38.8] 0t7z-lpm3-141-@n3is"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Pull",
+   "faces": [
+    "arm convex [0,0,1] from [-19.85,-25,1.2] to [25,25,38.8] 0t7z-lpm3-201-@ldnl"
+   ],
+   "force": ["150 N",0,0],
+   "supports": false
+  }
+ ]
+}

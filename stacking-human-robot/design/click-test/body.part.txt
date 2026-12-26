@@ -1,0 +1,116 @@
+partdown 3
+part "Body" {
+  use peg = part("peg.part")
+  material "PLA"
+  color "#f4f4f2"
+  made by print(walls: 4, infill: 10, layer: 0.24 mm)
+  or made by print(process: "SLS"), material "PA12"
+
+  param width = 118 mm in 118..124 mm "Body width"
+  param depth = 76 mm in 76..82 mm "Body depth"
+  param body_h = 74 mm in 74..86 mm "Body height"
+  // rough: waits for the fit test
+  param arm_fit = 0.5 mm in 0.35..0.8 mm "Arm clearance on each side"
+  // why: legs pushed together stand exactly this far apart, so the body finds both at once
+  let hip_x = (peg.limb_d + 0.6 mm) / 2
+  // why: the legs stand a little behind the middle, so toes and heels balance it both ways
+  let hip_y = 8 mm
+  let arm_x = width / 2 - 1.5 mm + peg.limb_d / 2
+  // Back wall of the arm slots
+  let slot_x = width / 2 - 20 mm
+  // Where the dovetail starts, past the arm's spring
+  let dove_x = slot_x + 9 mm
+  // Arms end level with the shoulders, so the hands turn above the body with nothing behind them
+  let arm_z = body_h - 40 mm
+
+  sketch body_plan on xy { outline = rect(width, depth, corner: 12 mm) }
+  body = extrude(body_plan, body_h)
+  // The robot's one kind of peg. It clicks into every socket, and turns there
+  sketch peg_plan on xz { half = polygon([[0, body_h - 1 mm], [peg.neck_r, body_h - 1 mm], [peg.neck_r, body_h + 6.16 mm], [peg.r, body_h + 7.24 mm], [peg.r, body_h + 8.3 mm], [peg.r - 1.2 mm, body_h + 10.6 mm], [peg.r - 6.2 mm, body_h + 15.6 mm], [0, body_h + 15.6 mm]]) }
+  peg_top = revolve(peg_plan, axis: y)
+  peg_root = fillet(edges(body.top, peg_top.sides, concave), 1.2 mm)
+  shoulders = fillet(edges(body.top, body.sides, convex), 5 mm)
+
+  // Click socket. Its 45 degree roof needs no supports
+  sketch bore_r_plan on xz(-8 mm) { half = polygon([[hip_x, -1 mm], [hip_x + peg.bore_r + 1 mm, -1 mm], [hip_x + peg.bore_r + 1 mm, 0], [hip_x + peg.bore_r, 1 mm], [hip_x + peg.bore_r, 10 mm], [hip_x + 8 mm, 2 mm + peg.bore_r], [hip_x, 2 mm + peg.bore_r]]) }
+  bore_r = cut(bore_r_plan, axis: y, at: hip_x)
+  // A stout spring in a pocket of its own. Its bead reaches the peg through a window in the wall
+  // why: slot, window and lips are all narrower than the spring, so a broken one is meant to stay locked inside
+  sketch room_r_a_plan on xz(-8 mm) { half = polygon([[hip_x + peg.wall_r + 0.6 mm, -1 mm], [hip_x + peg.wall_r + 0.6 mm, 0.4 mm], [hip_x + peg.wall_r, 1 mm], [hip_x + peg.wall_r, peg.spring_h + 1 mm], [hip_x + peg.shell_r, peg.spring_h + 1 mm], [hip_x + peg.shell_r, 1.9 mm], [hip_x + (peg.out_r - 0.3 mm), 0.4 mm], [hip_x + (peg.out_r - 0.3 mm), -1 mm]]) }
+  sketch window_r_a_plan on xz(-8 mm) { half = polygon([[hip_x + (peg.bore_r - 1 mm), 5.15 mm], [hip_x + (peg.bore_r + 2.6 mm), 1.55 mm], [hip_x + (peg.bore_r + 2.6 mm), 8 mm], [hip_x + (peg.bore_r - 1 mm), 8 mm]]) }
+  sketch spring_r_a_plan on xz(-8 mm) { half = polygon([[hip_x + (peg.in_r + 0.7 mm), 0], [hip_x + (peg.in_r + 0.7 mm), 0.4 mm], [hip_x + peg.in_r, 1.1 mm], [hip_x + peg.in_r, peg.spring_h], [hip_x + peg.out_r, peg.spring_h], [hip_x + peg.out_r, 1.85 mm], [hip_x + (peg.out_r - 1.45 mm), 0.4 mm], [hip_x + (peg.out_r - 1.45 mm), 0]]) }
+  sketch bead_r_a_plan on xz(-8 mm) { half = polygon([[hip_x + (peg.in_r + 0.5 mm), 4.85 mm - (peg.in_r + 0.5 mm - peg.bore_r)], [hip_x + peg.bead_r, 4.85 mm + (peg.bore_r - peg.bead_r)], [hip_x + peg.bead_r, 6.3 mm], [hip_x + peg.bore_r, 6.3 mm + 1.35 * (peg.bore_r - peg.bead_r)], [hip_x + (peg.in_r + 0.5 mm), 6.3 mm + 1.35 * (peg.bore_r - peg.bead_r)]]) }
+  room_r_a = cut(room_r_a_plan, axis: y, at: hip_x, angle: 84 deg)
+  window_r_a = cut(window_r_a_plan, axis: y, at: hip_x, angle: 34 deg)
+  spring_r_a = revolve(spring_r_a_plan, axis: y, at: hip_x, angle: 87 deg)
+  bead_r_a = revolve(bead_r_a_plan, axis: y, at: hip_x, angle: 30 deg)
+  end_r_a = cut(room_r_a_plan, axis: y, at: hip_x, angle: 3 deg)
+  end_r_a_b = cut(window_r_a_plan, axis: y, at: hip_x, angle: 3 deg)
+  sketch room_r_b_plan on xz(-8 mm) { half = polygon([[hip_x - peg.wall_r - 0.6 mm, -1 mm], [hip_x - peg.wall_r - 0.6 mm, 0.4 mm], [hip_x - peg.wall_r, 1 mm], [hip_x - peg.wall_r, peg.spring_h + 1 mm], [hip_x - peg.shell_r, peg.spring_h + 1 mm], [hip_x - peg.shell_r, 1.9 mm], [hip_x - (peg.out_r - 0.3 mm), 0.4 mm], [hip_x - (peg.out_r - 0.3 mm), -1 mm]]) }
+  sketch window_r_b_plan on xz(-8 mm) { half = polygon([[hip_x - (peg.bore_r - 1 mm), 5.15 mm], [hip_x - (peg.bore_r + 2.6 mm), 1.55 mm], [hip_x - (peg.bore_r + 2.6 mm), 8 mm], [hip_x - (peg.bore_r - 1 mm), 8 mm]]) }
+  sketch spring_r_b_plan on xz(-8 mm) { half = polygon([[hip_x - (peg.in_r + 0.7 mm), 0], [hip_x - (peg.in_r + 0.7 mm), 0.4 mm], [hip_x - peg.in_r, 1.1 mm], [hip_x - peg.in_r, peg.spring_h], [hip_x - peg.out_r, peg.spring_h], [hip_x - peg.out_r, 1.85 mm], [hip_x - (peg.out_r - 1.45 mm), 0.4 mm], [hip_x - (peg.out_r - 1.45 mm), 0]]) }
+  sketch bead_r_b_plan on xz(-8 mm) { half = polygon([[hip_x - (peg.in_r + 0.5 mm), 4.85 mm - (peg.in_r + 0.5 mm - peg.bore_r)], [hip_x - peg.bead_r, 4.85 mm + (peg.bore_r - peg.bead_r)], [hip_x - peg.bead_r, 6.3 mm], [hip_x - peg.bore_r, 6.3 mm + 1.35 * (peg.bore_r - peg.bead_r)], [hip_x - (peg.in_r + 0.5 mm), 6.3 mm + 1.35 * (peg.bore_r - peg.bead_r)]]) }
+  room_r_b = cut(room_r_b_plan, axis: y, at: hip_x, angle: -84 deg)
+  window_r_b = cut(window_r_b_plan, axis: y, at: hip_x, angle: -34 deg)
+  spring_r_b = revolve(spring_r_b_plan, axis: y, at: hip_x, angle: -87 deg)
+  bead_r_b = revolve(bead_r_b_plan, axis: y, at: hip_x, angle: -30 deg)
+  end_r_b = cut(room_r_b_plan, axis: y, at: hip_x, angle: -3 deg)
+  end_r_b_b = cut(window_r_b_plan, axis: y, at: hip_x, angle: -3 deg)
+  // Click socket. Its 45 degree roof needs no supports
+  sketch bore_l_plan on xz(-8 mm) { half = polygon([[-1 * hip_x, -1 mm], [-1 * hip_x + peg.bore_r + 1 mm, -1 mm], [-1 * hip_x + peg.bore_r + 1 mm, 0], [-1 * hip_x + peg.bore_r, 1 mm], [-1 * hip_x + peg.bore_r, 10 mm], [-1 * hip_x + 8 mm, 2 mm + peg.bore_r], [-1 * hip_x, 2 mm + peg.bore_r]]) }
+  bore_l = cut(bore_l_plan, axis: y, at: -1 * hip_x)
+  // A stout spring in a pocket of its own. Its bead reaches the peg through a window in the wall
+  // why: slot, window and lips are all narrower than the spring, so a broken one is meant to stay locked inside
+  sketch room_l_a_plan on xz(-8 mm) { half = polygon([[-1 * hip_x + peg.wall_r + 0.6 mm, -1 mm], [-1 * hip_x + peg.wall_r + 0.6 mm, 0.4 mm], [-1 * hip_x + peg.wall_r, 1 mm], [-1 * hip_x + peg.wall_r, peg.spring_h + 1 mm], [-1 * hip_x + peg.shell_r, peg.spring_h + 1 mm], [-1 * hip_x + peg.shell_r, 1.9 mm], [-1 * hip_x + (peg.out_r - 0.3 mm), 0.4 mm], [-1 * hip_x + (peg.out_r - 0.3 mm), -1 mm]]) }
+  sketch window_l_a_plan on xz(-8 mm) { half = polygon([[-1 * hip_x + (peg.bore_r - 1 mm), 5.15 mm], [-1 * hip_x + (peg.bore_r + 2.6 mm), 1.55 mm], [-1 * hip_x + (peg.bore_r + 2.6 mm), 8 mm], [-1 * hip_x + (peg.bore_r - 1 mm), 8 mm]]) }
+  sketch spring_l_a_plan on xz(-8 mm) { half = polygon([[-1 * hip_x + (peg.in_r + 0.7 mm), 0], [-1 * hip_x + (peg.in_r + 0.7 mm), 0.4 mm], [-1 * hip_x + peg.in_r, 1.1 mm], [-1 * hip_x + peg.in_r, peg.spring_h], [-1 * hip_x + peg.out_r, peg.spring_h], [-1 * hip_x + peg.out_r, 1.85 mm], [-1 * hip_x + (peg.out_r - 1.45 mm), 0.4 mm], [-1 * hip_x + (peg.out_r - 1.45 mm), 0]]) }
+  sketch bead_l_a_plan on xz(-8 mm) { half = polygon([[-1 * hip_x + (peg.in_r + 0.5 mm), 4.85 mm - (peg.in_r + 0.5 mm - peg.bore_r)], [-1 * hip_x + peg.bead_r, 4.85 mm + (peg.bore_r - peg.bead_r)], [-1 * hip_x + peg.bead_r, 6.3 mm], [-1 * hip_x + peg.bore_r, 6.3 mm + 1.35 * (peg.bore_r - peg.bead_r)], [-1 * hip_x + (peg.in_r + 0.5 mm), 6.3 mm + 1.35 * (peg.bore_r - peg.bead_r)]]) }
+  room_l_a = cut(room_l_a_plan, axis: y, at: -1 * hip_x, angle: 84 deg)
+  window_l_a = cut(window_l_a_plan, axis: y, at: -1 * hip_x, angle: 34 deg)
+  spring_l_a = revolve(spring_l_a_plan, axis: y, at: -1 * hip_x, angle: 87 deg)
+  bead_l_a = revolve(bead_l_a_plan, axis: y, at: -1 * hip_x, angle: 30 deg)
+  end_l_a = cut(room_l_a_plan, axis: y, at: -1 * hip_x, angle: 3 deg)
+  end_l_a_b = cut(window_l_a_plan, axis: y, at: -1 * hip_x, angle: 3 deg)
+  sketch room_l_b_plan on xz(-8 mm) { half = polygon([[-1 * hip_x - peg.wall_r - 0.6 mm, -1 mm], [-1 * hip_x - peg.wall_r - 0.6 mm, 0.4 mm], [-1 * hip_x - peg.wall_r, 1 mm], [-1 * hip_x - peg.wall_r, peg.spring_h + 1 mm], [-1 * hip_x - peg.shell_r, peg.spring_h + 1 mm], [-1 * hip_x - peg.shell_r, 1.9 mm], [-1 * hip_x - (peg.out_r - 0.3 mm), 0.4 mm], [-1 * hip_x - (peg.out_r - 0.3 mm), -1 mm]]) }
+  sketch window_l_b_plan on xz(-8 mm) { half = polygon([[-1 * hip_x - (peg.bore_r - 1 mm), 5.15 mm], [-1 * hip_x - (peg.bore_r + 2.6 mm), 1.55 mm], [-1 * hip_x - (peg.bore_r + 2.6 mm), 8 mm], [-1 * hip_x - (peg.bore_r - 1 mm), 8 mm]]) }
+  sketch spring_l_b_plan on xz(-8 mm) { half = polygon([[-1 * hip_x - (peg.in_r + 0.7 mm), 0], [-1 * hip_x - (peg.in_r + 0.7 mm), 0.4 mm], [-1 * hip_x - peg.in_r, 1.1 mm], [-1 * hip_x - peg.in_r, peg.spring_h], [-1 * hip_x - peg.out_r, peg.spring_h], [-1 * hip_x - peg.out_r, 1.85 mm], [-1 * hip_x - (peg.out_r - 1.45 mm), 0.4 mm], [-1 * hip_x - (peg.out_r - 1.45 mm), 0]]) }
+  sketch bead_l_b_plan on xz(-8 mm) { half = polygon([[-1 * hip_x - (peg.in_r + 0.5 mm), 4.85 mm - (peg.in_r + 0.5 mm - peg.bore_r)], [-1 * hip_x - peg.bead_r, 4.85 mm + (peg.bore_r - peg.bead_r)], [-1 * hip_x - peg.bead_r, 6.3 mm], [-1 * hip_x - peg.bore_r, 6.3 mm + 1.35 * (peg.bore_r - peg.bead_r)], [-1 * hip_x - (peg.in_r + 0.5 mm), 6.3 mm + 1.35 * (peg.bore_r - peg.bead_r)]]) }
+  room_l_b = cut(room_l_b_plan, axis: y, at: -1 * hip_x, angle: -84 deg)
+  window_l_b = cut(window_l_b_plan, axis: y, at: -1 * hip_x, angle: -34 deg)
+  spring_l_b = revolve(spring_l_b_plan, axis: y, at: -1 * hip_x, angle: -87 deg)
+  bead_l_b = revolve(bead_l_b_plan, axis: y, at: -1 * hip_x, angle: -30 deg)
+  end_l_b = cut(room_l_b_plan, axis: y, at: -1 * hip_x, angle: -3 deg)
+  end_l_b_b = cut(window_l_b_plan, axis: y, at: -1 * hip_x, angle: -3 deg)
+
+  // Slots for the arms: drop them in from above. The slot is wider inside, so an arm can't tip outward
+  sketch slot_plan on xy(body_h + 1 mm) { slot = polygon([[arm_x, -18.5 mm - arm_fit], [arm_x, 18.5 mm + arm_fit], [width / 2, 18.5 mm + arm_fit], [width / 2 - 1.5 mm, 17 mm + arm_fit], [dove_x + 6 mm, 17 mm + arm_fit], [dove_x + 3 mm, 20 mm + arm_fit], [slot_x, 20 mm + arm_fit], [slot_x, -20 mm - arm_fit], [dove_x + 3 mm, -20 mm - arm_fit], [dove_x + 6 mm, -17 mm - arm_fit], [width / 2 - 1.5 mm, -17 mm - arm_fit], [width / 2, -18.5 mm - arm_fit]]) }
+  slot = cut(slot_plan, depth: body_h + 1 mm - arm_z)
+  slot_left = mirror(slot, across: yz)
+
+  // The slots open wider at the top, to guide the arm in
+  slot_mouth = chamfer(edges(body.top, slot.walls + slot_left.walls, convex), 2.5 mm)
+
+  slot_sill = chamfer(edges(slot.floor + slot_left.floor, body.sides, convex), 1.5 mm)
+
+  // The bead on the arm's spring runs down a channel, rides over a ridge and clicks in below it
+  sketch click_plan on xz(17.5 mm) { path = polygon([[slot_x + 0.5 mm, arm_z], [slot_x - 1.8 mm, arm_z], [slot_x - 1.8 mm, arm_z + 10.85 mm], [slot_x, arm_z + 13.55 mm], [slot_x, arm_z + 14.35 mm], [slot_x - 1.8 mm, arm_z + 17.45 mm], [slot_x - 1.8 mm, body_h + 1 mm], [slot_x + 0.5 mm, body_h + 1 mm]]) }
+  click_front = cut(click_plan, depth: 35 mm)
+  click_left = mirror(click_front, across: yz)
+
+  // A heart, sunk in so nothing can come off
+  sketch heart_plan on body.front { heart = circle(d: 15 mm, center: [-6.2 mm, 51 mm]) + circle(d: 15 mm, center: [6.2 mm, 51 mm]) + polygon([[-11.8 mm, 46 mm], [0, 32.5 mm], [11.8 mm, 46 mm], [0, 54 mm]]) }
+  heart = cut(heart_plan, depth: 2 mm)
+  heart_edge = chamfer(edges(heart.walls, body.front, convex), 0.6 mm)
+  foot_edge = chamfer(edges(body.bottom, body.sides), 1.6 mm)
+
+  // Only one arm slot is kept for this test
+  sketch keep_plan on xy(body_h + 20 mm) { keep = rect(30 mm, 56 mm, center: [45.5 mm, 0], corner: 2 mm) }
+  keep = cut(keep_plan, outside: true)
+  low = cut(below: xy(arm_z - 4 mm))
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame hip_r = place(origin: [hip_x, hip_y, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame hip_l = place(origin: [-hip_x, hip_y, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame arm_r = place(origin: [arm_x, 0, arm_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame arm_l = place(origin: [-arm_x, 0, arm_z], z: [0, 0, 1], x: [-1, 0, 0])
+  frame shoulder = place(origin: [0, 0, body_h], z: [0, 0, 1], x: [1, 0, 0])
+}

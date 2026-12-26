@@ -1,0 +1,41 @@
+{
+ "title": "Neck pushed",
+ "format": "4.156",
+ "target": 2,
+ "body": "body",
+ "inputs": [
+  "20 kg * gravity"
+ ],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=d11i8dr62166136261;axis=z;parts=cie9w,2,0 ow00m,2,2 qb1be,1,1 qchl7,2,2 v46oo,2,2;ow00m:contact=-59,59,-59,0.3,-0.3,59 -38,38,-22,-22,38,38 0,89.6,0,0,15.6,15.6;qb1be:contact=-59,59,-37,37 -38,38,-33,33 0,89.6,74,89.6;qchl7:contact=-59,59,-59,57.5,-57.5,59 -38,38,-30,-30,30,30 0,89.6,74,74,89.6,89.6;v46oo:contact=-59,59,-59,37.9,-37.9,59 -38,38,-30,-30,30,30 0,89.6,34,34,89.6,89.6;ow00m:material=PLA;20 kg * gravity @  @ ((20000*9806.65)/1000000)=196.133;qb1be:layout=4880,0,0,0,95,118,76,89.6;#=1gr6iex",
+  "touches": "0=0.74;0:ow00m=0.74;1=1;1:qb1be=1",
+  "strength": "formed=",
+  "answer": "source=d11i8dr62166136261;axis=z;solid=2703631110;strength=1121447795;up=[0,0,1];asked=1797535621;seconds=15"
+ },
+ "partBox": [
+  [-59,-38,0],
+  [59,38,89.6]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,0],
+ "duration": 0,
+ "clamps": [
+  {
+   "name": "Bottom",
+   "faces": [
+    "spring_r_b flat [0,0,-1] from [-57.4,-36.4,0] to [57.4,36.4,0] 0t7z-lpm3-71-@rkz7"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Push",
+   "faces": [
+    "peg_top convex [0,0,-1] from [-17,-17,81.24] to [17,17,82.3] 0t7z-9cwt-10-u15z-0a69-@tsj0"
+   ],
+   "force": ["-196.133 N",0,0],
+   "supports": false
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+partdown 3
+part "Cabina" {
+  use chassis = part("chassis.part")
+  material "PLA"
+  color "#ffc400"
+  made by print(walls: 4, infill: 15, layer: 0.24 mm)
+  or made by print(process: "SLS"), material "PA12"
+
+  param width = 78 mm in 76..84 mm "Ancho"
+  param length = 86 mm in 82..96 mm "Largo"
+  param height = 46 mm in 45..56 mm "Alto"
+  param catch = 1.5 mm in 1..1.8 mm "Profundidad del seguro"
+  let base_z = chassis.top_z
+  let lip_z = base_z + 6 mm
+
+  // Domo redondeado que se gira como una perilla grande
+  sketch plan on xy(base_z) { outline = rect(width, length, corner: 30 mm) }
+  dome = extrude(plan, height, draft: 11 deg)
+
+  // Ventanas hundidas 1.5 por los cuatro lados
+  sketch front_view on xz { pane = polygon([[-23 mm, base_z + 11 mm], [23 mm, base_z + 11 mm], [19 mm, base_z + 29 mm], [-19 mm, base_z + 29 mm]], corner: 5 mm) }
+  windscreens = offset(dome.sides, by: -1.5 mm, within: front_view, both: true)
+  sketch side_view on yz {
+    front_pane = polygon([[-28 mm, base_z + 11 mm], [-3 mm, base_z + 11 mm], [-3 mm, base_z + 29 mm], [-22 mm, base_z + 29 mm]], corner: 4 mm)
+    outline = front_pane + mirror(front_pane, across: y)
+  }
+  side_windows = offset(dome.sides, by: -1.5 mm, within: side_view, both: true)
+  roof_edge = fillet(edges(dome.top, dome.sides), 18 mm)
+
+  // Una estrella en el techo
+  sketch star_plan on dome.top { star = polygon([[0, 13 mm], [-3.8 mm, 5.2 mm], [-12.4 mm, 4 mm], [-6.2 mm, -2 mm], [-7.6 mm, -10.5 mm], [0, -6.5 mm], [7.6 mm, -10.5 mm], [6.2 mm, -2 mm], [12.4 mm, 4 mm], [3.8 mm, 5.2 mm]], corner: 1.2 mm) }
+  roof_star = cut(star_plan, depth: 1.2 mm)
+
+  // Hueco ovalado atravesado: entra de lado y un cuarto de vuelta lo asegura
+  sketch hole_plan on xy(base_z) { oblong = slot(from: [-9 mm, 0], to: [9 mm, 0], width: chassis.post_w + 2 * chassis.post_slack) }
+  post_hole = cut(hole_plan, depth: 20 mm, from: -20 mm)
+
+  // Espacio para la punta del poste, con techo inclinado que se imprime sin soportes
+  sketch room_plan on xz { half = polygon([[0, lip_z - catch], [19.75 mm, lip_z - catch], [29.25 mm, lip_z + 9.5 mm - catch], [29.25 mm, base_z + 22 mm], [11 mm, base_z + 40.25 mm], [0, base_z + 40.25 mm]]) }
+  room = cut(room_plan, axis: y)
+  // why: estos cuatro topes evitan que la cabina gire mientras el carro cuelga de ella. Apoyado, vuelve a girar
+  sketch stop_plan on xy(lip_z - 3 mm) {
+    ring_area = circle(r: 31 mm) - rect(33.6 mm, 80 mm) - rect(80 mm, 39.5 mm)
+  }
+  stops = extrude(stop_plan, 14 mm)
+  sketch turn_plan on xz { half = polygon([[0, lip_z], [19.75 mm, lip_z], [29.25 mm, lip_z + 9.5 mm], [29.25 mm, base_z + 22 mm], [0, base_z + 22 mm]]) }
+  turning_room = cut(turn_plan, axis: y)
+
+  mouth = chamfer(edges(dome.bottom, post_hole), 2.5 mm)
+  foot_edge = chamfer(edges(dome.bottom, dome.sides), 1.5 mm)
+
+  // Muescas que caen sobre los bultitos de la carrocería
+  front_dent = cut(along: [[0, -40 mm, base_z - 2.9 mm], [0, -30 mm, base_z - 2.9 mm]], d: 9 mm)
+  back_dent = mirror(front_dent, across: xz)
+
+  frame underside = place(origin: [0, 0, base_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(dome.bottom, at: [0, 0])
+}

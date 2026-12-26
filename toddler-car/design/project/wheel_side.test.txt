@@ -1,0 +1,47 @@
+{
+ "title": "Niño sobre rueda",
+ "format": "4.156",
+ "target": 2,
+ "body": "right_wheels[0]",
+ "inputs": [
+  "20 kg * gravity",
+  "chassis.axle_d",
+  "chassis.wheel_d"
+ ],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=d77eyio2166136261;axis=z;parts=6pfkh,1,0 mqyj3,3,0 qnuvs,1,1 zidtq,1,1;qnuvs:contact=-26.8,26.8,-26.8,26.8 -26.8,26.8,-26.8,-13.5 0,42,6,42;zidtq:contact=-26.8,26.8,-26.8,26.8 -26.8,26.8,-26.8,21 0,42,6,42;zidtq:material=PLA;20 kg * gravity @  @ ((20000*9806.65)/1000000)=196.133;chassis.axle_d @ chassis.axle_d:mm1:24 @ chassis.axle_d=24;chassis.wheel_d @ chassis.wheel_d:mm1:54 @ chassis.wheel_d=54;zidtq:layout=15100,0,-46,-19.5,51,53.5,53.5,42;#=68u96y",
+  "touches": "0=1;0:zidtq=1;1=1;1:zidtq=1",
+  "strength": "formed=",
+  "answer": "source=d77eyio2166136261;axis=z;solid=3517946117;strength=2745638300;up=[0,-1,0];asked=230939391;seconds=4",
+  "edges": "119l17i=z 25~30 25~31 near min:25 max:31;vmn4kb=x 26.08~26.08 -26.76~26.75 near max:26.75 max0:24.96,y 6.99~6.99 -26.76~26.76 middle max1:3.57 min0:10.29,z 11~11 3.5~18.5 middle min:3.5 max:18.5|tread concave [0,0,-1] from [21.05,10.29,4.23] to [24.96,16.47,17.77] 0t7z-klzl-104-1m1h-xkrz-@wuss|tread concave [0,0,-1] from [25,-3.57,4.22] to [26.75,3.57,17.78] 0t7z-ykmy-90-2ci6-pvad-@gqep"
+ },
+ "partBox": [
+  [-26.76,-26.76,0],
+  [26.75,26.76,42]
+ ],
+ "partUp": [0,-1,0],
+ "down": [-1,0,0],
+ "duration": 0,
+ "clamps": [
+  {
+   "name": "Ranura",
+   "faces": [
+    "wheel convex [0,0,-1] from [-12,-12,25] to [12,12,31] 0t7z-uwus-79-1jdm-k4y7-@niqv"
+   ],
+   "between": {
+    "z": ["25 mm","30 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Peso",
+   "faces": [
+    "wheel curved [0,0,0] from [-26.76,-26.76,3.5] to [26.75,26.76,18.5] 0t7z-m3x4-58-fnvm-@lo2r"
+   ],
+   "spot": ["26.08 mm","6.99 mm","11 mm"],
+   "force": ["-196.133 N",0,0]
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+{"limit":{"axes":[[1,2,3,4,5]],"values":[623,464,525,880,1180],"units":[null,"force (N)"]},
+"give":{"axes":[[1,2,3,4,5]],"values":[0.829,1.01,0.617,0.277,0.307],"units":[null,"length (mm)"]},
+"load":{"axes":[[1,2,3,4,5]],"values":[1000,1000,1000,500,1000],"units":[null,"force (N)"]},
+"share":{"axes":[[1,2,3,4,5]],"values":[1,1,1,0.35,1],"units":[null,null]}}

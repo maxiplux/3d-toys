@@ -1,0 +1,120 @@
+{
+ "plates": [
+  "Click test"
+ ],
+ "by_object": false,
+ "bed_type": "Textured PEI Plate",
+ "colors": [
+  "#FFFFFF",
+  "#2FB5B5",
+  "#C8323C",
+  "#FFC400"
+ ],
+ "objects": [
+  {
+   "name": "peg",
+   "plate": 1,
+   "slot": 1,
+   "settings": {
+    "wall_loops": 4,
+    "sparse_infill_density": "10%",
+    "layer_height": 0.24
+   },
+   "parts": [
+    {
+     "name": "peg",
+     "stl": "../models/stl/click-test/peg.stl",
+     "at": [
+      58,
+      60
+     ],
+     "rot": 0
+    }
+   ]
+  },
+  {
+   "name": "socket",
+   "plate": 1,
+   "slot": 1,
+   "settings": {
+    "wall_loops": 4,
+    "sparse_infill_density": "10%",
+    "layer_height": 0.24
+   },
+   "parts": [
+    {
+     "name": "socket",
+     "stl": "../models/stl/click-test/socket.stl",
+     "at": [
+      126,
+      60
+     ],
+     "rot": 0
+    }
+   ]
+  },
+  {
+   "name": "socket_easy",
+   "plate": 1,
+   "slot": 1,
+   "settings": {
+    "wall_loops": 4,
+    "sparse_infill_density": "10%",
+    "layer_height": 0.24
+   },
+   "parts": [
+    {
+     "name": "socket_easy",
+     "stl": "../models/stl/click-test/socket_easy.stl",
+     "at": [
+      194,
+      60
+     ],
+     "rot": 0
+    }
+   ]
+  },
+  {
+   "name": "slot",
+   "plate": 1,
+   "slot": 1,
+   "settings": {
+    "wall_loops": 4,
+    "sparse_infill_density": "10%",
+    "layer_height": 0.24
+   },
+   "parts": [
+    {
+     "name": "slot",
+     "stl": "../models/stl/click-test/slot.stl",
+     "at": [
+      75,
+      130
+     ],
+     "rot": 0
+    }
+   ]
+  },
+  {
+   "name": "hook",
+   "plate": 1,
+   "slot": 1,
+   "settings": {
+    "wall_loops": 4,
+    "sparse_infill_density": "10%",
+    "layer_height": 0.24
+   },
+   "parts": [
+    {
+     "name": "hook",
+     "stl": "../models/stl/click-test/hook.stl",
+     "at": [
+      150,
+      130
+     ],
+     "rot": 0
+    }
+   ]
+  }
+ ]
+}

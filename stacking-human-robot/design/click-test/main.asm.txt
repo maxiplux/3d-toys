@@ -1,0 +1,16 @@
+partdown 3
+assembly "Click test" {
+  // One round peg, two sockets to choose from, and one arm with its slot
+  use peg = part("peg.part")
+  use socket = part("socket.part")
+  use socket_easy = part("socket_easy.part")
+  use slot = part("body.part")
+  use hook = part("arm.part")
+  frame a = place(origin: [90 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame b = place(origin: [160 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame c = place(origin: [90 mm, 70 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint p = fixed(a, peg.base, same_way: true)
+  joint s = fixed(b, socket_easy.underside, same_way: true)
+  joint q = fixed(c, socket.underside, same_way: true)
+  joint arm = prismatic(slot.arm_r, hook.underside, same_way: true, limit: 0..46 mm, at: 0 mm)
+}

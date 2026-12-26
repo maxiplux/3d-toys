@@ -1,0 +1,26 @@
+partdown 3
+assembly "Build-a-robot" {
+  // Ten pieces: feet, legs, body, arms, hands and head. Gravity holds them, and round pegs let them turn
+  use body = part("body.part")
+  use legs = part("leg.part", copies: 2)
+  use feet = part("foot.part", copies: 2)
+  use arms = part("arm.part", copies: 2)
+  use hands = part("hand.part", copies: 2)
+  use head = part("head.part")
+
+  frame hips = place(origin: [0, 0, feet.foot_h + legs.leg_h], z: [0, 0, 1], x: [1, 0, 0])
+  joint stand = fixed(hips, body.base, same_way: true)
+  // Legs and feet turn outward. Turned inward, the toes meet
+  joint leg_right = cylindrical(body.hip_r, legs[0].shoulder, same_way: true, limit: 0..60 deg, limit_z: -30..0 mm)
+  joint leg_left = cylindrical(body.hip_l, legs[1].shoulder, same_way: true, limit: -60..0 deg, limit_z: -30..0 mm)
+  joint foot_right = cylindrical(legs[0].underside, feet[0].shoulder, same_way: true, limit: 0..90 deg, limit_z: -30..0 mm)
+  joint foot_left = cylindrical(legs[1].underside, feet[1].shoulder, same_way: true, limit: -90..0 deg, limit_z: -30..0 mm)
+  // Arms drop into their slots from above
+  joint arm_right = prismatic(body.arm_r, arms[0].underside, same_way: true, limit: 0..46 mm, at: 0 mm)
+  joint arm_left = prismatic(body.arm_l, arms[1].underside, same_way: true, limit: 0..46 mm, at: 0 mm)
+  // Hands and head turn all the way round
+  joint hand_right = cylindrical(arms[0].shoulder, hands[0].underside, same_way: true, limit: -180..180 deg, limit_z: 0..40 mm)
+  joint hand_left = cylindrical(arms[1].shoulder, hands[1].underside, same_way: true, limit: -180..180 deg, limit_z: 0..40 mm)
+  joint turn_head = cylindrical(body.shoulder, head.underside, same_way: true, limit: -180..180 deg, limit_z: 0..60 mm)
+  check no_collisions()
+}

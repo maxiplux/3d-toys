@@ -1,0 +1,27 @@
+{"title": "Build it", "about": "Print it on a Bambu Lab P2S with AMS, then click it together", "show": "build", "format": "4.159",
+ "inputs": ["body.width = 118 mm", "body.depth = 76 mm", "head.width = 68 mm"],
+ "buy": [
+  {"name": "{material} Basic filament, white (AMS slot A1)", "parts": ["arm.part", "foot.part"], "note": "239 g for the arms and feet\n123 g more for the click test", "inputs": ["material = PLA"]},
+  {"name": "{material} Translucent filament, teal (AMS slot A2)", "parts": ["leg.part"], "note": "123 g for the legs", "inputs": ["material = PLA"]},
+  {"name": "{material} Translucent filament, red (AMS slot A3)", "parts": ["body.part"], "note": "192 g for the body", "inputs": ["material = PLA"]},
+  {"name": "{material} Basic filament, golden yellow (AMS slot A4)", "parts": ["hand.part", "head.part"], "note": "176 g for the head and hands", "inputs": ["material = PLA"]}],
+ "tools": ["Bambu Lab P2S with AMS, 0.4 mm nozzle", "Textured PEI plate", "Bambu Studio", "Fine sandpaper", "Flashlight"],
+ "before": [
+  {"title": "Load the four colors in the AMS", "note": "A1 white, A2 teal, A3 red, A4 yellow.\nIf your slots differ, match each color again in Bambu Studio's print window."},
+  {"title": "Clear the plate before every print", "note": "Take off all parts, scraps and purge strips.\nCheck that no strand hangs from the nozzle."},
+  {"title": "Print the click test first", "note": "Open click-test.3mf in Bambu Studio.\n2 h 29 min, 123 g, all white from A1.\nTry each click. Go on only if they feel right."},
+  {"title": "Open robot.3mf in Bambu Studio", "note": "It's in the print folder of stacking-human-robot.\nIt has both plates, with every piece set to its AMS slot.\nDon't move or auto-arrange the pieces. The print head needs those gaps.\nThis page's own Download is a spare: four plates, one color each, with no AMS slots set."}],
+ "making": [
+  {"parts": ["leg.part"], "inputs": ["method = print"], "steps": [{"title": "Plate 1: legs in teal, A2", "note": "Choose Print plate, not Print all.\nTurn timelapse off.\nThe legs print first, then the AMS changes to red.", "do": "printer_3d"}]},
+  {"parts": ["body.part"], "inputs": ["method = print"], "steps": [{"title": "Plate 1: body in red, A3", "note": "Same print, 7 h 31 min in all.\nLet the plate cool, then take everything off.", "do": "printer_3d"}]},
+  {"parts": ["head.part", "hand.part"], "inputs": ["method = print"], "steps": [{"title": "Plate 2: head and hands in yellow, A4", "note": "Start only once the plate is empty and clean.\nThese print first, then the AMS changes to white.", "do": "printer_3d"}]},
+  {"parts": ["arm.part", "foot.part"], "inputs": ["method = print"], "steps": [{"title": "Plate 2: arms and feet in white, A1", "note": "Same print, 7 h in all.\nLet the plate cool before you take them off.", "do": "printer_3d"}]}],
+ "steps": [
+  {"title": "Clean and check every piece", "note": "Pull out loose strands and sand sharp spots.\nLook into each socket with a flashlight.\nThrow away any piece with a crack or chip. Don't glue it.", "show": ["feet", "legs", "body", "arms", "hands", "head"]},
+  {"title": "Stand the feet side by side", "note": "Toes to the front.", "moves": [{"on": "feet[0]", "up": "+z"}, {"add": "feet[1]", "on": "feet[0]", "from": "-x"}]},
+  {"title": "Click the legs onto the feet", "note": "Press straight down until they click.", "moves": [{"add": "legs[0]", "on": "feet[0]", "from": "+z", "by": "snap"}, {"add": "legs[1]", "on": "feet[1]", "from": "+z", "by": "snap"}]},
+  {"title": "Click the body onto the legs", "note": "Heart to the front.\nPress over one leg, then the other.", "moves": [{"add": "body", "on": "legs", "from": "+z", "by": "snap"}]},
+  {"title": "Slide the arms down their slots", "note": "Keep fingers out of the slots.\nPush down until each arm clicks.", "moves": [{"add": "arms[0]", "on": "body", "from": "+z", "by": "snap"}, {"add": "arms[1]", "on": "body", "from": "+z", "by": "snap"}]},
+  {"title": "Click the hands onto the arms", "moves": [{"add": "hands[0]", "on": "arms[0]", "from": "+z", "by": "snap"}, {"add": "hands[1]", "on": "arms[1]", "from": "+z", "by": "snap"}]},
+  {"title": "Click the head on", "moves": [{"add": "head", "on": "body", "from": "+z", "by": "snap"}]},
+  {"title": "Pull and drop it before play", "note": "Do this with no child nearby.\nPull and twist every piece hard.\nDrop each piece, then the whole robot, four times from 90 cm onto a hard floor.\nCheck again for cracks, and look inside the sockets.\nHave someone qualified check the design too.", "show": ["feet", "legs", "body", "arms", "hands", "head"]}]}

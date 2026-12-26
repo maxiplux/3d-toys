@@ -1,0 +1,16 @@
+{
+  "plates": ["Fit test"],
+  "by_object": false,
+  "bed_type": "Textured PEI Plate",
+  "colors": ["#FFFFFF", "#2FB5B5", "#C8323C", "#FFC400"],
+  "objects": [
+    {"name": "Peg", "plate": 1, "slot": 1, "settings": {"wall_loops": 4, "sparse_infill_density": "15%", "layer_height": 0.2},
+     "parts": [{"name": "Peg", "stl": "../models/stl/fit-peg.stl", "at": [94, 94], "rot": 0}]},
+    {"name": "Ring 1 (0.4 mm)", "plate": 1, "slot": 1, "settings": {"wall_loops": 4, "sparse_infill_density": "15%", "layer_height": 0.2},
+     "parts": [{"name": "Ring 1", "stl": "../models/stl/fit-ring-1.stl", "at": [162, 94], "rot": 0}]},
+    {"name": "Ring 2 (0.7 mm)", "plate": 1, "slot": 1, "settings": {"wall_loops": 4, "sparse_infill_density": "15%", "layer_height": 0.2},
+     "parts": [{"name": "Ring 2", "stl": "../models/stl/fit-ring-2.stl", "at": [94, 162], "rot": 0}]},
+    {"name": "Ring 3 (1.0 mm)", "plate": 1, "slot": 1, "settings": {"wall_loops": 4, "sparse_infill_density": "15%", "layer_height": 0.2},
+     "parts": [{"name": "Ring 3", "stl": "../models/stl/fit-ring-3.stl", "at": [162, 162], "rot": 0}]}
+  ]
+}

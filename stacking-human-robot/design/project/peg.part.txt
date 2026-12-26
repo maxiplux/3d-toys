@@ -1,0 +1,38 @@
+partdown 3
+part "Click peg" {
+  material "PLA"
+  color "#f4f4f2"
+  made by print(walls: 8, infill: 15, layer: 0.24 mm)
+
+  // Every joint of the robot reads its sizes from here
+  // why: the peg stays over 32 mm wide, so a snapped one is meant to be too big to swallow
+  param peg_d = 34 mm in 34..36 mm "Peg diameter at its ridge"
+  // rough: waiting for the click test, which decides these two
+  param fit = 0.35 mm in 0.25..0.6 mm "Clearance on each side"
+  param bite = 0.4 mm in 0.2..0.8 mm "How far the click overlaps"
+  param spring_t = 3.0 mm in 2.8..3.4 mm "Spring thickness"
+  param spring_h = 9.5 mm in 9..11 mm "Spring height"
+  // why: this leaves 5.5 mm of wall around the springs, so a hard drop is less likely to chip the rim
+  param limb_d = 60 mm in 60..64 mm "Width of legs, arms, hands and feet"
+  let r = peg_d / 2
+  let neck_r = r - 0.8 mm
+  let bore_r = r + fit
+  let bead_r = r - bite
+  // From the middle out: bore, wall, gap, spring, gap, shell
+  let wall_r = bore_r + 2.4 mm
+  let in_r = wall_r + 0.5 mm
+  let out_r = in_r + spring_t
+  // why: the spring meets the shell after 1.2 mm, before it can bend much further than a click needs
+  let shell_r = out_r + 1.2 mm
+  let peg_h = 15.6 mm
+
+  sketch disc_plan on xy { outline = circle(d: limb_d) }
+  disc = extrude(disc_plan, 4 mm)
+  // The robot's one kind of peg. It clicks into every socket, and turns there
+  sketch peg_plan on xz { half = polygon([[0, 4 mm - 1 mm], [neck_r, 4 mm - 1 mm], [neck_r, 4 mm + 6.16 mm], [r, 4 mm + 7.24 mm], [r, 4 mm + 8.3 mm], [r - 1.2 mm, 4 mm + 10.6 mm], [r - 6.2 mm, 4 mm + 15.6 mm], [0, 4 mm + 15.6 mm]]) }
+  peg_top = revolve(peg_plan, axis: y)
+  peg_root = fillet(edges(disc.top, peg_top.sides, concave), 1.2 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame shoulder = place(origin: [0, 0, 4 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

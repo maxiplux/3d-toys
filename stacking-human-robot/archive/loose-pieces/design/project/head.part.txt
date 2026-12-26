@@ -1,0 +1,38 @@
+partdown 3
+part "Head" {
+  use peg = part("peg.part")
+  material "PLA"
+  color "#ffc400"
+  made by print(walls: 8, infill: 20, layer: 0.2 mm)
+  or made by print(process: "SLS"), material "PA12"
+
+  param width = 66 mm in 64..67 mm "Width"
+  param depth = 66 mm in 60..70 mm "Depth"
+  param head_h = 42 mm in 36..48 mm "Height"
+
+  sketch plan on xy { outline = rect(width, depth, corner: 16 mm) }
+  block = extrude(plan, head_h)
+
+  // Ears slope at 45 degrees on all sides, so they print without supports
+  sketch ear_r on block.right { ear = rect(24 mm, 24 mm, center: [0, 21 mm], corner: 5 mm) }
+  ear_right = extrude(ear_r, 3 mm, draft: 45 deg)
+  sketch ear_l on block.left { ear = rect(24 mm, 24 mm, center: [0, 21 mm], corner: 5 mm) }
+  ear_left = extrude(ear_l, 3 mm, draft: 45 deg)
+
+  // Socket from below. Its 45 degree cone runs almost to a point, so it prints with no wide ceiling
+  sketch socket_plan on xz { half = polygon([[0, -1 mm], [peg.bore_r + peg.mouth + 1 mm, -1 mm], [peg.bore_r, peg.mouth], [peg.bore_r, peg.taper_z], [4 mm, peg.taper_z + peg.bore_r - 4 mm], [0, peg.taper_z + peg.bore_r - 4 mm]]) }
+  socket = cut(socket_plan, axis: y)
+
+  // Eyes, nose and smile are sunk in, so there is nothing to pull off
+  sketch face_plan on block.front {
+    eyes = circle(d: 13 mm, center: [-13 mm, 28 mm]) + circle(d: 13 mm, center: [13 mm, 28 mm])
+    nose = circle(d: 5 mm, center: [0, 20.5 mm])
+    smile = stroke([-12 mm, 14 mm], arc([12 mm, 14 mm], through: [0, 8.5 mm]), width: 3.4 mm)
+  }
+  face = cut(face_plan, depth: 2.4 mm)
+  face_edge = chamfer(edges(face.walls, block.front, convex), 0.6 mm)
+  crown = fillet(edges(block.top, block.sides), 6 mm)
+  foot_edge = chamfer(edges(block.bottom, block.sides), 1.6 mm)
+
+  frame underside = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

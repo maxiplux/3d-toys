@@ -1,0 +1,91 @@
+partdown 3
+part "Base con poste" {
+  material "PLA"
+  color "#ffffff"
+  made by print(walls: 5, infill: 15, layer: 0.24 mm)
+  or made by print(process: "SLS"), material "PA12"
+
+  param car_length = 168 mm in 166..172 mm "Largo del carro"
+  param car_width = 90 mm in 88..94 mm "Ancho de la carrocería"
+  param floor_z = 6 mm in 5..7 mm "Altura sobre el piso"
+  param deck_z = 40.5 mm "Altura de la plataforma"
+  param top_z = 64 mm "Altura del capó"
+  param wheel_d = 54 mm "Diámetro de rueda"
+  param wheel_y = 46 mm "Del centro al eje"
+  param axle_d = 24 mm "Diámetro del eje"
+  param collar_d = 34 mm "Diámetro del tope"
+  param post_w = 38 mm "Ancho del poste"
+  param post_l = 56 mm "Largo del poste"
+  param slack = 0.8 mm in 0.5..1.2 mm "Holgura del eje"
+  param post_slack = 0.75 mm in 0.5..1 mm "Holgura del poste"
+  let wheel_z = wheel_d / 2
+  let post_top = top_z + 23 mm
+  // Mitad del centro de la base, entre las ruedas
+  let core = 29 mm
+
+  // why: las ruedas van por fuera y sin guardabarros en la base, así no hay esquinas delgadas que se partan
+  sketch slab_plan on xy(floor_z) {
+    beam = rect(2 * core, car_length, corner: 18 mm)
+    steps = rect(car_width, 2 * (wheel_y - wheel_d / 2 - 3.5 mm), corner: 7 mm)
+    outline = beam + steps
+  }
+  slab = extrude(slab_plan, deck_z - floor_z)
+
+  // why: el tope mide más de 32 de ancho, así ni partido cabe en la boca de un niño
+  // Hueco para el tope grande de la rueda, abierto por arriba
+  sketch pocket_plan on yz(21 mm) {
+    seat = circle(d: collar_d + 2 * slack, center: [wheel_y, wheel_z])
+    way_in = rect(collar_d + 2 * slack, 20 mm, center: [wheel_y, wheel_z + 10 mm])
+    outline = seat + way_in
+  }
+  collar_pocket = cut(pocket_plan, depth: 13 mm)
+
+  let half = axle_d / 2 + slack
+  // Espacio para la raíz gruesa del eje
+  sketch root_plan on yz(35 mm) {
+    seat = circle(r: half + 1.2 mm, center: [wheel_y, wheel_z])
+    way_in = rect(2 * half + 2.4 mm, 20 mm, center: [wheel_y, wheel_z + 10 mm])
+    outline = seat + way_in
+  }
+  root_room = cut(root_plan, depth: 9 mm)
+
+  // Ranura para el eje, con boca ancha para que entre fácil
+  sketch slot_plan on yz(35 mm) {
+    seat = circle(r: half, center: [wheel_y, wheel_z])
+    way_in = polygon([[wheel_y - half, wheel_z], [wheel_y + half, wheel_z], [wheel_y + half, deck_z - 4 mm], [wheel_y + half + 5 mm, deck_z + 1 mm], [wheel_y - half - 5 mm, deck_z + 1 mm], [wheel_y - half, deck_z - 4 mm]])
+    outline = seat + way_in
+  }
+  stub_slot = cut(slot_plan, depth: 20 mm)
+
+  // Los mismos cortes para las otras ruedas
+  other_side = mirror(collar_pocket + root_room + stub_slot, across: yz)
+  other_end = mirror(collar_pocket + root_room + stub_slot + other_side, across: xz)
+
+  // Bordes suaves
+  foot_edge = chamfer(edges(slab.bottom, slab.sides), 5 mm)
+  // why: el borde curvo reparte el golpe cuando el carro cae de esquina
+  foot_round = fillet(edges(slab.sides, foot_edge), 4 mm)
+  deck_edge = fillet(edges(slab.top, slab.sides), 1.5 mm)
+
+  // Poste ovalado: la carrocería y la cabina solo entran bien orientadas
+  sketch post_plan on xy(deck_z - 5 mm) { oblong = slot(from: [0, -(post_l - post_w) / 2], to: [0, (post_l - post_w) / 2], width: post_w) }
+  post = extrude(post_plan, post_top - deck_z + 5 mm)
+
+  // Raíz redondeada, para que el poste no se parta donde nace
+  post_root = fillet(edges(post.sides, slab.top), 1.2 mm)
+
+  // why: el cuello redondo deja girar la cabina, y su hombro a 45 grados se imprime sin soportes
+  sketch neck_plan on xz { ring = polygon([[18.5 mm, top_z - 2 mm], [34 mm, top_z - 2 mm], [34 mm, top_z + 22.25 mm], [18.5 mm, top_z + 6.75 mm]]) }
+  neck = cut(neck_plan, axis: y)
+  // Punta ancha y plana, con el borde suave
+  post_crown = fillet(edges(post.end, post.sides), 3 mm)
+  // Estrella igual a la del techo
+  sketch star_plan on post.end { star = polygon([[0, 13 mm], [-3.8 mm, 5.2 mm], [-12.4 mm, 4 mm], [-6.2 mm, -2 mm], [-7.6 mm, -10.5 mm], [0, -6.5 mm], [7.6 mm, -10.5 mm], [6.2 mm, -2 mm], [12.4 mm, 4 mm], [3.8 mm, 5.2 mm]], corner: 1.2 mm) }
+  post_star = cut(star_plan, depth: 1.2 mm)
+
+  frame right_wheels = spin(place(origin: [51 mm, wheel_y, wheel_z], z: [1, 0, 0], x: [0, 1, 0]), count: 2, about: z)
+  frame left_wheels = spin(place(origin: [-51 mm, wheel_y, wheel_z], z: [-1, 0, 0], x: [0, 1, 0]), count: 2, about: z)
+  frame deck = place(origin: [0, 0, deck_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame lock_place = place(origin: [0, 0, top_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(slab.bottom, at: [0, 0])
+}

@@ -1,0 +1,21 @@
+partdown 3
+assembly "Fit test" {
+  use peg = part("peg.part")
+  frame f_peg = place(origin: [0 mm, 0 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint j_peg = fixed(f_peg, peg.base, same_way: true)
+  use ring1 = part("ring1.part")
+  frame f_ring1 = place(origin: [60 mm, 0 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint j_ring1 = fixed(f_ring1, ring1.base, same_way: true)
+  use ring2 = part("ring2.part")
+  frame f_ring2 = place(origin: [120 mm, 0 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint j_ring2 = fixed(f_ring2, ring2.base, same_way: true)
+  use ring3 = part("ring3.part")
+  frame f_ring3 = place(origin: [180 mm, 0 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint j_ring3 = fixed(f_ring3, ring3.base, same_way: true)
+  use hook = part("hook.part")
+  frame f_hook = place(origin: [60 mm, 60 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint j_hook = fixed(f_hook, hook.base, same_way: true)
+  use slots = part("slots.part")
+  frame f_slots = place(origin: [120 mm, 60 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint j_slots = fixed(f_slots, slots.base, same_way: true)
+}

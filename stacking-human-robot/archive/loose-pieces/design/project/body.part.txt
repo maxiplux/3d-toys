@@ -1,0 +1,60 @@
+partdown 3
+part "Body" {
+  use peg = part("peg.part")
+  material "PLA"
+  color "#c8323c"
+  made by print(walls: 5, infill: 15, layer: 0.24 mm)
+  or made by print(process: "SLS"), material "PA12"
+
+  param width = 102 mm in 102..106 mm "Body width"
+  param depth = 64 mm in 64..68 mm "Body depth"
+  param body_h = 74 mm in 74..86 mm "Body height"
+  // rough: waits for the fit test
+  param arm_fit = 1 mm in 0.6..1.3 mm "Arm clearance on each side"
+  // why: legs pushed together stand exactly this far apart, so the body finds both at once
+  let hip_x = (peg.limb_d + 0.6 mm) / 2
+  // why: the legs stand a little behind the middle, so toes and heels balance it both ways
+  let hip_y = 5 mm
+  let arm_x = 74.5 mm
+  // Arms end level with the shoulders, so the hands turn above the body with nothing behind them
+  let arm_z = body_h - 40 mm
+
+  sketch body_plan on xy { outline = rect(width, depth, corner: 12 mm) }
+  body = extrude(body_plan, body_h)
+
+  // The robot's one kind of peg. Any piece with a socket fits it and turns on it
+  sketch peg_plan on xz { half = polygon([[0, body_h - 1 mm], [peg.r, body_h - 1 mm], [peg.r, body_h + peg.straight], [peg.r - peg.peg_h + peg.straight, body_h + peg.peg_h], [0, body_h + peg.peg_h]]) }
+  peg_top = revolve(peg_plan, axis: y)
+  peg_root = fillet(edges(body.top, peg_top.sides, concave), 1.5 mm)
+  peg_tip = fillet(edges(peg_top.top, peg_top.sides), 1.5 mm)
+  shoulders = fillet(edges(body.top, body.sides, convex), 5 mm)
+
+  // Two sockets for the legs, the same as every other socket
+  frame hip_axis = place(origin: [hip_x, hip_y, 0], z: [0, 0, 1], x: [1, 0, 0])
+  sketch hip_plan on xz(-1 * hip_y) { half = polygon([[hip_x, -1 mm], [hip_x + peg.bore_r + peg.mouth + 1 mm, -1 mm], [hip_x + peg.bore_r, peg.mouth], [hip_x + peg.bore_r, peg.taper_z], [hip_x + 4 mm, peg.taper_z + peg.bore_r - 4 mm], [hip_x, peg.taper_z + peg.bore_r - 4 mm]]) }
+  hip = cut(hip_plan, axis: y, at: hip_x)
+  hip_left = mirror(hip, across: yz)
+
+  // Slots for the arms: drop them in from above. The slot is wider inside, so an arm can't tip outward
+  sketch slot_plan on xy(body_h + 1 mm) { slot = polygon([[arm_x, -18.5 mm - arm_fit], [arm_x, 18.5 mm + arm_fit], [width / 2, 18.5 mm + arm_fit], [width / 2 - 1.5 mm, 17 mm + arm_fit], [46 mm, 17 mm + arm_fit], [43 mm, 20 mm + arm_fit], [40 mm, 20 mm + arm_fit], [40 mm, -20 mm - arm_fit], [43 mm, -20 mm - arm_fit], [46 mm, -17 mm - arm_fit], [width / 2 - 1.5 mm, -17 mm - arm_fit], [width / 2, -18.5 mm - arm_fit]]) }
+  slot = cut(slot_plan, depth: body_h + 1 mm - arm_z)
+  slot_left = mirror(slot, across: yz)
+
+  // The slots open wider at the top, to guide the arm in
+  slot_mouth = chamfer(edges(body.top, slot.walls + slot_left.walls, convex), 2 mm)
+
+  slot_sill = chamfer(edges(slot.floor + slot_left.floor, body.sides, convex), 1.5 mm)
+
+  // A heart, sunk in so nothing can come off
+  sketch heart_plan on body.front { heart = circle(d: 15 mm, center: [-6.2 mm, 51 mm]) + circle(d: 15 mm, center: [6.2 mm, 51 mm]) + polygon([[-11.8 mm, 46 mm], [0, 32.5 mm], [11.8 mm, 46 mm], [0, 54 mm]]) }
+  heart = cut(heart_plan, depth: 2 mm)
+  heart_edge = chamfer(edges(heart.walls, body.front, convex), 0.6 mm)
+  foot_edge = chamfer(edges(body.bottom, body.sides), 1.6 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame hip_r = place(origin: [hip_x, hip_y, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame hip_l = place(origin: [-hip_x, hip_y, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame arm_r = place(origin: [arm_x, 0, arm_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame arm_l = place(origin: [-arm_x, 0, arm_z], z: [0, 0, 1], x: [-1, 0, 0])
+  frame shoulder = place(origin: [0, 0, body_h], z: [0, 0, 1], x: [1, 0, 0])
+}

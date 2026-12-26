@@ -1,0 +1,32 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-25T03:10:53Z"
+ },
+ "title": "Carrito para armar",
+ "units": "metric",
+ "couldInjure": true,
+ "risks": [
+  "child"
+ ],
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "Ármalo, gíralo y hazlo rodar"
+  },
+  {
+   "title": "Build it",
+   "about": "Imprímelo en tu P2S y ármalo"
+  },
+  {
+   "title": "Simular caída",
+   "about": "Estimado: caída desde una mesa"
+  },
+  {
+   "title": "Probar pisada",
+   "about": "¿Aguanta si alguien lo pisa?"
+  }
+ ],
+ "safetyCheck": {"risks":["child"],"outcome":"done","at":"2026-12-25T03:42:44.463Z"}
+}
