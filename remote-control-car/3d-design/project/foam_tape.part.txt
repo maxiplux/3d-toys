@@ -1,0 +1,10 @@
+partdown 3
+part "Foam tape" {
+  material "Foam" (density: 100 kg/m3)
+  color "#e9e6dd"
+  bought
+  designation "Double-sided foam mounting tape, 1 in wide, about 1 mm thick"
+  sketch plan on xy { strips = rect(24.2 mm, 76 mm, center: [-12 mm, 0]) + rect(22 mm, 76 mm, center: [11 mm, 0]) }
+  strips = extrude(plan, 1.1 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

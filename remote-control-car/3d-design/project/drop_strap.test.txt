@@ -1,0 +1,51 @@
+{
+ "title": "Straps in a drop",
+ "format": "5.159",
+ "target": 1.5,
+ "body": "chassis",
+ "inputs": [
+  "170 N",
+  "abs(batteries.y + 51 mm) < 20 mm"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d5isyii2166136261;axis=z;parts=2exv5,2,2 4q21q,1,0 82pl7,1,1 aqzvs,1,1 fp4xr,1,1 mcldb,1,0 mqyj3,2,2 myql0,1,0 qouee,1,0 uqfkk,1,1 vppro,1,1;2exv5:contact=-52.5,52.5,-42.2,5.2,-5.2,42.2 -92.5,66,-11,-11,59,59 0,50,21.3,21.3,43.8,43.8;82pl7:contact=-52.5,52.5,-7.5,7.5 -92.5,66,44.2,64.6 0,50,36,46.5;aqzvs:contact=-52.5,52.5,-29,29 -92.5,66,-82,-19 0,50,27.5,43.2;fp4xr:contact=-52.5,52.5,-32.9,32.9 -92.5,66,-84.8,64.6 0,50,19,27;mqyj3:contact=-52.5,52.5,-52.5,36.2,-36.2,52.5 -92.5,66,15.5,15.5,66,66 0,50,0,0,50,50;uqfkk:contact=-52.5,52.5,-35,35 -92.5,66,-92.5,66 0,50,46,50;vppro:contact=-52.5,52.5,-24.1,22 -92.5,66,-21.3,54.7 0,50,50,50;170 N @  @ 170=170;abs(batteries.y + 51 mm) < 20 mm @ batteries.y:mm1:-50.50014 @ abs(batteries.y+51) < 20=true;uqfkk:layout=11500,0,0,-11.9,65,105,158.5,50;making=1k7bzp6;weighed=e35ryh,qhhciq;#=jjff0w",
+  "touches": "0=0;1=1;1:uqfkk=1;2=1;2:uqfkk=1",
+  "strength": "formed=",
+  "answer": "source=d5isyii2166136261;axis=z;solid=3958469064;strength=3878378616;up=[0,0,1];asked=2227512697;seconds=57"
+ },
+ "partBox": [
+  [-52.5,-92.5,0],
+  [52.5,66,50]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Held wheels",
+   "faces": [
+    "right_wheel flat [1,0,0] from [52.5,-89.5,3.02] to [52.5,-30.5,47] 0t7z-m3x4-50-2ne2-@6bz2",
+    "left_wheel flat [-1,0,0] from [-52.5,-89.5,3.02] to [-52.5,-30.5,47] 0t7z-kx01-50-n375-9861-@obzb"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Right strap",
+   "faces": [
+    "strap_channels flat [0,0,1] from [9.45,-83.4,47.8] to [28.95,-19.4,47.8] 0t7z-s0yb-100-hhq5-@mnaa"
+   ],
+   "force": [0,0,"-85 N"],
+   "supports": false
+  },
+  {
+   "name": "Left strap",
+   "faces": [
+    "strap_channels flat [0,0,1] from [-28.95,-83.4,47.8] to [-9.45,-19.4,47.8] 0t7z-m3x4-100-wagw-@mnaa"
+   ],
+   "force": [0,0,"-85 N"],
+   "supports": false
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+partdown 3
+part "Opening key" {
+  material "PETG"
+  color "#ffc93c"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: pin pairs match the holes, 44 apart under the nose and 29.6 apart at the tail. Short pins shouldn't bend the latches too far.
+  param reach = 3.4 mm in 3.2..3.6 mm "Belly pin length"
+  param tail_reach = 6.5 mm in 6.3..6.7 mm "Tail pin length"
+  // Two bars joined by a finger loop, too big for a small mouth.
+  sketch bar_plan on xy {
+    nose_bar = rect(56 mm, 12 mm, center: [0, -6 mm], corner: 4 mm)
+    grip = circle(d: 40 mm, center: [0, -27 mm])
+    tail_bar = rect(38 mm, 12 mm, center: [0, -48 mm], corner: 4 mm)
+    finger = circle(d: 24 mm, center: [0, -27 mm])
+    outline = round(nose_bar + grip + tail_bar, 3 mm) - finger
+  }
+  bar = extrude(bar_plan, 4 mm)
+  // Both pins of a pair must go in at the same time.
+  sketch pin_plan on xy {
+    nose_pin = rect(3.2 mm, reach + 2 mm, center: [22 mm, reach / 2 - 1 mm])
+    tail_pin = rect(3.2 mm, tail_reach + 2 mm, center: [14.8 mm, -54 mm - tail_reach / 2 + 1 mm])
+    one = nose_pin + tail_pin
+    outline = one + mirror(one, across: y)
+  }
+  pins = extrude(pin_plan, 3.2 mm)
+  frame print_bed = place(bar.bottom, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

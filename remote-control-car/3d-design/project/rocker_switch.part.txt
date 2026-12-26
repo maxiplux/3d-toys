@@ -1,0 +1,20 @@
+partdown 3
+part "Rocker switch" {
+  material "ABS"
+  color "#22262d"
+  mass 3 g
+  bought
+  designation "KCD11 snap-in rocker switch, 10 x 15 mm"
+  // rough: usual KCD11 sizes; y runs out of the car.
+  sketch rim_plan on xz { rim = rect(10.5 mm, 15 mm, corner: 0.8 mm) }
+  rim = extrude(rim_plan, 1.2 mm, down: true)
+  sketch rocker_plan on xz { rocker = rect(7 mm, 11 mm) }
+  rocker = extrude(rocker_plan, 2.4 mm, down: true)
+  sketch body_plan on xz { body = rect(8.4 mm, 13.4 mm) }
+  body = extrude(body_plan, 12 mm)
+  sketch pin_plan on xz(12 mm) { pins = rect(4.8 mm, 0.8 mm, center: [0, 3.5 mm]) + rect(4.8 mm, 0.8 mm, center: [0, -3.5 mm]) }
+  pins = extrude(pin_plan, 6 mm)
+  color rocker.end "#e2483d"
+  color pins "#d9c58a"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

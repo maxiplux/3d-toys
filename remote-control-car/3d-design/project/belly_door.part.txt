@@ -1,0 +1,75 @@
+partdown 3
+part "Belly door" {
+  material "PETG"
+  color "#ffc93c"
+  made by print(walls: 5, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  param thick = 2.2 mm in 2..2.4 mm "Door thickness"
+
+  // One flat door closes the batteries and the motors. Its front edge tilts in over the chassis lip, then it swings up and slides 4.4 mm back to the tail.
+  sketch plate_plan on xy(19 mm) {
+    main = rect(65.8 mm, 141.1 mm, center: [0, -7.45 mm], corner: 5 mm)
+    square_front = rect(65.8 mm, 20 mm, center: [0, -68 mm])
+    outline = main + square_front
+  }
+  plate = extrude(plate_plan, thick)
+  // Raised front edge that lies on the chassis lip.
+  sketch front_plan on xy(22.2 mm) { front = rect(64.8 mm, 10.2 mm, center: [0, -79.7 mm]) }
+  front_edge = extrude(front_plan, 2 mm)
+  sketch riser_plan on xy(19 mm) { riser = rect(64.8 mm, 3.4 mm, center: [0, -76.3 mm]) }
+  riser = extrude(riser_plan, 5.2 mm)
+  // Slits free two latches, so that they spring up.
+  sketch slit_plan on xy(26 mm) {
+    slit = rect(26.4 mm, 1.2 mm, center: [19.2 mm, -78.6 mm])
+    outline = slit + mirror(slit, across: y)
+  }
+  latch_slits = cut(slit_plan, depth: 5 mm)
+  // why: these blocks drop behind the chassis lip and stop the door sliding open. Both must be pushed up at once, from deep in a narrow groove.
+  sketch latch_plan on xy(20.8 mm) {
+    one = rect(8 mm, 2.8 mm, center: [22 mm, -80.9 mm])
+    outline = one + mirror(one, across: y)
+  }
+  latches = extrude(latch_plan, 2 mm)
+  // Lugs that slide into the tail wall, between the motors.
+  sketch lug_plan on yz(3 mm) { lug = polygon([[61 mm, 19.5 mm], [63.1 mm, 19.5 mm], [63.1 mm, 21.9 mm], [64.6 mm, 21.9 mm], [64.6 mm, 22.6 mm], [63.1 mm, 24.1 mm], [61 mm, 24.1 mm]]) }
+  lug = extrude(lug_plan, 7.6 mm)
+  lug_2 = mirror(lug, across: yz)
+  // Shallow seats keep the door clear of the motors and their cable ties.
+  sketch seat_plan on xy(21.2 mm) {
+    one = rect(20.6 mm, 65 mm, center: [23.1 mm, 28.5 mm])
+    outline = one + mirror(one, across: y)
+  }
+  motor_seats = cut(seat_plan, depth: 0.4 mm)
+  // Room for the cable ties round the gearboxes, also while the door slides.
+  sketch tie_plan on xy(20.9 mm) {
+    one = rect(21.8 mm, 10.4 mm, center: [22.6 mm, 39.4 mm])
+    outline = one + mirror(one, across: y)
+  }
+  tie_rooms = cut(tie_plan, depth: 0.9 mm)
+  // Ribs stiffen the door. They are low where the battery straps close.
+  sketch rib_plan on xy(20 mm) {
+    long_rib = rect(3 mm, 133 mm, center: [7 mm, -9.5 mm])
+    side_rib = rect(2.2 mm, 58 mm, center: [29.9 mm, -47 mm])
+    one = long_rib + side_rib
+    nose_rib = rect(8 mm, 16 mm, center: [0, -70 mm])
+    outline = one + mirror(one, across: y) + nose_rib
+  }
+  ribs = extrude(rib_plan, 6.5 mm)
+  sketch nose_rib_plan on xy(23 mm) { rib = rect(8 mm, 14 mm, center: [0, -77.5 mm]) }
+  nose_rib = extrude(nose_rib_plan, 2.6 mm)
+  sketch cross_plan on xy(20 mm) { cross = repeat(rect(60 mm, 3 mm), at: [[0, -62 mm], [0, -47 mm], [0, -33.5 mm], [0, -24 mm]]) }
+  cross_ribs = extrude(cross_plan, 3.6 mm)
+  // why: ten tabs slide over the chassis ledges, so the door is held along both sides and not only at its ends.
+  sketch tab_plan on xy(24.9 mm) {
+    one = repeat(rect(3 mm, 3.4 mm), at: [[31.4 mm, -62 mm], [31.4 mm, -52.5 mm]]) + repeat(rect(3 mm, 3.8 mm), at: row(from: [31.4 mm, -43 mm], to: [31.4 mm, -24 mm], count: 3))
+    outline = one + mirror(one, across: y)
+  }
+  side_tabs = extrude(tab_plan, 2.1 mm)
+  // Shallow grip lines for a thumb.
+  sketch grip_plan on xy(19 mm) { lines = repeat(rect(30 mm, 1.6 mm), at: [[0, -60 mm], [0, -55 mm], [0, -50 mm]]) }
+  grip_lines = cut(grip_plan, depth: 0.6 mm, from: -0.6 mm)
+
+  frame print_bed = place(plate.bottom, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

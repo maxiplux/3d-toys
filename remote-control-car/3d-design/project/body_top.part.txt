@@ -1,0 +1,89 @@
+partdown 3
+part "Body top" {
+  material "PETG"
+  color "#ff6f59"
+  made by print(walls: 6, infill: 15)
+  or made by print(walls: 6, infill: 15), material "PLA"
+
+  param wall = 2.4 mm in 2.4..3 mm "Wall thickness"
+  param roof_z = 84 mm in 82..90 mm "Roof height"
+  param hood_z = 64 mm in 62..66 mm "Hood height"
+  let mid_y = -13 mm
+
+  // Hood and tail, with wide 45 degree shoulders that print without supports.
+  sketch hood_plan on xy(46 mm) { outline = rect(70 mm, 158 mm, center: [0, mid_y], corner: 8 mm) }
+  hood = extrude(hood_plan, hood_z - 46 mm)
+  shoulders = chamfer(edges(hood.top, hood.sides), 12 mm)
+  // The cabin leaves room for the ESP32 and its wires.
+  sketch cabin_low on xy(50 mm) { outline = rect(70 mm, 104 mm, center: [0, 14 mm], corner: 5.5 mm) }
+  sketch cabin_high on xy(roof_z) { outline = rect(42 mm, 58 mm, center: [0, 23 mm], corner: 5.5 mm) }
+  cabin = loft([cabin_low, cabin_high])
+  soft_roof = fillet(edges(cabin.end, cabin.sides), 4 mm)
+  hollow = shell(open: hood.bottom, wall: wall)
+
+  // Big round eyes on the sloping nose.
+  frame nose_slope = place(origin: [0, -86 mm, 58 mm], z: [0, -1, 1], x: [1, 0, 0])
+  sketch eye_plan on nose_slope {
+    one = circle(d: 18 mm, center: [14 mm, 1 mm])
+    outline = one + mirror(one, across: y)
+  }
+  eyes = extrude(eye_plan, 5 mm, from: -1 mm)
+  soft_eyes = fillet(edges(eyes.end), 1.5 mm)
+  frame eye_front = place(origin: [0, -89.54 mm, 61.54 mm], z: [0, -1, 1], x: [1, 0, 0])
+  sketch pupil_plan on eye_front {
+    one = circle(d: 9 mm, center: [12.5 mm, 1 mm])
+    outline = one + mirror(one, across: y)
+  }
+  pupils = cut(pupil_plan, depth: 1.8 mm)
+  color eyes.end "#ffffff"
+  color pupils.floor "#1d2430"
+
+  // why: the frames start 1 mm outside the walls, so that the panes cut clean through the surface.
+  // Window panes are shallow recesses, with nothing to break or swallow.
+  frame windshield_face = place(origin: [0, -16.89 mm, 73.885 mm], z: [0, -34, 32], x: [1, 0, 0])
+  sketch windshield_plan on windshield_face { pane = polygon([[-19 mm, -8.5 mm], [19 mm, -8.5 mm], [14 mm, 8 mm], [-14 mm, 8 mm]], corner: 3 mm) }
+  windshield = cut(windshield_plan, depth: 1.8 mm)
+  frame side_face = place(origin: [27.27 mm, 22 mm, 71.38 mm], z: [34, 0, 14], x: [0, 1, 0])
+  sketch side_plan on side_face {
+    front_pane = polygon([[-36 mm, -6.5 mm], [-3 mm, -6.5 mm], [-3 mm, 8 mm], [-25 mm, 8 mm]], corner: 2.5 mm)
+    rear_pane = polygon([[2 mm, -6.5 mm], [28.5 mm, -6.5 mm], [23 mm, 8 mm], [2 mm, 8 mm]], corner: 2.5 mm)
+    outline = front_pane + rear_pane
+  }
+  side_windows = cut(side_plan, depth: 1.8 mm)
+  other_windows = mirror(side_windows, across: yz)
+  frame rear_face = place(origin: [0, 58.27 mm, 71.38 mm], z: [0, 34, 14], x: [-1, 0, 0])
+  sketch rear_plan on rear_face { pane = polygon([[-19 mm, -4.5 mm], [19 mm, -4.5 mm], [14 mm, 8 mm], [-14 mm, 8 mm]], corner: 2.5 mm) }
+  rear_window = cut(rear_plan, depth: 1.8 mm)
+  color windshield.floor "#a5e3f2"
+  color side_windows.floor "#a5e3f2"
+  color other_windows.side_windows.floor "#a5e3f2"
+  color rear_window.floor "#a5e3f2"
+
+  // why: a solid rear bumper backs the tail pockets, where a hard tug would tear a thin wall.
+  sketch bumper_plan on yz { bumper = polygon([[64 mm, 46 mm], [70 mm, 46 mm], [70 mm, 52 mm], [64.4 mm, 57.6 mm], [63.8 mm, 57.6 mm], [63.8 mm, 54 mm]]) }
+  rear_bumper = extrude(bumper_plan, 58 mm, both: true)
+  // Pockets for the two fixed lugs at the nose.
+  sketch nose_pocket_plan on xz(91.1 mm) {
+    one = rect(15 mm, 2.7 mm, center: [19 mm, 49.25 mm])
+    outline = one + mirror(one, across: y)
+  }
+  nose_pockets = cut(nose_pocket_plan, depth: 3 mm)
+  // Pockets that the two tail hooks click into.
+  sketch tail_pocket_plan on xz(-62 mm) {
+    one = rect(15.6 mm, 2.7 mm, center: [18.3 mm, 49.35 mm])
+    outline = one + mirror(one, across: y)
+  }
+  tail_pockets = cut(tail_pocket_plan, depth: 3.2 mm)
+  // Sloped inside edge that pushes the hooks back as the body goes on.
+  sketch lead_plan on yz { lead = polygon([[63 mm, 45.9 mm], [64.3 mm, 45.9 mm], [63.5 mm, 46.7 mm], [63 mm, 46.7 mm]]) }
+  lead_in = cut(lead_plan, depth: 40 mm, both: true)
+  // Small holes for the opening key only, above the edge that the hooks hold.
+  sketch key_hole_plan on xz(-62 mm) {
+    one = circle(d: 4 mm, center: [14.8 mm, 50.4 mm])
+    outline = one + mirror(one, across: y)
+  }
+  key_holes = cut(key_hole_plan, depth: 9 mm)
+
+  frame print_bed = place(hood.bottom, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

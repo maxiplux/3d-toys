@@ -1,0 +1,17 @@
+Piezas de plástico del carrito. Es un pedido aparte del de la placa.
+
+Si las imprimes tú, usa los archivos .3mf de la carpeta "print" del proyecto.
+
+Si las encargas, sube los .stl y pide:
+- Proceso: FDM
+- Material: PETG
+- Unidades: milímetros
+- Cantidad: 1 de cada una
+
+chassis.stl = base del carrito
+top.stl     = carrocería
+door.stl    = tapa de las pilas
+tray.stl    = soporte de la placa
+key.stl     = llave para abrir (la guarda un adulto)
+
+Encarga primero solo tray.stl y comprueba que los clips cierran bien. No se ha probado ninguna pieza impresa.

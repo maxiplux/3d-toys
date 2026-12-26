@@ -1,0 +1,85 @@
+{
+ "title": "Batteries hit the door",
+ "format": "5.159",
+ "target": 1.5,
+ "body": "door",
+ "inputs": [
+  "170 N",
+  "abs(batteries.y + 51 mm) < 20 mm"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d5isyii2166136261;axis=z;parts=2exv5,2,2 4q21q,1,0 82pl7,1,0 aqzvs,1,1 mcldb,1,0 mqyj3,2,0 myql0,1,0 qouee,1,0 uqfkk,1,0 vppro,1,0 zidtq,1,1;2exv5:contact=-32.9,32.9,-32.9,5.2,-5.2,32.9 -84.8,64.6,-11,-11,59,59 19,27,21.3,21.3,27,27;aqzvs:contact=-32.9,32.9,-29,29 -84.8,64.6,-82,-19 19,27,27,27;zidtq:contact=-32.9,32.9,-32.9,32.9 -84.8,64.6,-84.8,64.6 19,27,19,27;zidtq:material=PETG;170 N @  @ 170=170;abs(batteries.y + 51 mm) < 20 mm @ batteries.y:mm1:-50.50014 @ abs(batteries.y+51) < 20=true;zidtq:layout=16600,0,0,-13.3,25,65.8,149.4,8;making=1k7bzp6;weighed=e35ryh,qhhciq;#=vq71ql",
+  "touches": "0=1;0:zidtq=1;1=1;1:zidtq=1;2=1;2:zidtq=1;3=1;3:zidtq=1;4=1;4:zidtq=1;5=1;5:zidtq=1",
+  "strength": "formed=",
+  "answer": "source=d5isyii2166136261;axis=z;solid=1904645529;strength=2443267640;up=[0,0,1];asked=4076354474;seconds=49",
+  "edges": "l26vml=y -84.8~-82.5 -84.8~-78 middle min:-84.8 min0:-82.3|latches flat [0,-1,0] from [-26,-82.3,20.8] to [-18,-82.3,22.2] 0t7z-m3x4-100-37i8-@tpyr;1vlx6f0=x 7~7 5.5~8.5 middle min:5.5 max:8.5,y -51~-51 -76~57 near min:-76 max:57,z 26.5~26.5 26.5~26.5 near min:26.5 min:26.5;1tu0ov7=x -7~-7 -8.5~-5.5 middle min:-8.5 max:-5.5,y -51~-51 -76~57 near min:-76 max:57,z 26.5~26.5 26.5~26.5 near min:26.5 min:26.5"
+ },
+ "partBox": [
+  [-32.9,-84.8,19],
+  [32.9,64.6,27]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Right side tabs",
+   "faces": [
+    "side_tabs flat [0,0,-1] from [31,-63.7,24.9] to [32.9,-60.3,24.9] 0t7z-qbmf-100-97k1-1esn-@ek1x",
+    "side_tabs flat [0,0,-1] from [31,-54.2,24.9] to [32.9,-50.8,24.9] 0t7z-4h6l-100-v1qa-1esn-@ek1x",
+    "side_tabs flat [0,0,-1] from [31,-44.9,24.9] to [32.9,-41.1,24.9] 0t7z-h5or-100-ztzo-97k1-@ek1x",
+    "side_tabs flat [0,0,-1] from [31,-35.4,24.9] to [32.9,-31.6,24.9] 0t7z-w9gx-100-o0rt-1esn-@ek1x",
+    "side_tabs flat [0,0,-1] from [31,-25.9,24.9] to [32.9,-22.1,24.9] 0t7z-u9zz-100-ztzo-1esn-@ek1x"
+   ],
+   "rests": true
+  },
+  {
+   "name": "Left side tabs",
+   "faces": [
+    "side_tabs flat [0,0,-1] from [-32.9,-63.7,24.9] to [-31,-60.3,24.9] 0t7z-padc-100-j5sg-xd00-@ek1x",
+    "side_tabs flat [0,0,-1] from [-32.9,-54.2,24.9] to [-31,-50.8,24.9] 0t7z-dyli-100-u9nj-xd00-@ek1x",
+    "side_tabs flat [0,0,-1] from [-32.9,-44.9,24.9] to [-31,-41.1,24.9] 0t7z-s99o-100-se7z-j5sg-@ek1x",
+    "side_tabs flat [0,0,-1] from [-32.9,-35.4,24.9] to [-31,-31.6,24.9] 0t7z-09ci-100-fu2e-xd00-@ek1x",
+    "side_tabs flat [0,0,-1] from [-32.9,-25.9,24.9] to [-31,-22.1,24.9] 0t7z-2do8-100-se7z-xd00-@ek1x"
+   ],
+   "rests": true
+  },
+  {
+   "name": "Tail lugs",
+   "faces": [
+    "lug flat [0,0,-1] from [3,63.1,21.9] to [10.6,64.6,21.9] 0t7z-lpm3-100-@fem4",
+    "lug_2 flat [0,0,-1] from [-10.6,63.1,21.9] to [-3,64.6,21.9] 0t7z-lpm3-100-@ma0b"
+   ],
+   "rests": true
+  },
+  {
+   "name": "Front edge",
+   "faces": [
+    "front_edge flat [0,0,-1] from [-32.4,-84.8,22.2] to [32.4,-78,22.2] 0t7z-lpm3-75-@vy9i"
+   ],
+   "rests": true,
+   "between": {
+    "y": ["-84.8 mm","-82.5 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Right rib",
+   "faces": [
+    "ribs flat [0,0,1] from [5.5,-76,26.5] to [8.5,57,26.5] 0t7z-s8tj-100-w808-hmmd-@zf0k"
+   ],
+   "spot": ["7 mm","-51 mm","26.5 mm"],
+   "force": [0,0,"-85 N"]
+  },
+  {
+   "name": "Left rib",
+   "faces": [
+    "ribs flat [0,0,1] from [-8.5,-76,26.5] to [-5.5,57,26.5] 0t7z-gi11-100-tuyr-0eg2-@zf0k"
+   ],
+   "spot": ["-7 mm","-51 mm","26.5 mm"],
+   "force": [0,0,"-85 N"]
+  }
+ ]
+}

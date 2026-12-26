@@ -1,0 +1,460 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.159",
+ "physics": 8,
+ "result": "simulated",
+ "about": "Tap the arrows on the phone to drive",
+ "place": "playroom",
+ "design": {
+  "loose": [
+   "key"
+  ]
+ },
+ "joints": {
+  "right_drive": {
+   "sound": "motor"
+  },
+  "left_drive": {
+   "sound": "motor"
+  }
+ },
+ "camera": {
+  "from": [
+   "58 deg",
+   "12 deg"
+  ],
+  "at": [
+   "60 mm",
+   "-260 mm",
+   "60 mm"
+  ],
+  "span": "1100 mm"
+ },
+ "scenes": [
+  {
+   "title": "Drive it",
+   "duration": "8 s",
+   "expect": [
+    "design stays upright",
+    "travel of design over 100 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.8 s",
+     "for": "1 s",
+     "push": [
+      "go",
+      0,
+      0,
+      "2.5 mm"
+     ],
+     "force": [
+      0,
+      0,
+      "-2 N"
+     ],
+     "button": "Forward"
+    },
+    {
+     "t": "2.8 s",
+     "for": "0.8 s",
+     "push": [
+      "back",
+      0,
+      0,
+      "2.5 mm"
+     ],
+     "force": [
+      0,
+      0,
+      "-2 N"
+     ],
+     "button": "Back"
+    },
+    {
+     "t": "4.5 s",
+     "for": "0.9 s",
+     "push": [
+      "left",
+      0,
+      0,
+      "2.5 mm"
+     ],
+     "force": [
+      0,
+      0,
+      "-2 N"
+     ],
+     "button": "Left"
+    },
+    {
+     "t": "6.3 s",
+     "for": "0.9 s",
+     "push": [
+      "right",
+      0,
+      0,
+      "2.5 mm"
+     ],
+     "force": [
+      0,
+      0,
+      "-2 N"
+     ],
+     "button": "Right"
+    }
+   ],
+   "props": {
+    "phone": {
+     "at": [
+      "330 mm",
+      "-150 mm",
+      "46 mm"
+     ],
+     "turn": [
+      0,
+      "32 deg",
+      0
+     ],
+     "fixed": true,
+     "material": "glass",
+     "shapes": [
+      {
+       "box": [
+        "86 mm",
+        "170 mm",
+        "8 mm"
+       ],
+       "round": "4 mm",
+       "color": "#20242c",
+       "finish": "gloss"
+      },
+      {
+       "box": [
+        "78 mm",
+        "158 mm",
+        "1 mm"
+       ],
+       "at": [
+        0,
+        0,
+        "4 mm"
+       ],
+       "color": "#dff1ff",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "stand": {
+     "at": [
+      "330 mm",
+      "-150 mm",
+      0
+     ],
+     "fixed": true,
+     "material": "oak",
+     "shapes": [
+      {
+       "prism": [
+        [
+         "-32 mm",
+         0
+        ],
+        [
+         "32 mm",
+         0
+        ],
+        [
+         "32 mm",
+         "18 mm"
+        ],
+        [
+         "-32 mm",
+         "58 mm"
+        ]
+       ],
+       "width": "60 mm",
+       "color": "#d9a66b"
+      }
+     ]
+    },
+    "go": {
+     "on": "phone",
+     "at": [
+      "-24 mm",
+      0,
+      "7 mm"
+     ],
+     "material": "rubber",
+     "shapes": [
+      {
+       "cylinder": [
+        "24 mm",
+        "5 mm"
+       ],
+       "color": "#2fae66"
+      },
+      {
+       "box": [
+        "15 mm",
+        "15 mm",
+        "0.6 mm"
+       ],
+       "at": [
+        0,
+        0,
+        "2.6 mm"
+       ],
+       "turn": [
+        0,
+        0,
+        "90 deg"
+       ],
+       "text": "▲",
+       "ink": "#ffffff",
+       "color": "#2fae66",
+       "ghost": true
+      }
+     ]
+    },
+    "back": {
+     "on": "phone",
+     "at": [
+      "24 mm",
+      0,
+      "7 mm"
+     ],
+     "material": "rubber",
+     "shapes": [
+      {
+       "cylinder": [
+        "24 mm",
+        "5 mm"
+       ],
+       "color": "#e8503a"
+      },
+      {
+       "box": [
+        "15 mm",
+        "15 mm",
+        "0.6 mm"
+       ],
+       "at": [
+        0,
+        0,
+        "2.6 mm"
+       ],
+       "turn": [
+        0,
+        0,
+        "90 deg"
+       ],
+       "text": "▼",
+       "ink": "#ffffff",
+       "color": "#e8503a",
+       "ghost": true
+      }
+     ]
+    },
+    "left": {
+     "on": "phone",
+     "at": [
+      0,
+      "-42 mm",
+      "7 mm"
+     ],
+     "material": "rubber",
+     "shapes": [
+      {
+       "cylinder": [
+        "24 mm",
+        "5 mm"
+       ],
+       "color": "#2f7de1"
+      },
+      {
+       "box": [
+        "15 mm",
+        "15 mm",
+        "0.6 mm"
+       ],
+       "at": [
+        0,
+        0,
+        "2.6 mm"
+       ],
+       "turn": [
+        0,
+        0,
+        "90 deg"
+       ],
+       "text": "◀",
+       "ink": "#ffffff",
+       "color": "#2f7de1",
+       "ghost": true
+      }
+     ]
+    },
+    "right": {
+     "on": "phone",
+     "at": [
+      0,
+      "42 mm",
+      "7 mm"
+     ],
+     "material": "rubber",
+     "shapes": [
+      {
+       "cylinder": [
+        "24 mm",
+        "5 mm"
+       ],
+       "color": "#f2b21b"
+      },
+      {
+       "box": [
+        "15 mm",
+        "15 mm",
+        "0.6 mm"
+       ],
+       "at": [
+        0,
+        0,
+        "2.6 mm"
+       ],
+       "turn": [
+        0,
+        0,
+        "90 deg"
+       ],
+       "text": "▶",
+       "ink": "#ffffff",
+       "color": "#f2b21b",
+       "ghost": true
+      }
+     ]
+    },
+    "block": {
+     "model": "toy_block",
+     "copies": [
+      {
+       "at": [
+        "-22 mm",
+        "-430 mm",
+        0
+       ]
+      },
+      {
+       "at": [
+        "22 mm",
+        "-430 mm",
+        0
+       ]
+      },
+      {
+       "at": [
+        0,
+        "-430 mm",
+        "41 mm"
+       ]
+      },
+      {
+       "at": [
+        0,
+        "-430 mm",
+        "82 mm"
+       ]
+      }
+     ]
+    }
+   },
+   "electronics": {
+    "sensors": {
+     "f": {
+      "touch": "go"
+     },
+     "b": {
+      "touch": "back"
+     },
+     "l": {
+      "touch": "left"
+     },
+     "r": {
+      "touch": "right"
+     }
+    },
+    "loop": {
+     "ahead": "(f > 0.1 N) - (b > 0.1 N)",
+     "spin": "(l > 0.1 N) - (r > 0.1 N)",
+     "lw": "clamp(ahead + 0.6 * spin, -1, 1)",
+     "rw": "clamp(ahead - 0.6 * spin, -1, 1)"
+    },
+    "outputs": [
+     {
+      "motor": "right_drive",
+      "speed": "160 rpm * rw",
+      "most": "0.1 N·m"
+     },
+     {
+      "motor": "left_drive",
+      "speed": "-160 rpm * lw",
+      "most": "0.1 N·m"
+     }
+    ]
+   },
+   "inputs": [
+    "chassis.ysize <= 200 mm"
+   ]
+  },
+  {
+   "title": "Look inside",
+   "duration": "5 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "camera": {
+    "from": [
+     "50 deg",
+     "12 deg"
+    ],
+    "at": [
+     "0 mm",
+     "-15 mm",
+     "60 mm"
+    ],
+    "span": "330 mm"
+   },
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "1 s",
+     "change": "top",
+     "shift": [
+      0,
+      0,
+      "62 mm"
+     ],
+     "button": "Lift the body"
+    },
+    {
+     "t": "3 s",
+     "for": "1 s",
+     "change": "top",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "button": "Put it back"
+    }
+   ]
+  }
+ ],
+ "materials": {
+  "ABS": {
+   "friction": 0.8
+  }
+ }
+}

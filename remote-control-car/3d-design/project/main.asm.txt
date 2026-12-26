@@ -1,0 +1,45 @@
+partdown 3
+assembly "Bluetooth toy car" {
+  use chassis = part("chassis.part")
+  use door = part("belly_door.part")
+  use top = part("body_top.part")
+  use motor_right = part("motor.part")
+  use motor_left = part("motor.part")
+  use wheel_right = part("wheel.part")
+  use wheel_left = part("wheel.part")
+  use batteries = part("battery_holder.part")
+  use switch = part("rocker_switch.part")
+  use tape = part("foam_tape.part")
+  use tray = part("board_tray.part")
+  use board = part("circuit_board.part")
+  use esp32 = part("esp32_board.part")
+  use key = part("opening_key.part")
+
+  joint door_on = fixed(chassis.base, door.base, same_way: true)
+  joint top_on = fixed(chassis.base, top.base, same_way: true)
+  // Motors drop into their channels from below.
+  frame right_seat = place(origin: [23.7 mm, 48 mm, 32.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame left_seat = place(origin: [-23.7 mm, 48 mm, 32.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint right_motor_on = fixed(right_seat, motor_right.base, same_way: true)
+  joint left_motor_on = fixed(left_seat, motor_left.base, same_way: true)
+  // Wheels turn with the motor shafts, each side by itself, so the car can steer.
+  joint right_drive = revolute(motor_right.right_shaft, wheel_right.hub, same_way: true)
+  joint left_drive = revolute(motor_left.left_shaft, wheel_left.hub, same_way: true)
+  frame battery_seat = place(origin: [0, -50.5 mm, 27.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint batteries_on = fixed(battery_seat, batteries.base, same_way: true)
+  frame switch_seat = place(origin: [0, 62.2 mm, 41.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  joint switch_on = fixed(switch_seat, switch.base, same_way: true)
+  // The electronics sit on the deck, under the body top. Foam tape holds the tray, and the board clicks into it.
+  frame tape_seat = place(origin: [0, 16.7 mm, 50 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint tape_on = fixed(tape_seat, tape.base, same_way: true)
+  frame tray_seat = place(origin: [0, 16.7 mm, 51.1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint tray_on = fixed(tray_seat, tray.base, same_way: true)
+  frame board_seat = place(origin: [0, 16.7 mm, 54.3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint board_on = fixed(board_seat, board.base, same_way: true)
+  // The USB socket points to the nose, so the antenna is clear of the motors and wires.
+  frame esp32_seat = place(origin: [0, 24.06 mm, 66.9 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  joint esp32_on = fixed(esp32_seat, esp32.base, same_way: true)
+  // The key lies beside the car.
+  frame key_place = place(origin: [105 mm, -40 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint key_beside = fixed(key_place, key.base, same_way: true)
+}

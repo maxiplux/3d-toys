@@ -1,0 +1,41 @@
+{
+ "title": "Tug on the top",
+ "format": "5.159",
+ "target": 1.5,
+ "body": "top",
+ "inputs": [
+  "67 N * (23 mm + 90 mm) / 154 mm"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d5isyii2166136261;axis=z;parts=2exv5,2,0 4q21q,1,1 82pl7,1,1 aqzvs,1,0 fp4xr,1,0 mcldb,1,1 mqyj3,2,0 myql0,1,1 qouee,1,0 vppro,1,1 zidtq,1,1;4q21q:contact=-35,35,-26,26 -93.9,70,-24.3,57.7 46,84,52.9,66.4;82pl7:contact=-35,35,-7.5,7.5 -93.9,70,44.2,64.6 46,84,46,46.5;mcldb:contact=-35,35,-27.9,27.9 -93.9,70,-26,59.4 46,84,51.1,57.4;myql0:contact=-35,35,-14,14 -93.9,70,-3.8,51.6 46,84,64.4,71.7;vppro:contact=-35,35,-24.1,22 -93.9,70,-21.3,54.7 46,84,50,51.1;zidtq:contact=-35,35,-35,35 -93.9,70,-92.5,66 46,84,46,50;67 N * (23 mm + 90 mm) / 154 mm @  @ 67*(23+90)/154=49.16234;zidtq:layout=16600,0,0,-13.3,25,70,163.9,38;#=wdgjfu",
+  "touches": "0=0;1=1;1:zidtq=1",
+  "strength": "formed=",
+  "answer": "source=d5isyii2166136261;axis=z;solid=4072820267;strength=4228759439;up=[0,0,1];asked=2709184012;seconds=38"
+ },
+ "partBox": [
+  [-35,-93.85,46],
+  [35,70,84]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "10 s",
+ "clamps": [
+  {
+   "name": "Pulled roof",
+   "faces": [
+    "cabin flat [0,0,1] from [-18.32,-4.27,84] to [18.32,49.32,84] 0t7z-lpm3-100-@2cw9"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "One hook",
+   "faces": [
+    "tail_pockets flat [0,0,1] from [10.5,63.6,48] to [26.1,65.2,48] 0t7z-s0yb-100-sfy5-@t6xb"
+   ],
+   "force": [0,0,"-49.2 N"],
+   "supports": false
+  }
+ ]
+}

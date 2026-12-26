@@ -1,0 +1,40 @@
+partdown 3
+part "Circuit board" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#1f7a4d"
+  mass 32 g
+  bought
+  designation "Toy car board rev A, 52 x 82 mm, assembled"
+  // rough: made from the board layout. Small resistors and capacitors are left out.
+  sketch plan on xy { board = rect(52 mm, 82 mm, corner: 3 mm) }
+  board = extrude(plan, 1.6 mm)
+  sketch socket_plan on board.top { sockets = rect(2.54 mm, 48.3 mm, center: [-12.7 mm, 7.36 mm]) + rect(5.08 mm, 48.3 mm, center: [11.43 mm, 7.36 mm]) }
+  sockets = extrude(socket_plan, 8.5 mm)
+  sketch hole_plan on sockets.end { holes = repeat(rect(0.9 mm, 0.9 mm), at: row(from: [-12.7 mm, -15.5 mm], to: [-12.7 mm, 30.22 mm], count: 19)) + repeat(rect(0.9 mm, 0.9 mm), at: row(from: [10.16 mm, -15.5 mm], to: [10.16 mm, 30.22 mm], count: 19)) + repeat(rect(0.9 mm, 0.9 mm), at: row(from: [12.7 mm, -15.5 mm], to: [12.7 mm, 30.22 mm], count: 19)) }
+  socket_holes = cut(hole_plan, depth: 6 mm)
+  // Push-in terminals: battery, switch, left motor, right motor.
+  sketch terminal_plan on board.top { terminals = rect(7.2 mm, 10 mm, center: [19.0 mm, -32.8 mm]) + rect(7.2 mm, 10 mm, center: [6.5 mm, -32.8 mm]) + rect(7.2 mm, 10 mm, center: [-6.5 mm, -32.8 mm]) + rect(7.2 mm, 10 mm, center: [-19.0 mm, -32.8 mm]) }
+  terminals = extrude(terminal_plan, 5 mm)
+  sketch entry_plan on xz(37.8 mm) { entries = circle(d: 1.8 mm, center: [20.25 mm, 4 mm]) + circle(d: 1.8 mm, center: [17.75 mm, 4 mm]) + circle(d: 1.8 mm, center: [7.75 mm, 4 mm]) + circle(d: 1.8 mm, center: [5.25 mm, 4 mm]) + circle(d: 1.8 mm, center: [-5.25 mm, 4 mm]) + circle(d: 1.8 mm, center: [-7.75 mm, 4 mm]) + circle(d: 1.8 mm, center: [-17.75 mm, 4 mm]) + circle(d: 1.8 mm, center: [-20.25 mm, 4 mm]) }
+  entries = cut(entry_plan, depth: 6 mm)
+  sketch can_plan on board.top { can = circle(d: 8.3 mm, center: [-20.1 mm, -18.6 mm]) }
+  capacitor = extrude(can_plan, 10.5 mm)
+  sketch chip_plan on board.top { chips = rect(5 mm, 4.4 mm, center: [-2.5 mm, -21.4 mm]) + rect(4.9 mm, 3.9 mm, center: [5.9 mm, -23 mm]) }
+  chips = extrude(chip_plan, 1.5 mm)
+  sketch fuse_plan on board.top { fuse = rect(4.5 mm, 3.2 mm, center: [14.3 mm, -23.5 mm]) }
+  fuse = extrude(fuse_plan, 0.9 mm)
+  sketch led_plan on board.top { led = rect(1.6 mm, 0.8 mm, center: [-21.1 mm, -4.8 mm]) }
+  led = extrude(led_plan, 0.8 mm)
+  // The solder joints under the board.
+  sketch joint_plan on xy { joints = repeat(rect(1.6 mm, 47.5 mm), at: [[-12.7 mm, 7.36 mm], [10.16 mm, 7.36 mm], [12.7 mm, 7.36 mm]]) }
+  joints = extrude(joint_plan, 1.4 mm, down: true)
+  color sockets "#1d2025"
+  color terminals "#1d2025"
+  color capacitor.sides "#33489b"
+  color capacitor.end "#cfd4da"
+  color chips "#1d2025"
+  color fuse "#3c8f54"
+  color led "#6fe36f"
+  color joints "#c9ced4"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

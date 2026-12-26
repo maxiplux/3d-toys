@@ -1,0 +1,216 @@
+partdown 3
+part "Chassis" {
+  material "PETG"
+  color "#2f4a7a"
+  made by print(walls: 5, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  param half_w = 35 mm in 35..40 mm "Half width of the body"
+  param nose = 92 mm in 92..100 mm "Middle to nose"
+  param tail = 66 mm in 66..72 mm "Middle to tail"
+  param axle_y = 48 mm in 46..50 mm "Rear axle position"
+  param axle_z = 32.5 mm in 30..34 mm "Axle height"
+  param motor_t = 19 mm in 18.6..19.6 mm "Motor pocket width"
+  let mid_y = (tail - nose) / 2
+  let wall = 1.8 mm
+  let in_w = half_w - wall
+
+  // The lower body, with rounded corners for small hands.
+  sketch tub_plan on xy(19 mm) { outline = rect(2 * half_w, nose + tail, center: [0, mid_y], corner: 8 mm) }
+  tub = extrude(tub_plan, 27 mm)
+  // Fixed front wheels: they glide and never turn, so no loose balls or axles.
+  sketch wheel_plan on yz(33.5 mm) {
+    disc = circle(r: axle_z, center: [-60 mm, axle_z])
+    keep_low = rect(70 mm, 50 mm, center: [-60 mm, 25 mm])
+    outline = disc & keep_low
+  }
+  right_wheel = extrude(wheel_plan, 19 mm)
+  // Rounded tread edges glide more easily and are kind to fingers.
+  tread_edge = chamfer(edges(right_wheel.end, right_wheel.sides), 3 mm)
+  sketch hub_plan on yz(52.5 mm) { hub = circle(d: 34 mm, center: [-60 mm, axle_z]) - circle(d: 14 mm, center: [-60 mm, axle_z]) }
+  hub_ring = cut(hub_plan, depth: 1.2 mm)
+  left_wheel = mirror(right_wheel + tread_edge + hub_ring, across: yz)
+  // Gussets behind the front wheels, where a hard tug would crack the side walls first.
+  sketch gusset_plan on xy(19 mm) {
+    one = polygon([[34 mm, -34 mm], [43 mm, -34 mm], [34 mm, -2 mm]])
+    outline = one + mirror(one, across: y)
+  }
+  gussets = extrude(gusset_plan, 27 mm)
+  // Hollow inside for batteries and motors, open below.
+  sketch cavity_plan on xy(44 mm) { hollow = rect(2 * in_w, nose + tail - 5.2 mm, center: [0, mid_y], corner: 4.5 mm) }
+  cavity = cut(cavity_plan, depth: 30 mm)
+  // A step all round, where the body top sits.
+  sketch step_plan on xy(50 mm) {
+    outer = rect(2 * half_w + 0.6 mm, nose + tail + 0.6 mm, center: [0, mid_y], corner: 8.3 mm)
+  }
+  step = cut(step_plan, depth: 4 mm)
+  sketch deck_plan on xy(45.5 mm) { deck = rect(2 * half_w - 5.4 mm, nose + tail - 5.4 mm, center: [0, mid_y], corner: 5.3 mm) }
+  deck = extrude(deck_plan, 4.5 mm)
+
+  // Wall between the batteries and the motors.
+  sketch divider_plan on xy(21.8 mm) { divider = rect(2 * in_w + 1 mm, 1.8 mm, center: [0, -15.3 mm]) }
+  divider = extrude(divider_plan, 22.5 mm)
+  // Notches that let the door's long ribs pass under the divider.
+  sketch rib_notch_plan on xz(17 mm) { notches = rect(3.6 mm, 8 mm, center: [7 mm, 23.4 mm]) + rect(3.6 mm, 8 mm, center: [-7 mm, 23.4 mm]) }
+  rib_notches = cut(rib_notch_plan, depth: 3 mm)
+  // Inner walls that hold each motor in its channel.
+  sketch rail_plan on xy(21.8 mm) {
+    rail = rect(3 mm, 53 mm, center: [in_w - motor_t - 1.5 mm, 31.75 mm])
+    both_rails = rail + mirror(rail, across: y)
+  }
+  rails = extrude(rail_plan, 22.5 mm)
+  // Sloped front ends, where the inner walls would peel off the deck first.
+  sketch rail_end_plan on yz(11.2 mm) { slope = polygon([[-5 mm, 44.5 mm], [6 mm, 44.5 mm], [6 mm, 33 mm]]) }
+  rail_end = extrude(rail_end_plan, 2.5 mm)
+  rail_end_2 = mirror(rail_end, across: yz)
+  // why: a covered wire tunnel. The motors' inner shaft ends spin right below it, so the switch wires stay above this shelf.
+  sketch shelf_plan on xy(35.9 mm) { shelf = rect(25 mm, 45.8 mm, center: [0, 28.2 mm]) }
+  wire_shelf = extrude(shelf_plan, 1 mm)
+  // Open slots: the motor shafts slide in from below.
+  sketch shaft_plan on yz { shaft = slot(from: [axle_y, 5 mm], to: [axle_y, axle_z], width: 6 mm) }
+  shaft_slots = cut(shaft_plan)
+  // Wires go from the motors and batteries up to the deck.
+  sketch notch_plan on xz(18 mm) { notch = rect(22 mm, 12 mm, center: [0, 38 mm], corner: 2 mm) }
+  wire_notch = cut(notch_plan, depth: 5 mm)
+  sketch wire_plan on xy(50 mm) { wire = slot(from: [-4.5 mm, -30 mm], to: [4.5 mm, -30 mm], width: 8 mm) }
+  wire_hole = cut(wire_plan, depth: 7 mm)
+  // A groove under the deck, so the wires reach that hole above the battery holder.
+  sketch groove_plan on xy(47 mm) { groove = rect(16.4 mm, 20 mm, center: [0, -24.3 mm]) }
+  wire_groove = cut(groove_plan, depth: 4 mm)
+
+  // why: the straps carry the batteries' weight, so the belly door doesn't. Each runs under the breadboard and round all four cells.
+  sketch strap_plan on xy(50 mm) {
+    one = rect(19.5 mm, 70 mm, center: [19.2 mm, -51.4 mm])
+    outline = one + mirror(one, across: y)
+  }
+  strap_channels = cut(strap_plan, depth: 2.2 mm)
+  sketch strap_slot_plan on xy(50 mm) {
+    one = rect(19.5 mm, 3 mm, center: [19.2 mm, -84.9 mm]) + rect(19.5 mm, 3 mm, center: [19.2 mm, -17.9 mm])
+    outline = one + mirror(one, across: y)
+  }
+  strap_slots = cut(strap_slot_plan, depth: 7 mm)
+  // why: two cable ties round each motor, front and rear, hold it up against the deck, so the motors don't rest on the belly door.
+  sketch tie_plan on xy(50 mm) {
+    front = rect(18.9 mm, 4.2 mm, center: [23.25 mm, 1 mm])
+    rear = rect(20.1 mm, 4.2 mm, center: [22.55 mm, 37 mm])
+    one = front + rear
+    outline = one + mirror(one, across: y)
+  }
+  tie_grooves = cut(tie_plan, depth: 1.5 mm)
+  sketch tie_slot_plan on xy(50 mm) {
+    one = rect(1.9 mm, 4.2 mm, center: [14.75 mm, 1 mm]) + rect(1.5 mm, 4.2 mm, center: [31.95 mm, 1 mm]) + rect(1.7 mm, 4.2 mm, center: [13.35 mm, 37 mm]) + rect(1.7 mm, 4.2 mm, center: [31.85 mm, 37 mm])
+    outline = one + mirror(one, across: y)
+  }
+  tie_slots = cut(tie_slot_plan, depth: 7 mm)
+  // why: thicker side walls behind the wheels make up for the tie grooves.
+  sketch wall_pad_plan on xy(19 mm) {
+    one = rect(1.7 mm, 26 mm, center: [34.85 mm, 35 mm])
+    outline = one + mirror(one, across: y)
+  }
+  wall_pads = extrude(wall_pad_plan, 26.8 mm)
+  sketch pad_slot_plan on yz { shaft = slot(from: [axle_y, 5 mm], to: [axle_y, axle_z], width: 6 mm) }
+  pad_slots = cut(pad_slot_plan)
+  // Room for the rear tie beside the gearbox, in the side wall and in the inner wall.
+  sketch tie_side_plan on xy(45.4 mm) {
+    one = rect(3.2 mm, 4.2 mm, center: [32.7 mm, 37 mm]) + rect(1.8 mm, 4.2 mm, center: [13.4 mm, 37 mm])
+    outline = one + mirror(one, across: y)
+  }
+  tie_side_grooves = cut(tie_side_plan, depth: 30 mm)
+  sketch tie_head_plan on xy(35.5 mm) {
+    one = rect(3.6 mm, 7 mm, center: [12.7 mm, 37 mm])
+    outline = one + mirror(one, across: y)
+  }
+  tie_head_notches = cut(tie_head_plan, depth: 15 mm)
+
+  // Two springy tongues at the tail that click into the body top.
+  // why: they are 22 mm tall and rooted in the side walls, so a hard tug on one side shouldn't bend them upward.
+  sketch tail_slot_plan on xy(50 mm) {
+    behind = rect(19.5 mm, 2.2 mm, center: [19.85 mm, 60.4 mm])
+    tip = rect(0.8 mm, 5 mm, center: [10.5 mm, 61.5 mm])
+    behind_pad = rect(13 mm, 2.3 mm, center: [16.6 mm, 58.85 mm])
+    one = behind + tip + behind_pad
+    outline = one + mirror(one, across: y)
+  }
+  tail_slots = cut(tail_slot_plan, depth: 7 mm)
+  // A gap between the tongues and the tail wall.
+  sketch tail_gap_plan on xy(46 mm) {
+    one = rect(19.5 mm, 0.7 mm, center: [19.85 mm, 63.65 mm])
+    outline = one + mirror(one, across: y)
+  }
+  tail_gap = cut(tail_gap_plan, depth: 18.6 mm)
+  sketch tail_tongue_plan on xy(28 mm) {
+    one = rect(21.6 mm, 1.8 mm, center: [21.7 mm, 62.4 mm])
+    outline = one + mirror(one, across: y)
+  }
+  tail_tongues = extrude(tail_tongue_plan, 18 mm)
+  // Thicker behind each hook, but only above the motors, so the tongues still have room to spring back.
+  sketch pad_plan on xy(44.2 mm) {
+    one = polygon([[10.9 mm, 62.2 mm], [10.9 mm, 59.7 mm], [20.4 mm, 59.7 mm], [25 mm, 61.6 mm], [25 mm, 62.2 mm]])
+    outline = one + mirror(one, across: y)
+  }
+  hook_pads = extrude(pad_plan, 5.8 mm)
+  // Solid corners that the tongues spring from.
+  sketch root_plan on xy(28 mm) {
+    one = rect(3.2 mm, 4.3 mm, center: [31.2 mm, 61.45 mm])
+    outline = one + mirror(one, across: y)
+  }
+  tongue_roots = extrude(root_plan, 16.5 mm)
+  // Hooks: sloped on top to click in, flat below to hold. Tapered ends spread a one-sided tug into the tongues.
+  sketch hook_plan on xy(48.3 mm) { hook = polygon([[10.9 mm, 62.5 mm], [25.5 mm, 62.5 mm], [25.5 mm, 63.3 mm], [20 mm, 64.9 mm], [10.9 mm, 64.9 mm]]) }
+  tail_hook = extrude(hook_plan, 1.7 mm)
+  sketch hook_foot_plan on yz(10.9 mm) { foot = polygon([[62.5 mm, 47.4 mm], [63.3 mm, 47.4 mm], [63.3 mm, 47.7 mm], [63.9 mm, 48.3 mm], [63.9 mm, 48.6 mm], [62.5 mm, 48.6 mm]]) }
+  hook_foot = extrude(hook_foot_plan, 12 mm)
+  sketch hook_slope_plan on yz(27 mm) { slope = polygon([[64.9 mm, 49 mm], [65.5 mm, 48.4 mm], [65.5 mm, 50.5 mm], [63.4 mm, 50.5 mm]]) }
+  hook_slope = cut(hook_slope_plan, depth: 16.5 mm)
+  tail_hook_2 = mirror(tail_hook + hook_foot + hook_slope, across: yz)
+  // Fixed lugs at the nose go under the body top's front edge.
+  sketch lug_plan on yz(12 mm) { lug = polygon([[-88.5 mm, 48.2 mm], [-90.6 mm, 48.2 mm], [-90.6 mm, 49 mm], [-89.6 mm, 50 mm], [-88.5 mm, 50 mm]]) }
+  nose_lug = extrude(lug_plan, 14 mm)
+  nose_lug_2 = mirror(nose_lug, across: yz)
+
+  // Bottom lip at the nose: the door's front edge lies on it, and its two latches drop in behind it.
+  sketch lip_plan on xy(19 mm) { lip = rect(67 mm, 7.5 mm, center: [0, -86.25 mm]) }
+  nose_lip = extrude(lip_plan, 3 mm)
+  // why: ten ledges carry the belly door along its long sides. Its tabs slide over them.
+  sketch ledge_plan on xy(22.4 mm) {
+    one = repeat(rect(2.3 mm, 3.4 mm), at: [[32.45 mm, -62 mm], [32.45 mm, -52.5 mm]]) + repeat(rect(2.3 mm, 3.8 mm), at: row(from: [32.45 mm, -43 mm], to: [32.45 mm, -24 mm], count: 3))
+    outline = one + mirror(one, across: y)
+  }
+  ledges = extrude(ledge_plan, 2.2 mm)
+  // Pockets in the tail wall for the belly door's lugs.
+  sketch door_lug_plan on xz(-63 mm) {
+    one = rect(8.4 mm, 2.8 mm, center: [6.8 mm, 23 mm])
+    outline = one + mirror(one, across: y)
+  }
+  door_lug_pockets = cut(door_lug_plan, depth: 2 mm)
+
+  // why: the switch goes in from inside. Its rim is wider than the opening, so it shouldn't pull out, and the rocker sits below the surface.
+  param switch_z = 41.2 mm in 41..41.4 mm "Switch height"
+  // Room to lower the switch in through the deck, before the breadboard covers it.
+  sketch switch_room_plan on xy(50 mm) { room = rect(15.4 mm, 19.6 mm, center: [0, 53.6 mm]) }
+  switch_room = cut(switch_room_plan, depth: 7 mm)
+  sketch cradle_plan on xy(34.4 mm) { cradle = rect(18.6 mm, 12.6 mm, center: [0, 57.3 mm]) }
+  cradle = extrude(cradle_plan, 2.5 mm)
+  sketch cradle_side_plan on xy(36 mm) {
+    side = rect(1.6 mm, 14 mm, center: [8.5 mm, 56.6 mm])
+    // Stops behind the switch, so that pressing it can't push it inside.
+    stop = rect(3 mm, 1.8 mm, center: [6.4 mm, 49.1 mm])
+    one = side + stop
+    outline = one + mirror(one, across: y)
+  }
+  cradle_sides = extrude(cradle_side_plan, 8.5 mm)
+  sketch rim_room_plan on xy(37 mm) { rim_room = rect(15.4 mm, 1.5 mm, center: [0, 62.65 mm]) }
+  rim_room = cut(rim_room_plan, depth: 1.2 mm)
+  // The opening runs up to the body top, so the rocker can slide down behind the wall.
+  sketch switch_plan on xz(-63 mm) { opening = rect(12.4 mm, 10 mm, center: [0, switch_z + 1 mm]) }
+  switch_hole = cut(switch_plan, depth: 5 mm)
+  sketch thumb_plan on xz(-65.2 mm) { thumb = rect(14.8 mm, 10.5 mm, center: [0, 41.75 mm]) }
+  thumb_recess = cut(thumb_plan, depth: 3 mm)
+  // A friendly smile.
+  sketch smile_plan on xz(92 mm) { smile = stroke([-15 mm, 36 mm], arc([15 mm, 36 mm], through: [0, 29 mm]), width: 3 mm) }
+  smile = cut(smile_plan, depth: 1 mm)
+
+  // Print it upside down, on the flat deck.
+  frame print_bed = place(origin: [0, 0, 50 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

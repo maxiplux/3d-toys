@@ -1,0 +1,21 @@
+partdown 3
+part "Gear motor" {
+  material "ABS"
+  color "#f4c21f"
+  mass 30 g
+  bought
+  designation "TT gear motor 1:48, 3-6 V, with leads"
+  // rough: usual TT motor sizes; brands differ by a few tenths.
+  sketch box_plan on yz { box = rect(37 mm, 22.5 mm, center: [-7.5 mm, 0], corner: 2 mm) }
+  gearbox = extrude(box_plan, 18.8 mm, both: true)
+  sketch can_plan on xz(25 mm) { can = circle(d: 20 mm) & rect(15.4 mm, 30 mm) }
+  can = extrude(can_plan, 34 mm)
+  sketch shaft_plan on yz { shaft = circle(d: 5.4 mm) }
+  shaft = extrude(shaft_plan, 37 mm, both: true)
+  color can.sides "#c3c8cf"
+  color can.end "#c3c8cf"
+  color shaft.sides "#ffffff"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame right_shaft = place(origin: [12.5 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame left_shaft = place(origin: [-12.5 mm, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+}

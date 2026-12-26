@@ -1,0 +1,54 @@
+partdown 3
+part "Board tray" {
+  material "PETG"
+  color "#f2c230"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  param play = 0.25 mm in 0.2..0.4 mm "Gap round the circuit board"
+  param clip_t = 1.6 mm in 1.4..1.8 mm "Clip thickness"
+  let in_x = 26 mm + play
+  let in_y = 41 mm + play
+
+  // A flat base for the foam tape. It also keeps the solder joints off the battery straps.
+  sketch base_plan on xy { base = rect(in_x + 27.85 mm, 2 * in_y, center: [(in_x - 27.85 mm) / 2, 0], corner: 2 mm) }
+  floor_plate = extrude(base_plan, 1.2 mm)
+  // Room for the clips to spring outward.
+  sketch gap_plan on xy(1.2 mm) { gaps = repeat(rect(2.6 mm, 17.2 mm), at: [[25.4 mm, -27.4 mm], [25.4 mm, 0.6 mm], [25.4 mm, 28.6 mm]]) }
+  gaps = cut(gap_plan)
+  // Ledges that carry the board 2 mm above the base, clear of its solder joints.
+  sketch ledge_plan on xy {
+    outline = rect(1.6 mm, 80 mm, center: [-25.2 mm, 0]) + rect(1.6 mm, 80 mm, center: [23.1 mm, 0]) + rect(2 mm, 46 mm, center: [-1 mm, 16 mm]) + rect(40 mm, 1.6 mm, center: [0, -26.8 mm])
+  }
+  ledges = extrude(ledge_plan, 3.2 mm)
+  // Three fixed hooks on one side.
+  sketch wall_plan on xy { walls = repeat(rect(1.6 mm, 12 mm), at: [[-1 * in_x - 0.8 mm, -28 mm], [-1 * in_x - 0.8 mm, 0], [-1 * in_x - 0.8 mm, 28 mm]]) }
+  walls = extrude(wall_plan, 6.3 mm)
+  sketch fixed_hook_plan on xz(-34 mm) { hook = polygon([[-1 * in_x - 0.2 mm, 5 mm], [-25.1 mm, 5 mm], [-25.1 mm, 5.4 mm], [-26 mm, 6.3 mm], [-1 * in_x - 0.2 mm, 6.3 mm]]) }
+  fixed_hook_1 = extrude(fixed_hook_plan, 12 mm)
+  sketch fixed_hook_plan_2 on xz(-6 mm) { hook = polygon([[-1 * in_x - 0.2 mm, 5 mm], [-25.1 mm, 5 mm], [-25.1 mm, 5.4 mm], [-26 mm, 6.3 mm], [-1 * in_x - 0.2 mm, 6.3 mm]]) }
+  fixed_hook_2 = extrude(fixed_hook_plan_2, 12 mm)
+  sketch fixed_hook_plan_3 on xz(22 mm) { hook = polygon([[-1 * in_x - 0.2 mm, 5 mm], [-25.1 mm, 5 mm], [-25.1 mm, 5.4 mm], [-26 mm, 6.3 mm], [-1 * in_x - 0.2 mm, 6.3 mm]]) }
+  fixed_hook_3 = extrude(fixed_hook_plan_3, 12 mm)
+  // Three springy clips on the other side. Each bends flat on the print bed's plane, where the plastic is strongest.
+  sketch beam_plan on xy {
+    beams = repeat(rect(clip_t, 18 mm), at: [[in_x + clip_t / 2, -29 mm], [in_x + clip_t / 2, -1 mm], [in_x + clip_t / 2, 27 mm]])
+    outline = beams
+  }
+  beams = extrude(beam_plan, 6.3 mm)
+  sketch root_plan on xy { roots = repeat(rect(4 mm, 3 mm), at: [[25.85 mm, -36.5 mm], [25.85 mm, -8.5 mm], [25.85 mm, 19.5 mm]]) }
+  roots = extrude(root_plan, 1.2 mm)
+  sketch spring_hook_plan_1 on xz(20 mm) { hook = polygon([[in_x + 0.2 mm, 5 mm], [25.1 mm, 5 mm], [25.1 mm, 5.2 mm], [26.1 mm, 6.3 mm], [in_x + 0.2 mm, 6.3 mm]]) }
+  spring_hook_1 = extrude(spring_hook_plan_1, 5 mm)
+  sketch spring_hook_plan_2 on xz(-8 mm) { hook = polygon([[in_x + 0.2 mm, 5 mm], [25.1 mm, 5 mm], [25.1 mm, 5.2 mm], [26.1 mm, 6.3 mm], [in_x + 0.2 mm, 6.3 mm]]) }
+  spring_hook_2 = extrude(spring_hook_plan_2, 5 mm)
+  sketch spring_hook_plan_3 on xz(-36 mm) { hook = polygon([[in_x + 0.2 mm, 5 mm], [25.1 mm, 5 mm], [25.1 mm, 5.2 mm], [26.1 mm, 6.3 mm], [in_x + 0.2 mm, 6.3 mm]]) }
+  spring_hook_3 = extrude(spring_hook_plan_3, 5 mm)
+  // Low stops at the nose and tail keep the board from sliding out.
+  sketch stop_plan on xy {
+    outline = rect(8 mm, 1.4 mm, center: [22 mm, -1 * in_y - 0.7 mm]) + rect(8 mm, 1.4 mm, center: [-22 mm, -1 * in_y - 0.7 mm]) + rect(10 mm, 1.4 mm, center: [0, in_y + 0.7 mm])
+  }
+  stops = extrude(stop_plan, 4.6 mm)
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

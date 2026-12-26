@@ -1,0 +1,584 @@
+{
+ "title": "Build it",
+ "about": "Print, wire and click it together",
+ "show": "build",
+ "format": "4.159",
+ "inputs": [
+  "18.6 mm <= chassis.motor_t <= 19.6 mm",
+  "82 mm <= body_top.roof_z <= 90 mm"
+ ],
+ "buy": [
+  {
+   "name": "{material} filament, dark blue",
+   "parts": [
+    "chassis.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "{material} filament, coral",
+   "parts": [
+    "body_top.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}",
+   "inputs": [
+    "material = PETG or PLA"
+   ]
+  },
+  {
+   "name": "{material} filament, yellow",
+   "parts": [
+    "belly_door.part",
+    "board_tray.part",
+    "opening_key.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "AA batteries, 1.5 V alkaline",
+   "count": 4,
+   "note": "All the same kind. AA NiMH also works. No lithium cells."
+  },
+  {
+   "name": "22 AWG solid-core hook-up wire kit, 6 colors",
+   "count": 1,
+   "note": "Solid wire pushes straight into the board's terminals."
+  },
+  {
+   "name": "Heat-shrink tubing kit, 2:1, assorted sizes",
+   "count": 1
+  },
+  {
+   "name": "Lead-free rosin-core solder, Sn99.3/Cu0.7, 0.8 mm",
+   "count": 1,
+   "note": "Small tube. Use lead-free only, since this is a toy."
+  },
+  {
+   "name": "USB-A to USB-C data cable, 3 ft",
+   "count": 1,
+   "note": "Must carry data, not only charge"
+  },
+  {
+   "name": "Hook-and-loop cinch straps, 3/4 in x 12 in",
+   "count": 2,
+   "note": "They hold the batteries. Cut to about 9 in."
+  },
+  {
+   "name": "Nylon cable ties, 8 in x 0.14 in (3.6 mm), 40 lb",
+   "count": 4,
+   "note": "Two for each motor. Not wider than 3.6 mm."
+  },
+  {
+   "name": "Self-adhesive EVA foam sheet, 3 mm thick",
+   "count": 1,
+   "note": "Small pieces above the switch and beside the battery holder"
+  },
+  {
+   "name": "Double-sided foam mounting tape, 1 in wide",
+   "count": 1,
+   "note": "Under the board tray, and one small piece above the switch"
+  },
+  {
+   "name": "Two-part epoxy putty stick",
+   "count": 1,
+   "note": "Only if your wheels have holes"
+  }
+ ],
+ "tools": [
+  "Bambu P2S",
+  "Soldering iron",
+  "Wire strippers and cutters",
+  "Calipers",
+  "Multimeter",
+  "Computer with Arduino IDE"
+ ],
+ "before": [
+  {
+   "title": "Order the right versions",
+   "note": "Board: have it made and assembled from the files Claude gives you, and have someone who knows electronics check them first.\nESP32: ESP-WROOM-32, 38 pins, USB-C, pins already soldered, and pin names that match the ones printed on the board. Not 30 pins, not a C3 or S3.\nMotors: a TT motor kit, 1:48, with leads and 65 mm rubber wheels.\nWheels: solid faces if you can. Otherwise fill every hole with epoxy putty, level with the face, and let it harden fully."
+  },
+  {
+   "title": "Measure what you bought",
+   "note": "Motors go in pockets {chassis.motor_t as length} wide.\nThe battery holder must be the open, flat kind, at most 62 × 64 × 16 mm.\nIf yours differ, change the model before you print.\nPrint with dry PETG. The chassis and the belly door need a few supports. Clear them all out, above all under the lip at the nose and behind the two latches."
+  }
+ ],
+ "making": [],
+ "steps": [
+  {
+   "title": "Load the program first",
+   "note": "Do this while the board is still on its own.\nIn Arduino IDE, install “esp32 by Espressif”, version 3.\nPick ESP32 Dev Module, open toy_car.ino, and press Upload.\nAsk Claude for toy_car.ino if you don't have it.",
+   "do": "laptop"
+  },
+  {
+   "title": "Thread the straps and ties",
+   "note": "Do this now, because the board tray covers the slots.\nTwo straps go through the four wide slots at the nose half, lying in their channels with both ends hanging down, hooks and loops ready to close.\nFour cable ties go through the small slots, two on each side. Leave them open.",
+   "moves": [
+    {
+     "on": "chassis",
+     "up": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Drop the switch in from above",
+   "note": "Solder 25 cm of solid wire to each switch leg and cover both with heat-shrink.\nLead the wires toward the nose through the tunnel, then lower the switch into its slot, rocker facing out through the tail.\nLay foam on a piece of foam tape on top, level with the deck. The board tray then holds it down.",
+   "moves": [
+    {
+     "on": "chassis",
+     "up": "+z"
+    },
+    {
+     "add": "switch",
+     "on": "chassis",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Stick the board tray on the deck",
+   "note": "Lay strips of foam tape on the deck, then press the tray onto them for 30 seconds.\nThe end with two low stops and no wall faces the nose. Leave the wire hole in front of it open.\nWait a day before you pull on it.",
+   "moves": [
+    {
+     "on": "chassis",
+     "up": "+z"
+    },
+    {
+     "add": "tape",
+     "on": "chassis",
+     "from": "+z"
+    },
+    {
+     "add": "tray",
+     "on": "tape",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Click the board into the tray",
+   "note": "The black terminals go at the nose. Slip the edge by MOTOR R under the three stiff hooks.\nPress the other edge down until all three springy clips click over it. No screws.\nTo take it out, bend those clips outward one at a time.",
+   "moves": [
+    {
+     "add": "board",
+     "on": "tray",
+     "from": "+z",
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Drop in and tie the motors",
+   "note": "Solder 15 cm of solid wire to each motor lead and cover the joint with heat-shrink.\nShafts slide down the open slots, metal cans toward the nose. Lead the wires up the hole in the deck.\nClose both ties round each motor, with the heads in the middle tunnel, and pull tight so the motor sits on the deck. Trim the ends.\nThe motors shouldn't move or touch the door.",
+   "moves": [
+    {
+     "on": "chassis",
+     "up": "-z"
+    },
+    {
+     "add": "motor_right",
+     "on": "chassis",
+     "from": "-z"
+    },
+    {
+     "add": "motor_left",
+     "on": "chassis",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Push the wheels on",
+   "note": "Line up the flat sides of shaft and wheel.\nHold the motor from inside and push hard, but keep the wheel off the body.\nEach wheel should take a 7 kg (15 lb) pull. If one slips off, bond it to the shaft with epoxy.",
+   "moves": [
+    {
+     "add": "wheel_right",
+     "on": "motor_right",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "wheel_left",
+     "on": "motor_left",
+     "from": "-x",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Fit the battery holder",
+   "note": "Hold it against the deck, open side out of the belly, between the straps. No batteries yet.\nKeep the wire groove clear, and pad the sides with foam.\nUse an open holder. One with a cover is too tall.",
+   "moves": [
+    {
+     "add": "batteries",
+     "on": "chassis",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Push the wires into the terminals",
+   "note": "No batteries yet. Lead every wire up the hole in the deck.\nBare 6 mm of each end and push it in until it stops. Then tug it: it should stay. To release it, press the orange button.\nBATTERY: black to −, red to +. SWITCH: its two wires, either way round.\nMOTOR L and MOTOR R: left and right as if you sat in the car.\nCut the battery leads as short as they'll reach, about 8 cm, and slide heat-shrink over the whole red one. The fuse is on the board, so nothing protects this piece if it gets pinched. For stranded wire, hold the orange button down while you push it in.",
+   "wires": [
+    {
+     "color": [
+      "black"
+     ],
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "attached"
+     ],
+     "from": [
+      "batteries",
+      "-6 mm",
+      "32 mm",
+      "13 mm"
+     ],
+     "to": [
+      "board",
+      "20.25 mm",
+      "-37.8 mm",
+      "4 mm"
+     ],
+     "via": [
+      [
+       "3.6 mm",
+       "-26 mm",
+       "45.4 mm"
+      ],
+      [
+       "3.6 mm",
+       "-31 mm",
+       "53 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "red"
+     ],
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "attached"
+     ],
+     "from": [
+      "batteries",
+      "6 mm",
+      "32 mm",
+      "13 mm"
+     ],
+     "to": [
+      "board",
+      "17.75 mm",
+      "-37.8 mm",
+      "4 mm"
+     ],
+     "via": [
+      [
+       "2.4 mm",
+       "-26 mm",
+       "45.4 mm"
+      ],
+      [
+       "2.4 mm",
+       "-31 mm",
+       "53 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "orange"
+     ],
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "attached"
+     ],
+     "from": [
+      "switch",
+      0,
+      "-18 mm",
+      "3.5 mm"
+     ],
+     "to": [
+      "board",
+      "7.75 mm",
+      "-37.8 mm",
+      "4 mm"
+     ],
+     "via": [
+      [
+       "3 mm",
+       "20 mm",
+       "40 mm"
+      ],
+      [
+       "1.2 mm",
+       "-26 mm",
+       "45.4 mm"
+      ],
+      [
+       "1.2 mm",
+       "-31 mm",
+       "53 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "orange"
+     ],
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "attached"
+     ],
+     "from": [
+      "switch",
+      0,
+      "-18 mm",
+      "-3.5 mm"
+     ],
+     "to": [
+      "board",
+      "5.25 mm",
+      "-37.8 mm",
+      "4 mm"
+     ],
+     "via": [
+      [
+       "-3 mm",
+       "20 mm",
+       "40 mm"
+      ],
+      [
+       "0 mm",
+       "-26 mm",
+       "45.4 mm"
+      ],
+      [
+       "0 mm",
+       "-31 mm",
+       "53 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "blue"
+     ],
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "attached"
+     ],
+     "from": [
+      "motor_right",
+      "-4 mm",
+      "-59 mm",
+      0
+     ],
+     "to": [
+      "board",
+      "-5.25 mm",
+      "-37.8 mm",
+      "4 mm"
+     ],
+     "via": [
+      [
+       "-1.2 mm",
+       "-26 mm",
+       "45.4 mm"
+      ],
+      [
+       "-1.2 mm",
+       "-31 mm",
+       "53 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "yellow"
+     ],
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "attached"
+     ],
+     "from": [
+      "motor_right",
+      "4 mm",
+      "-59 mm",
+      0
+     ],
+     "to": [
+      "board",
+      "-7.75 mm",
+      "-37.8 mm",
+      "4 mm"
+     ],
+     "via": [
+      [
+       "-2.4 mm",
+       "-26 mm",
+       "45.4 mm"
+      ],
+      [
+       "-2.4 mm",
+       "-31 mm",
+       "53 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "blue"
+     ],
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "attached"
+     ],
+     "from": [
+      "motor_left",
+      "-4 mm",
+      "-59 mm",
+      0
+     ],
+     "to": [
+      "board",
+      "-17.75 mm",
+      "-37.8 mm",
+      "4 mm"
+     ],
+     "via": [
+      [
+       "-3.6 mm",
+       "-26 mm",
+       "45.4 mm"
+      ],
+      [
+       "-3.6 mm",
+       "-31 mm",
+       "53 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "yellow"
+     ],
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "attached"
+     ],
+     "from": [
+      "motor_left",
+      "4 mm",
+      "-59 mm",
+      0
+     ],
+     "to": [
+      "board",
+      "-20.25 mm",
+      "-37.8 mm",
+      "4 mm"
+     ],
+     "via": [
+      [
+       "-4.8 mm",
+       "-26 mm",
+       "45.4 mm"
+      ],
+      [
+       "-4.8 mm",
+       "-31 mm",
+       "53 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Test before the ESP32 goes in",
+   "note": "Switch off. Add 4 new batteries of one kind, + and − as marked in the holder. Never mix old and new.\nClose both straps tightly round holder and batteries, overlapping at least 5 cm, on the open side.\nSwitch on. The small green light should come on. Measure between the 5V and GND holes: expect 4.8 to 6.5 V.\nNo light, heat or a smell: switch off, take the batteries out and find out why first."
+  },
+  {
+   "title": "Plug in the ESP32",
+   "note": "Switch off first. USB socket toward the nose.\nCheck that 5V, GND and 25, 26, 27, 32, 33 on the ESP32 line up with the same names on the board. If one doesn't, don't plug it in.\nPress it straight down with both thumbs.",
+   "moves": [
+    {
+     "on": "chassis",
+     "up": "+z"
+    },
+    {
+     "add": "esp32",
+     "on": "board",
+     "from": "+z",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Drive it upside down",
+   "note": "iPhone or Android: install Bluefruit Connect, connect to ToyCar-1, then Controller, Control Pad.\nHold each arrow. The car stops after 2 seconds, so press again to go on.\nIf a wheel turns backward, switch off and swap its two wires. If left and right are mixed up, swap MOTOR L and MOTOR R.\nNever plug in USB while the car is switched on."
+  },
+  {
+   "title": "Click the belly door shut",
+   "note": "Tilt the door and slip its raised front edge over the lip at the nose, as far as it goes.\nSwing the tail up flat, then slide the door about 4 mm toward the tail until both latches click.\nCheck that no wire is pinched and that the door can't slide back.",
+   "moves": [
+    {
+     "on": "chassis",
+     "up": "-z"
+    },
+    {
+     "add": "door",
+     "on": "chassis",
+     "from": "-z",
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Click the body on",
+   "note": "Hook the nose first, then press the tail until both sides click.",
+   "moves": [
+    {
+     "on": "chassis",
+     "up": "+z"
+    },
+    {
+     "add": "top",
+     "on": "chassis",
+     "from": "+z",
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Pull and drop it yourself first",
+   "note": "Before any child gets it, with batteries in:\nPull with 7 kg (15 lb), using a luggage scale, for 10 seconds each, on the body, door, both wheels and the switch.\nThen drop the car four times from 3 ft (90 cm) onto a hard floor, a different way each time.\nIf anything opens, cracks or comes loose, don't hand it over. Repeat this after any later crack or repair."
+  },
+  {
+   "title": "Put the key out of reach",
+   "note": "Batteries: push the wide pair of pins up into the groove under the nose, both at once, and slide the door toward the nose.\nElectronics: push the narrow pair into the two tail holes and lift the body.\nAn adult keeps the key and changes the batteries. Take them out for storage.\nStay with children while they play. Keep the car away from stairs, and hair and fingers away from its wheels.",
+   "moves": [
+    {
+     "add": "key",
+     "on": "chassis",
+     "from": "+x"
+    }
+   ]
+  }
+ ]
+}

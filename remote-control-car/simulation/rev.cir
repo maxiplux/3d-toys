@@ -1,0 +1,19 @@
+reversed battery, 1 kohm gate ref, board load as 5 ohm plus chip body diodes
+* SPDX-FileCopyrightText: 2026 Juan (maxiplux)
+* SPDX-License-Identifier: MIT
+Vb b0 0 -6.4
+Rb b0 b1 0.6
+Rf b1 b4 0.11
+M1 b4 gp vm vm PF
+D1 b4 vm DQ
+Rg gp 0 10k
+Rl vm 0 5
+D2 0 vm DQ
+.model DQ D(IS=1e-9 N=1.1 RS=.05)
+.model PF PMOS(VTO=-1.7 KP=44 LEVEL=1)
+.control
+op
+print v(vm) i(vb)
+quit
+.endc
+.end

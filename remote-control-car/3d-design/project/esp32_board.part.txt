@@ -1,0 +1,22 @@
+partdown 3
+part "ESP32 board" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#23272e"
+  mass 10 g
+  bought
+  designation "ESP32 dev board, 38-pin, narrow, USB-C, original ESP32-WROOM-32"
+  // rough: usual 38-pin board of 55 x 28 mm; the USB socket points to the nose.
+  sketch plan on xy { board = rect(28 mm, 55 mm, corner: 1 mm) }
+  board = extrude(plan, 1.6 mm)
+  sketch header_plan on board.bottom { headers = repeat(rect(2.5 mm, 48.3 mm), at: [[-12.7 mm, 0], [12.7 mm, 0]]) }
+  headers = extrude(header_plan, 2.5 mm)
+  sketch can_plan on board.top { can = rect(16 mm, 18 mm, center: [0, -12 mm], corner: 0.5 mm) }
+  can = extrude(can_plan, 3 mm)
+  sketch usb_plan on board.top { usb = rect(9 mm, 7.4 mm, center: [0, 24.2 mm]) }
+  usb = extrude(usb_plan, 3.2 mm)
+  sketch button_plan on board.top { buttons = repeat(rect(4 mm, 3 mm), at: [[-9 mm, 23 mm], [9 mm, 23 mm]]) }
+  buttons = extrude(button_plan, 1.8 mm)
+  color can "#cfd4da"
+  color usb "#cfd4da"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

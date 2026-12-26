@@ -1,0 +1,17 @@
+partdown 3
+part "4xAA battery holder" {
+  material "ABS"
+  color "#30343b"
+  mass 115 g
+  bought
+  designation "4xAA side-by-side holder, open, with leads"
+  // rough: usual open holder of 58 x 63 x 16 mm, shown with its four cells, open side down.
+  sketch tray_plan on xy { tray = rect(58 mm, 63 mm, corner: 2 mm) }
+  tray = extrude(tray_plan, 15 mm, from: 1 mm)
+  sketch well_plan on xy { well = rect(53 mm, 60 mm) }
+  well = cut(well_plan, depth: 24 mm, both: true)
+  sketch cell_plan on yz { cells = repeat(circle(d: 14.2 mm), at: [[-22.8 mm, 7.4 mm], [-7.6 mm, 7.4 mm], [7.6 mm, 7.4 mm], [22.8 mm, 7.4 mm]]) }
+  cells = extrude(cell_plan, 53.2 mm, both: true)
+  color cells.sides "#3f9b5f"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

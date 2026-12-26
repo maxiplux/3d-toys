@@ -1,0 +1,43 @@
+{
+ "title": "Tug on a wheel",
+ "format": "5.159",
+ "target": 1.5,
+ "body": "chassis",
+ "inputs": [
+  "67 N * (48 mm - 1 mm) / 36 mm",
+  "motor_right.y"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d5isyii2166136261;axis=z;parts=2exv5,2,2 4q21q,1,0 82pl7,1,1 aqzvs,1,1 fp4xr,1,1 mcldb,1,0 mqyj3,2,2 myql0,1,0 qouee,1,0 uqfkk,1,1 vppro,1,1;2exv5:contact=-52.5,52.5,-42.2,5.2,-5.2,42.2 -92.5,66,-11,-11,59,59 0,50,21.3,21.3,43.8,43.8;82pl7:contact=-52.5,52.5,-7.5,7.5 -92.5,66,44.2,64.6 0,50,36,46.5;aqzvs:contact=-52.5,52.5,-29,29 -92.5,66,-82,-19 0,50,27.5,43.2;fp4xr:contact=-52.5,52.5,-32.9,32.9 -92.5,66,-84.8,64.6 0,50,19,27;mqyj3:contact=-52.5,52.5,-52.5,36.2,-36.2,52.5 -92.5,66,15.5,15.5,66,66 0,50,0,0,50,50;uqfkk:contact=-52.5,52.5,-35,35 -92.5,66,-92.5,66 0,50,46,50;vppro:contact=-52.5,52.5,-24.1,22 -92.5,66,-21.3,54.7 0,50,50,50;67 N * (48 mm - 1 mm) / 36 mm @  @ 67*(48-1)/36=87.47222;motor_right.y @ motor_right.y:mm1:27.99709 @ motor_right.y=27.99709;uqfkk:layout=11500,0,0,-11.9,65,105,158.5,50;2exv5:layout=5180,23.7,0,24,32.5,105,158.5,50;making=1k7bzp6;weighed=1hplicp,3xya6z;#=3u6vdn",
+  "touches": "0=0;1=1;1:uqfkk=1",
+  "strength": "formed=",
+  "answer": "source=d5isyii2166136261;axis=z;solid=3958469064;strength=286496731;up=[0,0,1];asked=2431792005;seconds=62"
+ },
+ "partBox": [
+  [-52.5,-92.5,0],
+  [52.5,66,50]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "10 s",
+ "clamps": [
+  {
+   "name": "Held wheels",
+   "faces": [
+    "right_wheel flat [1,0,0] from [52.5,-89.5,3.02] to [52.5,-30.5,47] 0t7z-m3x4-50-2ne2-@6bz2",
+    "left_wheel flat [-1,0,0] from [-52.5,-89.5,3.02] to [-52.5,-30.5,47] 0t7z-kx01-50-n375-9861-@obzb"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Rear tie",
+   "faces": [
+    "tie_grooves flat [0,0,1] from [14.2,34.9,48.5] to [31,39.1,48.5] 0t7z-seke-100-ouqs-89bm-@imih"
+   ],
+   "force": [0,0,"-87.5 N"],
+   "supports": false
+  }
+ ]
+}

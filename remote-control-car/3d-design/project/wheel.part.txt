@@ -1,0 +1,21 @@
+partdown 3
+part "Drive wheel" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#22262d"
+  mass 36 g
+  bought
+  designation "65 x 27 mm wheel with rubber tyre for TT motor, solid face"
+  // why: a solid face, so no small finger fits through a turning wheel. Many TT wheels have holes, which must be filled.
+  // rough: usual TT wheel; z runs outward along the axle.
+  sketch tyre_plan on xy { outline = circle(d: 65 mm) }
+  tyre = extrude(tyre_plan, 27 mm)
+  soft_tyre = fillet(edges(tyre, circular), 4 mm)
+  sketch dish_plan on tyre.top { dish = circle(d: 50 mm) - circle(d: 14 mm) }
+  dish = cut(dish_plan, depth: 8 mm)
+  sketch bore_plan on xy { bore = circle(d: 5.6 mm) }
+  bore = cut(bore_plan, depth: 20 mm, both: true)
+  color dish.floor "#ffc93c"
+  color dish.walls "#ffc93c"
+  color tyre.top "#22262d"
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
