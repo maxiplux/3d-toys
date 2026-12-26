@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Juan (maxiplux)
+# SPDX-License-Identifier: MIT
 # layout_check.py LAYOUT.json : gap between every two parts on a plate, from their real outlines (rot applied)
 import json,struct,sys,os,math
 l=json.load(open(sys.argv[1])); D=os.path.dirname(os.path.abspath(sys.argv[1]))

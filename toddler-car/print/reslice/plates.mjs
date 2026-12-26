@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Juan (maxiplux)
+// SPDX-License-Identifier: MIT
 import fs from "fs";
 const set=(w,i,l)=>({wall_loops:w,sparse_infill_density:i+"%",layer_height:l});
 const R={name:"Carrocería roja",slot:3,set:set(4,15,0.2),p:(x,y)=>[{stl:"../../../models/stl/body.stl",name:"Carrocería",at:[x,y],rot:1}]};

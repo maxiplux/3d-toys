@@ -5,12 +5,12 @@ description: End-to-end workflow and safety gates for designing, slicing and pri
 
 # 3D-printed toys: design to safe print
 
-Built from a real project, a 7-part toddler car. Its main lessons: decide the print plan before the shape, design for how a part breaks, test the fit on a small print, and check the real printer before every start.
+Built from two real projects, a 7-part toddler car and a 10-part click-together robot. Their main lessons: decide the print plan before the shape, design for how a part breaks, test the fit on a small print, and check the real printer before every start.
 
 Read when needed:
 - `references/design-and-safety.md`: before designing or changing a part.
 - `references/bambu-printing.md`: before slicing, sending or troubleshooting a print.
-- `references/car-case.md`: for worked numbers, or to add the results of a print.
+- `references/car-case.md` and `references/robot-case.md`: for worked numbers, or to add the results of a print. Read the robot when parts must click.
 
 ## Gates
 
@@ -62,7 +62,7 @@ Follow "Sending a plate" in `references/bambu-printing.md`. Never use "Print all
 
 ### 7. Close out
 - Give the user the adult inspection and drop-test steps.
-- Ask how the parts fit, then record it in the project and, with the user's agreement, in `references/car-case.md` or a new case file. Replace estimates with measured results.
+- Ask how the parts fit, then record it in the project and, with the user's agreement, in the toy's case file in `references/`, or a new one. Replace estimates with measured results.
 
 ## Reporting
 Separate three things: **measured** on a print, **estimated** by a simulation, and **not checked**. Don't let a passed load test imply that the toy survives falls.

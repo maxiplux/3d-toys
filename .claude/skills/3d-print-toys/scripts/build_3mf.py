@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Juan (maxiplux)
+# SPDX-License-Identifier: MIT
 """Build a multi-plate Bambu Studio 3MF from STLs and a layout JSON.
 
 usage: build_3mf.py LAYOUT.json OUT.3mf [--settings FILE] [--slice] [--studio EXE]

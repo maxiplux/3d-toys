@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Juan (maxiplux)
+// SPDX-License-Identifier: MIT
 import fs from "fs";const [,,src,dst]=process.argv;fs.rmSync(dst,{recursive:true,force:true});fs.cpSync(src,dst,{recursive:true});
 for(const f of fs.readdirSync(dst))if(/tab|tables|stress|\.test/.test(f))fs.rmSync(dst+"/"+f);
 const mm=a=>a.map(x=>x+" mm");const N=(n,F)=>{const l=Math.hypot(...n);return n.map(x=>(x/l*F).toFixed(1)+" N")};

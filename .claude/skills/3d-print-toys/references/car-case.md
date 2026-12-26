@@ -30,7 +30,7 @@ A reviewer estimated that a poor print could break the post at 0.88x the push lo
 
 ## Results
 - Plate 1 finished (461 of 461 layers).
-- Plate 2 was started with scraps still visible on the bed. Outcome: **not recorded**.
+- Plate 2 was started with scraps still visible on the bed. The printer has done other jobs since. Outcome: **not recorded**.
 - Fit of wheels, body and cabin: **not recorded**.
 - Drop test: **not recorded**.
 - No fit test was printed first, so about 10 h and 447 g were committed to unproven clearances.

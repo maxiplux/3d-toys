@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Juan (maxiplux)
+# SPDX-License-Identifier: MIT
 # Rebuilds both Bambu Studio projects from models/stl. Writes to ./out and touches nothing else.
 # It only slices. It never contacts the printer.
 # Needs: PowerShell 7, Node.js, Bambu Studio in C:\Program Files\Bambu Studio

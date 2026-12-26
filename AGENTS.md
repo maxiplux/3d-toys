@@ -1,6 +1,14 @@
 # AGENTS.md
 
-Notes for AI agents and developers changing this toy car. [README.md](README.md) covers what it is, printing, assembly and safety.
+Notes for AI agents and developers. This file holds the rules for the whole project and the facts about the **toddler car**. [README.md](README.md) lists the toys; [toddler-car/README.md](toddler-car/README.md) covers printing, assembling and checking the car.
+
+| Toy | Notes |
+|---|---|
+| Toddler car | This file, from [Sources of truth](#sources-of-truth) on |
+| Build-a-robot | [stacking-human-robot/AGENTS.md](stacking-human-robot/AGENTS.md) |
+| Bluetooth car | [remote-control-car/AGENTS.md](remote-control-car/AGENTS.md) |
+
+For every toy: write the documentation in English, follow the [Rules](#rules), keep the notices in [LICENSE.md](LICENSE.md), and start new code files with the two SPDX lines the other scripts have.
 
 ## Use the `3d-print-toys` skill
 
@@ -12,12 +20,12 @@ It is a project-level skill of `3d-toys`, in [`.claude/skills/3d-print-toys/`](.
 |---|---|
 | Hazards, clearances, adult inspection | `references/design-and-safety.md` |
 | Plate planning, sending a plate, troubleshooting | `references/bambu-printing.md` |
-| This car as a worked example | `references/car-case.md` |
+| This car and the robot as worked examples | `references/car-case.md`, `references/robot-case.md` |
 | Pass or fail check of a sliced 3MF | `python .claude/skills/3d-print-toys/scripts/check_3mf.py FILE.3mf` |
 
 To rebuild this car's printer files, use `toddler-car/print/reslice/`, not the skill's `build_3mf.py`, which is for new toys. Then run `check_3mf.py` on the results.
 
-When the user reports fits or a drop test, update this file and README.md, and the skill's `car-case.md` if they agree.
+When the user reports fits or a drop test, update this file, `toddler-car/README.md` and the status table in README.md, and the skill's `car-case.md` if they agree.
 
 ## Sources of truth
 
@@ -104,8 +112,8 @@ The "floating cantilever" warning on the red body is expected with the current s
 
 - **Never start a print without asking first.** Slicing and preparing the send window are fine. Before pressing Send, ask the user whether the plate is empty and clean, and wait for a yes. Look at the live camera, not the saved preview image, which can be hours old.
 - Send plate 2 only after plate 1 has been removed.
-- Do not call the car safe or certified. Say what a feature is meant to do, and tell the user to have someone qualified check it.
-- After changing any shape, repeat the strength tests, the fall estimate and the safety review. The README's figures describe the current shape only.
+- Do not call any toy safe or certified. Say what a feature is meant to do, and tell the user to have someone qualified check it.
+- After changing any shape, repeat the strength tests, the fall estimate and the safety review. The figures in the toy's README describe the current shape only.
 
 ## Checked, and not checked
 
@@ -113,7 +121,7 @@ Checked in the model: no overlapping parts at rest, wheels turning freely at 13 
 
 Not checked:
 
-- Real fits. Nobody has assembled a printed car.
+- Real fits. Both plates were sent on 25 December 2026, but no assembly has been recorded.
 - Collisions along the wheels' full path into the slots. The tool's check came back UNKNOWN, having covered 22% of the travel of two wheels.
 - Real falls. The fall figures are rough estimates and do not predict the shape of broken pieces.
 - The body's wheel arches, where Bambu Studio gives its warning.
@@ -126,4 +134,4 @@ Not checked:
 ## History
 
 - First design: 160 mm long, 50 mm wheels. The fall estimate showed a snapped axle could leave a piece small enough to swallow.
-- Current design: 168 mm long, thicker axles, 34 mm inner ends, rounder corners, recessed eyes. This is the version that was printed.
+- Current design: 168 mm long, thicker axles, 34 mm inner ends, rounder corners, recessed eyes. This is the version that was sent to the printer.

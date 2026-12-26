@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Juan (maxiplux)
+# SPDX-License-Identifier: MIT
 # clickfit.py WORK OUT : the click test, cut from the robot's own parts so it always matches them
 import sys; W,D=sys.argv[1:3]; sys.path.insert(0,W); import joint as J
 rd=lambda n:open(f'{W}/p4/{n}',encoding='utf-8').read(); w=lambda n,s:open(f'{D}/{n}','w',encoding='utf-8',newline='\n').write(s)

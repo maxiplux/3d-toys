@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Juan (maxiplux)
+# SPDX-License-Identifier: MIT
 import json,math,sys
 mm=lambda a:[f"{x} mm" for x in a]
 def T(f,title,body,clamps,forces,target,inputs=[],down=[0,0,0]):

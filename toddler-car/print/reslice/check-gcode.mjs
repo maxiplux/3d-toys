@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Juan (maxiplux)
+// SPDX-License-Identifier: MIT
 import fs from 'fs';
 for (const p of [1,2]){
  const L=fs.readFileSync(process.argv[2]+`/p${p}.gcode`,'utf8').split('\n');

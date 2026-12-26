@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Juan (maxiplux)
+# SPDX-License-Identifier: MIT
 # The robot's click joint: a round peg with a ridge, and a socket with two stout springs locked in pockets of their own
 PEG='''partdown 3
 part "Click peg" {

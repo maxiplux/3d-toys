@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Juan (maxiplux)
+# SPDX-License-Identifier: MIT
 param($dir,$out)
 Add-Type -A System.IO.Compression; Add-Type -A System.IO.Compression.FileSystem
 if(Test-Path $out){Remove-Item $out}

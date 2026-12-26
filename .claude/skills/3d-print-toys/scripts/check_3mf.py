@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Juan (maxiplux)
+# SPDX-License-Identifier: MIT
 """Check a sliced Bambu Studio 3MF before printing.
 
 usage: check_3mf.py FILE.3mf [--min-margin MM]

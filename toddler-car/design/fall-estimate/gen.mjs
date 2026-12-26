@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Juan (maxiplux)
+// SPDX-License-Identifier: MIT
 import fs from 'node:fs';
 const L=[
  ['Esquina de la base',['chassis'],[15.3,-83.3,11.5],[-.17,.93,.33],'gray','Todo el peso queda justo encima de la esquina: el peor caso para la base.'],

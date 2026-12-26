@@ -33,7 +33,7 @@ These spools can change. Before slicing, compare the table with the AMS shown in
 ## Requirements
 
 - **Assembly:** a toddler can do it without tools. No small parts, *even if something breaks*.
-- **Folder:** create one for the toy in the project root, named after it in kebab-case (`stacking-boat/`). From the start, keep the source, STL, STEP, 3MF, and the toy's own `README.md` and `AGENTS.md` in it. Don't overwrite another toy's folder or the root `README.md` and `AGENTS.md`; add a link to the new toy in the root README.
+- **Folder:** create one for the toy in the project root, named after it in kebab-case (`stacking-boat/`). From the start, keep the source, STL, STEP, 3MF, and the toy's own `README.md` and `AGENTS.md` in it. Don't overwrite another toy's folder or the root `README.md` and `AGENTS.md`; add the new toy to the tables in the root README and `AGENTS.md`. Write the documentation in English, and check that the root `LICENSE.md` covers the new folder.
 
 ## Steps
 

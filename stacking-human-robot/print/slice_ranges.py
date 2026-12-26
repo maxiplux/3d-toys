@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Juan (maxiplux)
+# SPDX-License-Identifier: MIT
 # ranges.py LAYOUT.json OUT.3mf : build_3mf.py plus "ranges" (settings that change with height), then slice. Never prints
 import json,sys,os,subprocess,zipfile,tempfile,shutil,glob
 L,O,K=sys.argv[1:4]; l=json.load(open(L)); ST=os.environ.get('BAMBU_STUDIO',r'C:\Program Files\Bambu Studio\bambu-studio.exe')

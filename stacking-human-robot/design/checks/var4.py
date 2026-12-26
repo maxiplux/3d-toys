@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Juan (maxiplux)
+# SPDX-License-Identifier: MIT
 import sys,os,shutil,subprocess,re,glob
 from concurrent.futures import ThreadPoolExecutor as P
 W,cad,R=sys.argv[1:4]; T="f01 f02 f03 f04 f05 f06 f07 f08 f09 f10 p1 p2 p3 p4 p5 p6 p7 p8 p9 q1 q2 q3 q4".split(); T=os.environ.get("TESTS"," ".join(T)).split(); V=[(0,0,0)]

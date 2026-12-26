@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Juan (maxiplux)
+# SPDX-License-Identifier: MIT
 # Convex edges whose material angle is 100 degrees or less, from the exported meshes. Edges on the print bed are included
 import struct,math,sys,collections
 def go(f):

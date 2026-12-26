@@ -1,6 +1,6 @@
 # AGENTS.md: Build-a-robot
 
-Follow the `3d-print-toys` skill in `../.claude/skills/3d-print-toys/` and its gates. Units are mm, Z is up. **Never start a print without asking.**
+Follow the project rules in [../AGENTS.md](../AGENTS.md) and the `3d-print-toys` skill in `../.claude/skills/3d-print-toys/` and its gates. Units are mm, Z is up. **Never start a print without asking.**
 
 | What | Where |
 |---|---|
@@ -66,11 +66,14 @@ python ../design/checks/layout_check.py robot-layout.json
 
 Last result: both files pass, no Bambu warnings, head-clearance margins 10.5 (plate 1) and 8.4 (plate 2), pieces at least 3 apart.
 
-## Printer check, 25 December 2026, 15:47
+## Print log, 25 and 26 December 2026
 
-- AMS matched the files: A1 white, A2 teal, A3 red, A4 yellow. The bars showed about 75%, 95%, 60% and 85% left. Spool sizes not confirmed.
-- `click-test.3mf` was opened and sliced in Bambu Studio: 2 h 29 min, 123.41 g, no warnings. The user approved it and it was **sent at 19:49**, white from A1. Click results are still pending; don't print `robot.3mf` before them.
-- The printer asked for its threaded rods to be lubricated. The user removed the scraps on the front edge before the print. Two thin threads still showed on camera at the back edge, about 80 mm or more from the pieces; the user judged the plate ready. Clear them before plate 1 of the robot, which uses more of the plate.
+- At 15:47 on 25 December, the AMS matched the files: A1 white, A2 teal, A3 red, A4 yellow. The bars showed about 75%, 95%, 60% and 85% left. Spool sizes not confirmed.
+- `click-test.3mf` was opened and sliced in Bambu Studio: 2 h 29 min, 123.41 g, no warnings. The user approved it and it was **sent at 19:49**, white from A1. It finished 183 of 183 layers.
+- **Click results, reported by the user at about 22:50:** round click (1 groove) good, arm click good, springs whole and moving freely. Joint sizes stay as they are. The lighter 2-groove socket was not reported, and no forces were measured.
+- **Robot plate 1 (legs, then body) was sent at 23:13** from `robot.3mf`: 7 h 32 min, 314.74 g, teal A2 and red A3, timelapse off. The stuck thread at the back edge was removed first. One loose bit of about 4 mm stayed left of the Bambu logo, roughly 30 mm from any piece; the user was told and chose to print. It finished 535 of 535 layers. **The user reported on 26 December that the legs fit the body well and click;** no forces were measured.
+- **Robot plate 2 (head and hands, then arms and feet) was sent on 26 December at 07:50** from `robot.3mf`: 7 h 0 min, 414.93 g, yellow A4 and white A1, timelapse off. The plate looked empty and clean on the live camera and the user confirmed it. At layer 2 of 407 the head and both hands were stuck down flat on camera. It finished 407 of 407 layers, and the user confirmed that plate 2 was printed. How its pieces look and fit is **not recorded**.
+- The printer asked for its threaded rods to be lubricated. The user removed the scraps on the front edge before the print. Two thin threads still showed on camera at the back edge, about 80 mm or more from the pieces; the user judged the plate ready. They were cleared before plate 1 of the robot.
 - The page's own download has no AMS slots. `plates.txt` (`byColor`) makes it four plates, one color each. Use `print/robot.3mf` instead.
 
 ## Checked in the model
@@ -106,4 +109,4 @@ Two reviews, which can miss things. The first found that the old ring spring cou
 
 ## Not checked
 
-Real click feel and wear, real falls, how pieces really break, two joints moved at once, and filament safety for mouthing.
+How the head, hands, arms and feet fit, click wear and measured click forces, real falls, how pieces really break, two joints moved at once, and filament safety for mouthing.

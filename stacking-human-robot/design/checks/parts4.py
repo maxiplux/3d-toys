@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Juan (maxiplux)
+# SPDX-License-Identifier: MIT
 import sys,os; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__))))
 import joint as J
 def head(t,c,walls=8,infill=25,layer=0.2,low=0):

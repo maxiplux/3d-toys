@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Juan (maxiplux)
+// SPDX-License-Identifier: MIT
 import fs from "fs";import {execFileSync} from "child_process";
 // usage: node mk.mjs out.3mf spec.json
 const [,,out,specf]=process.argv;const spec=JSON.parse(fs.readFileSync(specf,"utf8"));

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Juan (maxiplux)
+# SPDX-License-Identifier: MIT
 # Try it scenes. mk4.py OUT.json DISC_MM  : clicks are stood in for by hidden attraction, tuned to the pull-off force of the fit simulation
 import json,math,os,sys
 D=float(os.environ.get("D",12)); DA=float(os.environ.get("DA",14)); GR=os.environ.get("GR","N35")

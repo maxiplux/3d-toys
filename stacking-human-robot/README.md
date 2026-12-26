@@ -4,7 +4,7 @@ A 17 cm robot in ten pieces that click together, for a 2-year-old to build and l
 
 ![The robot](images/robot.png)
 
-**Status (25 December 2026): designed and simulated. The click test is printing; the robot has not been printed. Next step: try the clicks.**
+**Status (26 December 2026): all ten pieces are printed. The legs click into the body well; how the head, hands, arms and feet fit is not recorded yet. Next step: the [adult inspection and drop test](#3-before-the-child-plays-with-it), before a child gets it.**
 
 | Piece | Color (AMS slot) | Moves |
 |---|---|---|
@@ -62,3 +62,7 @@ An adult should guide the first builds: keep fingers out of the arm slots while 
 Keep it out of the dishwasher and hot cars, because PLA softens at about 55 to 60 °C. Wipe it clean and let it dry, since the spring pockets can trap saliva. Nobody has checked whether these filaments meet a toy standard for mouthing.
 
 For how to change the design and what was tested, see [AGENTS.md](AGENTS.md).
+
+## License
+
+Open source: CERN-OHL-P-2.0 for the design and print files, MIT for the scripts, CC-BY-4.0 for the guides and pictures. See [LICENSE.md](../LICENSE.md).
